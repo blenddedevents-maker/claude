@@ -1,0 +1,69 @@
+"""Sobre v03: inserta '12/12 LIBRE POR VACACIONES' entre el 05/12 y el 18/12.
+Se separa el texto del fondo (alpha por desmezcla de color), se limpia el fondo
+y se recolocan las filas con interlineado algo más justo para que quepan 6."""
+import sys
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+
+SRC = '04_salidas/borradores/cartel-diciembre_v03.png'
+OUT = sys.argv[1]
+COL = np.array([48, 19, 23], np.float32)
+
+im = np.asarray(Image.open(SRC).convert('RGB')).astype(np.float32)
+g = im.mean(2)
+X0, X1 = 295, 790
+TOPS = [263, 323, 383, 443, 503]          # parte alta de mayúsculas de cada fila
+UP, DOWN = 12, 38                          # banda: acentos arriba / descendentes+coma abajo
+
+# 1) fondo limpio (inpaint de todo el texto de la lista)
+mask = np.zeros(g.shape, np.uint8)
+for t in TOPS:
+    b = g[t - UP:t + DOWN, X0:X1]
+    mask[t - UP:t + DOWN, X0:X1] = (b < 165).astype(np.uint8) * 255
+mask = cv2.dilate(mask, np.ones((7, 7), np.uint8))
+bg = cv2.inpaint(im.astype(np.uint8), mask, 6, cv2.INPAINT_TELEA).astype(np.float32)
+bg = cv2.GaussianBlur(bg, (0, 0), 1.2)
+
+# 2) alpha del texto original: px = bg*(1-a) + COL*a
+d = bg - COL
+alpha = np.clip(((bg - im) * d).sum(2) / np.maximum((d * d).sum(2), 1), 0, 1)
+alpha[mask == 0] = 0
+
+# 3) fila nueva renderizada en Oswald con la misma calibración que v03
+S = 4
+font = ImageFont.truetype('03_trabajo/fuentes/oswald-500.ttf', 38 * S)
+ref_w = font.getbbox('OSCARS PUB, VINAROS')[2] - font.getbbox('OSCARS PUB, VINAROS')[0]
+sx = (755 - 419 + 1) * S / ref_w
+Hb = font.getbbox('H'); sy = 31 * S / (Hb[3] - Hb[1])
+def render(text, x_ink):
+    lay = Image.new('L', (2400, 300), 0)
+    ImageDraw.Draw(lay).text((20 * S, 20 * S - Hb[1]), text, font=font, fill=255)
+    lay = lay.resize((int(2400 * sx), int(300 * sy)), Image.LANCZOS)
+    lay = np.asarray(lay.resize((lay.width // S, lay.height // S), Image.LANCZOS)) / 255.0
+    ink = np.where(lay.max(0) > 0.08)[0][0] + 1
+    top = int(round(20 * sy))
+    return lay[top - UP:top + DOWN], x_ink - ink
+new = np.zeros((UP + DOWN, im.shape[1]), np.float32)
+for txt, x in (('12/12', 307), ('LIBRE POR VACACIONES', 420)):
+    lay, ox = render(txt, x)
+    w = min(lay.shape[1], im.shape[1] - ox)
+    new[:, ox:ox + w] = np.maximum(new[:, ox:ox + w], lay[:, :w])
+new = cv2.GaussianBlur(new, (0, 0), 0.6)
+new = np.maximum(new, np.roll(new, 3, axis=1) * 0.25)   # estela como el resto
+
+# 4) recolocar: 6 filas, interlineado 54 px (antes 60)
+rows = [alpha[t - UP:t + DOWN] for t in TOPS]
+rows.insert(2, new)
+STEP = 54
+out_a = np.zeros_like(alpha)
+for i, r in enumerate(rows):
+    t = 263 + i * STEP
+    out_a[t - UP:t + DOWN] = np.maximum(out_a[t - UP:t + DOWN], r)
+
+rng = np.random.default_rng(3)
+area = cv2.GaussianBlur(mask, (9, 9), 0)[..., None] / 255.0
+base = bg + rng.normal(0, 9, bg.shape) * area            # grano en el parche
+base = np.where(area > 0, base, im)
+out = base * (1 - out_a[..., None]) + COL * out_a[..., None]
+out += rng.normal(0, 5, out.shape) * out_a[..., None]
+Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(OUT)

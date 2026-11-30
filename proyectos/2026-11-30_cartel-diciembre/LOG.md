@@ -8,3 +8,4 @@
 | 2026-11-30 | versión | `cartel-diciembre_v03.png`: texto nuevo en Oswald 500 a la misma altura y anchura que las otras líneas, color y grano igualados. Script: `03_trabajo/editar_fecha_1912.py`. (v01/v02 eran pruebas de alineación descartadas.) |
 | 2026-11-30 | instalación | Fuente Playfair Display (700/900) desde npm `@fontsource/playfair-display@5.0.20` → `03_trabajo/fuentes/`. |
 | 2026-11-30 | versión | `cartel-diciembre-teaser_v01.png`: v03 con desenfoque gaussiano (radio 16, fechas ilegibles) + "MAÑANA" (Playfair 900) y "FECHAS DE DICIEMBRE" (Oswald 500), grano por encima. Script: `03_trabajo/teaser_manana.py`. |
+| 2026-11-30 | versión | `cartel-diciembre_v04.png`: sobre v03 se añade "12/12 LIBRE POR VACACIONES" entre el 05/12 y el 18/12. Texto original separado del fondo y recolocado; interlineado 60→54 px para que quepan 6 filas sin tapar la cara. Script: `03_trabajo/anadir_fecha_1212.py`. |
