@@ -18,35 +18,61 @@ im = Image.open(src).convert("RGB")
 W, H = im.size
 a = np.asarray(im, np.float32) / 255
 
-# 1) borrar el texto original (y su sombra) rellenando con el fondo de alrededor
-mask = np.zeros((H, W), np.float32)
-mask[TOP - 22:BASE + 24, X0 - 25:X1 + 70] = 1
+# 1) borrar el texto original (y su sombra) solo donde hay letras,
+#    para que el resto del fondo siga siendo el original y no se note el parche
+# zona a reconstruir: rectángulo redondeado que cubre letras + halo de sombra
+yy, xx = np.mgrid[0:H, 0:W]
+cy, cx = (TOP - 36 + BASE + 34) / 2, (X0 + X1) / 2 + 25   # de 827 a 984 aprox.
+ry, rx = (BASE + 34 - (TOP - 36)) / 2, (X1 - X0) / 2 + 85
+p = 8  # forma "superelipse": casi rectángulo pero sin esquinas ni bordes rectos
+mask = (((np.abs(yy - cy) / ry) ** p + (np.abs(xx - cx) / rx) ** p) <= 1).astype(np.float32)
 keep = 1 - mask
+
 def gblur(x, r):  # desenfoque ~gaussiano en float (3 pasadas de caja)
     for _ in range(3):
         x = motion_blur(motion_blur(x, r, axis=1), r, axis=0)
     return x
-# difusión: rellena el hueco desde los bordes, de escala grande a pequeña
-y0, y1 = TOP - 160, BASE + 160
-reg, kp = a[y0:y1].copy(), keep[y0:y1, :, None]
-f = reg.copy()
-for r in (64, 32, 16, 8, 4):
-    for _ in range(4):
-        f = gblur(reg * kp + f * (1 - kp), r)
+
+# fondo sin grano, para rellenar con color liso y luego poner grano nuevo
+y0, y1 = TOP - 220, BASE + 220
+reg = a[y0:y1]
+base = gblur(reg, 4)                                # quita el grano
+kp = keep[y0:y1, :, None]
+# para no arrastrar el color oscuro de las letras al suavizar, difusión
+# arranca con interpolación vertical entre el borde de arriba y el de abajo de cada columna
+f = base.copy()
+m2 = kp[..., 0] < 0.5
+for x in range(W):
+    col = np.where(m2[:, x])[0]
+    if len(col) == 0:
+        continue
+    t0, t1 = col.min() - 1, col.max() + 1
+    u = ((np.arange(t0 + 1, t1) - t0) / (t1 - t0))[:, None]
+    f[t0 + 1:t1, x] = base[t0, x] * (1 - u) + base[t1, x] * u
+# y luego suaviza respetando siempre los píxeles originales de fuera
+f[..., :] = f  # (columnas ya interpoladas)
+f = base * kp + gblur(f, 6) * (1 - kp)   # suaviza solo lo justo en horizontal
+for r in (6, 3):
+    for _ in range(3):
+        f = gblur(base * kp + f * (1 - kp), r)
+f = base * kp + f * (1 - kp)
 fill = a.copy()
 fill[y0:y1] = f
-# grano: copiamos el ruido de una franja limpia justo encima
-smooth_a = np.asarray(im.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
-noise = a - smooth_a
-hgt = BASE + 24 - (TOP - 22)
-patch = noise[TOP - 22 - hgt - 10:TOP - 32]
-grain = np.zeros_like(a)
-grain[TOP - 22:BASE + 24] = patch[:hgt]
-# borde suave de la máscara
-ms = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10)),
-                np.float32)[..., None] / 255
-ms = np.maximum(ms, mask[..., None])
-a = a * (1 - ms) + (fill + grain) * ms
+
+# grano nuevo con la misma intensidad y tamaño que el de la foto
+hp = reg - base
+ref = hp[kp[..., 0] > 0.5]
+std = ref.std(0)
+rng0 = np.random.default_rng(5)
+lum_n = rng0.normal(0, 1, (H, W)).astype(np.float32)
+col_n = rng0.normal(0, 1, (H, W, 3)).astype(np.float32)
+n = lum_n[..., None] * 0.85 + col_n * 0.5
+n = np.stack([gblur(n[..., c], 1) for c in range(3)], -1)  # grano algo blando, como el original
+n = n / n[y0:y1].reshape(-1, 3).std(0) * std
+ms = gblur(mask, 10)[..., None]
+ms = np.clip(ms * 1.6 - 0.3, 0, 1)
+ms = np.maximum(ms, mask[..., None] * 0.0)
+a = a * (1 - ms) + (fill + n) * ms
 if os.environ.get('DEBUG'):
     Image.fromarray((np.clip(a,0,1)*255).astype(np.uint8)).crop((0,760,1080,1060)).save(os.environ['DEBUG'])
 
