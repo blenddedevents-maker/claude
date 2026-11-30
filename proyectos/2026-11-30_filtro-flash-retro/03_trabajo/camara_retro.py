@@ -1,12 +1,15 @@
 """Efecto 'foto de cámara desechable de los 90': aberración cromática en bordes,
 viñeta, fuga de luz naranja y fecha impresa en naranja tipo 7 segmentos.
-Uso: python3 camara_retro.py entrada salida ["'98 11 30"]"""
+Uso: python3 camara_retro.py entrada salida ["'98 11 30"] [naranja|rojo]"""
 import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 src, dst = sys.argv[1], sys.argv[2]
 fecha = sys.argv[3] if len(sys.argv) > 3 else "'98 11 30"
+tono = sys.argv[4] if len(sys.argv) > 4 else "naranja"   # naranja | rojo
+FUGA = {"naranja": [1.0, 0.42, 0.10], "rojo": [1.0, 0.10, 0.06]}[tono]
+FECHA = {"naranja": [1.0, 0.52, 0.12], "rojo": [1.0, 0.16, 0.10]}[tono]
 im = Image.open(src).convert("RGB")
 w, h = im.size
 a = np.asarray(im).astype(np.float32) / 255.0
@@ -35,7 +38,7 @@ a *= np.clip(1.05 - 0.38 * r ** 2.4, 0.45, 1)[..., None]
 leak = np.exp(-((xx - w * 1.02) / (w * 0.16)) ** 2) * np.exp(-((yy - h * 0.18) / (h * 0.30)) ** 2)
 leak2 = np.exp(-((xx - w * 1.0) / (w * 0.05)) ** 2) * np.exp(-((yy - h * 0.25) / (h * 0.5)) ** 2)
 L = (0.55 * leak + 0.5 * leak2)[..., None]
-a = 1 - (1 - a) * (1 - L * np.array([1.0, 0.42, 0.10]))   # modo "trama"
+a = 1 - (1 - a) * (1 - L * np.array(FUGA))   # modo "trama"
 
 # 5) Fecha impresa en naranja, 7 segmentos con brillo
 SEG = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd",
@@ -61,7 +64,7 @@ for c in fecha:
 stamp = stamp.transform((w, h), Image.AFFINE, (1, 0.12, -0.12 * y, 0, 1, 0), Image.BICUBIC)
 core = np.asarray(stamp.filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32)[..., None] / 255
 glow = np.asarray(stamp.filter(ImageFilter.GaussianBlur(dh * 0.35))).astype(np.float32)[..., None] / 255
-col = np.array([1.0, 0.52, 0.12])
+col = np.array(FECHA)
 a = a + glow * 0.55 * col * (1 - a)
 a = a * (1 - core * 0.85) + core * 0.85 * col
 

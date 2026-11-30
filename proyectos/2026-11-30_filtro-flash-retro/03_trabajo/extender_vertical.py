@@ -1,14 +1,20 @@
 """Extiende la foto horizontal a vertical 4:5 continuando el fondo de estudio
-(pared arriba, cubo/suelo abajo). Uso: python3 extender_vertical.py entrada salida"""
+(pared arriba, cubo/suelo abajo). Uso: python3 extender_vertical.py entrada salida [ratio=4:5] [recorte_x=x0:x1]"""
 import sys
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
 
 src, dst = sys.argv[1], sys.argv[2]
-a = np.asarray(Image.open(src).convert("RGB")).astype(np.float32)
+ratio = sys.argv[3] if len(sys.argv) > 3 else "4:5"          # ancho:alto final
+crop_x = sys.argv[4] if len(sys.argv) > 4 else None           # p.ej. "110:1470"
+im = Image.open(src).convert("RGB")
+if crop_x:
+    cx0, cx1 = map(int, crop_x.split(":")); im = im.crop((cx0, 0, cx1, im.height))
+a = np.asarray(im).astype(np.float32)
 h, w, _ = a.shape
-H = int(round(w * 5 / 4))
+rw, rh = map(int, ratio.split(":"))
+H = int(round(w * rh / rw))
 top = int((H - h) * 0.42)
 bot = H - h - top
 rng = np.random.default_rng(3)
