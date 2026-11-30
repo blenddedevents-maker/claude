@@ -10,3 +10,5 @@
 | 2026-11-30 | versión | v02: relleno vertical + filtro flash (centro 0.45/0.52) + efecto cámara desechable: aberración cromática, esquinas blandas, viñeta, fuga de luz naranja a la derecha, fecha naranja '98 11 30. Scripts: `extender_vertical.py`, `camara_retro.py`. |
 | 2026-11-30 | versión | v03: se borra la línea diagonal del fondo (unión pared/suelo) a la derecha de la pierna; el fondo queda liso y claro. Script: `quitar_linea_fondo.py`. |
 | 2026-11-30 | versión | v04: quitada la mancha gris junto al vaquero (`limpiar_mancha_pierna.py`); formato historia Instagram 9:16 (recorte lateral 110:1470 + relleno arriba/abajo, exportado también a 1080x1920); fuga de luz y fecha en rojo en vez de naranja. |
+| 2026-11-30 | versión | v05: la parte de abajo pasa a ser agua de lago con el reflejo invertido (línea de agua y=1610), ondas, desenfoque y tono frío. Ondas demasiado dentadas. Script: `reflejo_lago.py`. |
+| 2026-11-30 | versión | v06: ondas más suaves y anchas, más desenfoque vertical, bandas de luz del agua. Exportada también a 1080x1920. |
