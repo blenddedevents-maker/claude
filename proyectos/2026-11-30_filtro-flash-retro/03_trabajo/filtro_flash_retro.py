@@ -1,11 +1,13 @@
 """Filtro 'flash directo + película retro' inspirado en la referencia.
-Uso: python3 filtro_flash_retro.py entrada.jpg salida.jpg
+Uso: python3 filtro_flash_retro.py entrada.jpg salida.jpg [centro_x centro_y]
 """
 import sys
 import numpy as np
 from PIL import Image, ImageFilter
 
 src, dst = sys.argv[1], sys.argv[2]
+CX = float(sys.argv[3]) if len(sys.argv) > 3 else 0.42
+CY = float(sys.argv[4]) if len(sys.argv) > 4 else 0.55
 rng = np.random.default_rng(7)
 im = Image.open(src).convert("RGB")
 w, h = im.size
@@ -15,7 +17,7 @@ a = np.asarray(im).astype(np.float32) / 255.0
 
 # 1) Caída de luz del flash: centro (sujeto) quemado, bordes oscuros
 yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-cx, cy = 0.42 * w, 0.55 * h
+cx, cy = CX * w, CY * h
 d = np.sqrt(((xx - cx) / (0.62 * w)) ** 2 + ((yy - cy) / (0.62 * h)) ** 2)
 falloff = np.clip(1.18 - 0.75 * d ** 1.6, 0.30, 1.18)
 a = a * falloff[..., None]
