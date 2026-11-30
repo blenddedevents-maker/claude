@@ -14,3 +14,4 @@
 | 2026-11-30 | versión | `cartel-diciembre_v07.png`: v06 + "31/12 ¿DÓNDE ACABA EL AÑO?" (fecha por confirmar). 7 filas, interlineado 49 px. Script: `03_trabajo/anadir_fecha_3112.py` (el 2º argumento cambia el texto del 31/12). |
 | 2026-11-30 | versión | `cartel-diciembre_v08.png`: el 31/12 pasa a llevar una barra negra de "censurado" (240 px) en lugar de texto. `python3 03_trabajo/anadir_fecha_3112.py <salida> BARRA`. |
 | 2026-11-30 | versión | `cartel-diciembre_v09.png`: el 31/12 cambia la barra negra por "???????..........." (texto del usuario). `python3 03_trabajo/anadir_fecha_3112.py <salida> '???????...........'`. |
+| 2026-11-30 | versión | `cartel-diciembre_v10.png`: el 31/12 pasa a "¿¿¿¿¿¿...........??????" (texto del usuario). |
