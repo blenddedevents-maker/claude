@@ -1,4 +1,4 @@
-"""12/12 VACACIONES en rojo + 31/12 por confirmar. Sobre v03: inserta '12/12 VACACIONES' entre el 05/12 y el 18/12.
+"""12/12 VACACIONES en rojo + 31/12 por confirmar (texto o 'BARRA'). Sobre v03: inserta '12/12 VACACIONES' entre el 05/12 y el 18/12.
 Se separa el texto del fondo (alpha por desmezcla de color), se limpia el fondo
 y se recolocan las filas con interlineado algo más justo para que quepan 6."""
 import sys
@@ -47,6 +47,9 @@ def render(text, x_ink):
 def line(date, venue):
     new = np.zeros((UP + DOWN, im.shape[1]), np.float32)
     for txt, x in ((date, 307), (venue, 420)):
+        if txt == 'BARRA':   # tachón tipo documento censurado
+            new[UP - 4:UP + 35, x:x + BAR_W] = 1.0
+            continue
         lay, ox = render(txt, x)
         w = min(lay.shape[1], im.shape[1] - ox)
         new[:, ox:ox + w] = np.maximum(new[:, ox:ox + w], lay[:, :w])
@@ -54,6 +57,7 @@ def line(date, venue):
     return np.maximum(new, np.roll(new, 3, axis=1) * 0.25)   # estela como el resto
 new = line('12/12', 'VACACIONES')
 TEXT_31 = sys.argv[2] if len(sys.argv) > 2 else '¿DÓNDE ACABA EL AÑO?'
+BAR_W = 240  # ancho de la barra si TEXT_31 == 'BARRA'
 
 # 4) recolocar: 6 filas, interlineado 54 px (antes 60)
 rows = [alpha[t - UP:t + DOWN] for t in TOPS]

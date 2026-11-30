@@ -12,3 +12,4 @@
 | 2026-11-30 | versión | `cartel-diciembre_v05.png`: igual que v04 pero la línea "12/12 LIBRE POR VACACIONES" en rojo (200, 22, 34), en sintonía con el rojo de los labios. Script: `03_trabajo/anadir_fecha_1212_rojo.py`. |
 | 2026-11-30 | versión | `cartel-diciembre_v06.png`: como v05 (rojo) pero el texto queda solo "12/12 VACACIONES". Script: `03_trabajo/anadir_fecha_1212_vacaciones.py`. |
 | 2026-11-30 | versión | `cartel-diciembre_v07.png`: v06 + "31/12 ¿DÓNDE ACABA EL AÑO?" (fecha por confirmar). 7 filas, interlineado 49 px. Script: `03_trabajo/anadir_fecha_3112.py` (el 2º argumento cambia el texto del 31/12). |
+| 2026-11-30 | versión | `cartel-diciembre_v08.png`: el 31/12 pasa a llevar una barra negra de "censurado" (240 px) en lugar de texto. `python3 03_trabajo/anadir_fecha_3112.py <salida> BARRA`. |
