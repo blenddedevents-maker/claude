@@ -8,3 +8,4 @@
 | 2026-11-30 | instalación | SciPy 1.18.1 (pip) para suavizados del relleno vertical. |
 | 2026-11-30 | decisión | Vertical 4:5 (1620x2025): se rellena arriba (pared) y abajo (el cubo se alarga como peana). No se recorta al sujeto. |
 | 2026-11-30 | versión | v02: relleno vertical + filtro flash (centro 0.45/0.52) + efecto cámara desechable: aberración cromática, esquinas blandas, viñeta, fuga de luz naranja a la derecha, fecha naranja '98 11 30. Scripts: `extender_vertical.py`, `camara_retro.py`. |
+| 2026-11-30 | versión | v03: se borra la línea diagonal del fondo (unión pared/suelo) a la derecha de la pierna; el fondo queda liso y claro. Script: `quitar_linea_fondo.py`. |
