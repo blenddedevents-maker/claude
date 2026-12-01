@@ -16,7 +16,7 @@ ROWS = [  # (día, sitio, texto pequeño junto al sitio, ciudad, rojo)
     ('12/12', 'VACACIONES', None, '', True),
     ('18/12', 'OSCARS PUB', None, 'VINARÒS', False),
     ('19/12', 'QUIJOTE PUB', None, 'VINARÒS', False),
-    ('23/12', 'BLENDDED.EVENTS', '(@FRENESI_CLUB)', 'VINARÒS', False),
+    ('23/12', 'BLENDDED.EVENTS', None, 'VINARÒS', False),
     ('24/12', 'OSCARS PUB', None, 'VINARÒS', False),
     ('31/12', '¿¿¿¿¿¿...........??????', None, '', False),
 ]

@@ -20,3 +20,4 @@
 | 2026-12-01 | versión | `cartel-diciembre_v13.png`: al lado de "BLENDDED.EVENTS" se añade "(@FRENESÍ/CLUB)" más pequeño (60 %), alineado a la línea base, para no desbordar la columna. Script: `03_trabajo/anadir_fecha_2312.py`. |
 | 2026-12-01 | versión | `cartel-diciembre_v14.png`: el paréntesis del 23/12 pasa a "(@FRENESI_CLUB)", el usuario real de Instagram. |
 | 2026-12-01 | versión | `cartel-diciembre_v15.png`: nuevo diseño de la lista en 3 columnas (día a 60 px del borde izquierdo, sitio centrado, ciudad a 60 px del borde derecho, sin comas). Todas las filas re-renderizadas en Oswald sobre el original limpio. Se añade VINARÒS al 23/12 (Frenesí está en Vinaròs, pendiente de confirmar con el usuario). Script: `03_trabajo/fechas_columnas.py`. |
+| 2026-12-01 | versión | `cartel-diciembre_v16.png`: se quita "(@FRENESI_CLUB)" del 23/12; queda "23/12 BLENDDED.EVENTS VINARÒS". Script: `03_trabajo/fechas_columnas.py`. |
