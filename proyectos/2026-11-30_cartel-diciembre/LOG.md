@@ -16,3 +16,4 @@
 | 2026-11-30 | versión | `cartel-diciembre_v09.png`: el 31/12 cambia la barra negra por "???????..........." (texto del usuario). `python3 03_trabajo/anadir_fecha_3112.py <salida> '???????...........'`. |
 | 2026-11-30 | versión | `cartel-diciembre_v10.png`: el 31/12 pasa a "¿¿¿¿¿¿...........??????" (texto del usuario). |
 | 2026-11-30 | versión | `cartel-diciembre_v11.png`: v10 + "23/12 @blendded.events" entre el 19/12 y el 24/12 (handle en minúsculas, tal cual). 8 filas, interlineado 45 px. Script: `03_trabajo/anadir_fecha_2312.py <salida> '¿¿¿¿¿¿...........??????'`. |
+| 2026-12-01 | versión | `cartel-diciembre_v12.png`: el 23/12 pasa a "BLENDDED.EVENTS" (mayúsculas, sin @), como pidió el usuario. Script: `03_trabajo/anadir_fecha_2312.py`. |
