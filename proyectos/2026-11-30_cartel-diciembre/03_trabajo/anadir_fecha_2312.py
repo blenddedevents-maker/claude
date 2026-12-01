@@ -1,4 +1,4 @@
-"""12/12 VACACIONES en rojo + 23/12 BLENDDED.EVENTS (@FRENESÍ/CLUB) + 31/12 por confirmar (texto o 'BARRA'). Sobre v03: inserta '12/12 VACACIONES' entre el 05/12 y el 18/12.
+"""12/12 VACACIONES en rojo + 23/12 BLENDDED.EVENTS (@FRENESI_CLUB) + 31/12 por confirmar (texto o 'BARRA'). Sobre v03: inserta '12/12 VACACIONES' entre el 05/12 y el 18/12.
 Se separa el texto del fondo (alpha por desmezcla de color), se limpia el fondo
 y se recolocan las filas con interlineado algo más justo para que quepan 6."""
 import sys
@@ -70,7 +70,7 @@ BAR_W = 240  # ancho de la barra si TEXT_31 == 'BARRA'
 # 4) recolocar: 6 filas, interlineado 54 px (antes 60)
 rows = [alpha[t - UP:t + DOWN] for t in TOPS]
 rows.insert(2, new)
-rows.insert(5, line('23/12', 'BLENDDED.EVENTS', '(@FRENESÍ/CLUB)'))
+rows.insert(5, line('23/12', 'BLENDDED.EVENTS', '(@FRENESI_CLUB)'))
 rows.append(line('31/12', TEXT_31))
 STEP = 45
 out_a = np.zeros_like(alpha)

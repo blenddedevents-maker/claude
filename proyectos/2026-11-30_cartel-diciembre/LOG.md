@@ -18,3 +18,4 @@
 | 2026-11-30 | versión | `cartel-diciembre_v11.png`: v10 + "23/12 @blendded.events" entre el 19/12 y el 24/12 (handle en minúsculas, tal cual). 8 filas, interlineado 45 px. Script: `03_trabajo/anadir_fecha_2312.py <salida> '¿¿¿¿¿¿...........??????'`. |
 | 2026-12-01 | versión | `cartel-diciembre_v12.png`: el 23/12 pasa a "BLENDDED.EVENTS" (mayúsculas, sin @), como pidió el usuario. Script: `03_trabajo/anadir_fecha_2312.py`. |
 | 2026-12-01 | versión | `cartel-diciembre_v13.png`: al lado de "BLENDDED.EVENTS" se añade "(@FRENESÍ/CLUB)" más pequeño (60 %), alineado a la línea base, para no desbordar la columna. Script: `03_trabajo/anadir_fecha_2312.py`. |
+| 2026-12-01 | versión | `cartel-diciembre_v14.png`: el paréntesis del 23/12 pasa a "(@FRENESI_CLUB)", el usuario real de Instagram. |
