@@ -15,3 +15,6 @@
 - v04 (feedback: dejar la imagen como el original): sin conversión a SDR. Se mantiene HEVC 10 bits HDR HLG bt2020
   (x265 crf 14, ~10 Mbps, audio copiado tal cual). Solo los subtítulos se pasan de sRGB a HLG (blanco 203 nits).
   Fidelidad fuera de subtítulos: PSNR 52 dB frente al original (visualmente idéntico). Se pierde la capa Dolby Vision del iPhone.
+- v05 (feedback: letra como `01_referencias/visual/estilo-subtitulos-tiktok.jpg`): Montserrat Black (OFL, npm @fontsource)
+  en MAYÚSCULAS, 40 px, blanca con borde oscuro y sombra dura; palabra clave en morado de marca (#A55FFF) en vez de rojo.
+  Se mantiene HDR del original.

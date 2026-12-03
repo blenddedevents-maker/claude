@@ -1,4 +1,5 @@
-"""Subtítulos estilo BLENDDED: serif blanca en contorno y brillo morado (solo letras).
+"""Subtítulos estilo TikTok con color de marca: Montserrat Black en mayúsculas, blanca con
+borde oscuro y sombra dura; la palabra clave en morado BLENDDED.
 
 Uso: python3 subtitular.py <video_entrada> <video_salida>
 Genera los subtítulos fotograma a fotograma (PIL) y los compone con ffmpeg.
@@ -11,14 +12,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 AQUI = Path(__file__).parent
-FUENTE = AQUI / "fuentes" / "playfair-display-latin-900-normal.ttf"
+FUENTE = AQUI / "fuentes" / "montserrat-latin-900-normal.ttf"
 
 W, H, FPS = 1080, 1920, 30
-TAM = 38                      # tamaño de letra (pequeño, discreto)
+TAM = 40                      # tamaño de letra (pequeño, discreto)
 Y_CENTRO = 1310               # ~68 % de alto, fuera de la UI de TikTok/Reels
 MORADO_FONDO = (26, 6, 52, 225)
 MORADO_BORDE = (138, 70, 255)
-LAVANDA = (205, 175, 255)
+LAVANDA = (165, 95, 255)       # morado de marca vivo para la palabra clave
+OSCURO = (14, 4, 26)
 BLANCO = (255, 255, 255)
 
 # (inicio, fin, texto, palabras destacadas en lavanda)
@@ -47,6 +49,8 @@ def estrella(draw, cx, cy, largo, grosor, color):
 def pastilla(texto, destacadas):
     """Solo letras: blanco con contorno morado oscuro, sombra y brillo morado."""
     palabras = texto.split(" ")
+    destacadas = {d.upper() for d in destacadas}
+    palabras = [w.upper() for w in palabras]
     esp = font.getlength(" ")
     ancho_txt = sum(font.getlength(p) for p in palabras) + esp * (len(palabras) - 1)
     asc, desc = font.getmetrics()
@@ -64,17 +68,11 @@ def pastilla(texto, destacadas):
         return c
 
     img = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    # brillo morado amplio (como el logo)
-    halo = capa_texto(lambda p: MORADO_BORDE + (255,), 6, MORADO_BORDE + (255,))
-    halo = halo.filter(ImageFilter.GaussianBlur(10))
-    halo.putalpha(halo.getchannel("A").point(lambda a: int(a * 0.8)))
-    img.alpha_composite(halo)
-    # sombra dura para leer sobre la barra blanca
-    img.alpha_composite(capa_texto(lambda p: MORADO_FONDO[:3] + (255,), 4, MORADO_FONDO[:3] + (255,), dy=3)
-                        .filter(ImageFilter.GaussianBlur(1.5)))
-    # contorno morado oscuro + relleno
+    # sombra dura desplazada (como la referencia)
+    img.alpha_composite(capa_texto(lambda p: OSCURO + (230,), 4, OSCURO + (230,), dy=5))
+    # borde oscuro + relleno blanco / morado
     img.alpha_composite(capa_texto(
-        lambda p: (LAVANDA if p in destacadas else BLANCO) + (255,), 3, MORADO_FONDO[:3] + (255,)))
+        lambda p: (LAVANDA if p in destacadas else BLANCO) + (255,), 4, OSCURO + (255,)))
     return img
 
 
