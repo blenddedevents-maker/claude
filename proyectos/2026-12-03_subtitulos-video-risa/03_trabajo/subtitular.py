@@ -1,4 +1,4 @@
-"""Subtítulos estilo BLENDDED: serif blanca en píldora morada oscura con brillo.
+"""Subtítulos estilo BLENDDED: serif blanca en contorno y brillo morado (solo letras).
 
 Uso: python3 subtitular.py <video_entrada> <video_salida>
 Genera los subtítulos fotograma a fotograma (PIL) y los compone con ffmpeg.
@@ -14,7 +14,7 @@ AQUI = Path(__file__).parent
 FUENTE = AQUI / "fuentes" / "playfair-display-latin-900-normal.ttf"
 
 W, H, FPS = 1080, 1920, 30
-TAM = 50                      # tamaño de letra (pequeño, discreto)
+TAM = 38                      # tamaño de letra (pequeño, discreto)
 Y_CENTRO = 1310               # ~68 % de alto, fuera de la UI de TikTok/Reels
 MORADO_FONDO = (26, 6, 52, 225)
 MORADO_BORDE = (138, 70, 255)
@@ -45,46 +45,36 @@ def estrella(draw, cx, cy, largo, grosor, color):
 
 
 def pastilla(texto, destacadas):
-    """Dibuja un subtítulo completo en un RGBA ajustado a su tamaño."""
+    """Solo letras: blanco con contorno morado oscuro, sombra y brillo morado."""
     palabras = texto.split(" ")
     esp = font.getlength(" ")
     ancho_txt = sum(font.getlength(p) for p in palabras) + esp * (len(palabras) - 1)
     asc, desc = font.getmetrics()
-    pad_x, pad_y, margen = 34, 18, 60
-    bw, bh = int(ancho_txt + 2 * pad_x), int(asc + desc + 2 * pad_y - 8)
-    cw, ch = bw + 2 * margen, bh + 2 * margen
+    margen = 40
+    cw, ch = int(ancho_txt) + 2 * margen, asc + desc + 2 * margen
+
+    def capa_texto(color_fn, trazo=0, trazo_col=None, dy=0):
+        c = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        d = ImageDraw.Draw(c)
+        x = margen
+        for p in palabras:
+            d.text((x, margen + dy), p, font=font, fill=color_fn(p),
+                   stroke_width=trazo, stroke_fill=trazo_col)
+            x += font.getlength(p) + esp
+        return c
+
     img = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    caja = (margen, margen, margen + bw, margen + bh)
-    r = bh // 2
-
-    # halo morado exterior
-    halo = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    ImageDraw.Draw(halo).rounded_rectangle(caja, r, fill=MORADO_BORDE + (150,))
-    img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(18)))
-
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle(caja, r, fill=MORADO_FONDO, outline=MORADO_BORDE + (200,), width=2)
-
-    # texto con ligero brillo
-    capa = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    dc = ImageDraw.Draw(capa)
-    x, y = margen + pad_x, margen + pad_y - 6
-    for p in palabras:
-        col = LAVANDA if p in destacadas else BLANCO
-        dc.text((x, y), p, font=font, fill=col + (255,))
-        x += font.getlength(p) + esp
-    brillo = capa.filter(ImageFilter.GaussianBlur(6))
-    brillo.putalpha(brillo.getchannel("A").point(lambda a: a * 0.55))
-    img.alpha_composite(brillo)
-    img.alpha_composite(capa)
-
-    # destello en la esquina superior derecha
-    dest = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    dd = ImageDraw.Draw(dest)
-    sx, sy = margen + bw - r * 0.55, margen + 4
-    estrella(dd, sx, sy, 26, 3, (150, 190, 255, 255))
-    img.alpha_composite(dest.filter(ImageFilter.GaussianBlur(5)))
-    estrella(ImageDraw.Draw(img), sx, sy, 20, 2, (255, 255, 255, 255))
+    # brillo morado amplio (como el logo)
+    halo = capa_texto(lambda p: MORADO_BORDE + (255,), 6, MORADO_BORDE + (255,))
+    halo = halo.filter(ImageFilter.GaussianBlur(10))
+    halo.putalpha(halo.getchannel("A").point(lambda a: int(a * 0.8)))
+    img.alpha_composite(halo)
+    # sombra dura para leer sobre la barra blanca
+    img.alpha_composite(capa_texto(lambda p: MORADO_FONDO[:3] + (255,), 4, MORADO_FONDO[:3] + (255,), dy=3)
+                        .filter(ImageFilter.GaussianBlur(1.5)))
+    # contorno morado oscuro + relleno
+    img.alpha_composite(capa_texto(
+        lambda p: (LAVANDA if p in destacadas else BLANCO) + (255,), 3, MORADO_FONDO[:3] + (255,)))
     return img
 
 

@@ -9,3 +9,5 @@
 - Transcripción: la música tapa la voz. Solo "Sí, perdona, ¿qué decías?" es segura; frases 1 y 3 son interpretación.
 - v01: `04_salidas/borradores/video-subtitulado_v01.mp4` — Playfair Display 900 a 50 px, píldora morada oscura
   con halo, destello en la esquina, palabra clave en lavanda, entrada con rebote. Script: `03_trabajo/subtitular.py`.
+- v02 (feedback: "solo letras y más pequeños"): sin cápsula ni destello; letra 38 px (antes 50), blanca con
+  contorno morado oscuro, sombra corta y brillo morado tipo logo. Lavanda en la palabra clave se mantiene.
