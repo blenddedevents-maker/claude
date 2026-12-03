@@ -93,15 +93,19 @@ def main(entrada, salida):
     n = int(round(dur * FPS))
     pastillas = [pastilla(t, d) for _, _, t, d in SUBS]
 
-    tonemap = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
-               "tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
+    # Se respeta el vídeo original tal cual (HEVC 10 bits, HDR HLG, bt2020): sin tonemap.
+    # Solo los subtítulos se convierten de sRGB a HLG (blanco = 203 nits, el blanco de referencia).
+    subs_hlg = ("format=gbrap,zscale=tin=bt709:pin=bt709:min=gbr:t=arib-std-b67:p=bt2020:m=gbr:npl=203,"
+                "format=gbrap10le,scale=out_color_matrix=bt2020:out_range=tv,format=yuva444p10le")
     cmd = [
         "ffmpeg", "-v", "error", "-y", "-i", entrada,
         "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-filter_complex", f"[0:v]{tonemap}[v];[v][1:v]overlay=0:0:format=auto,format=yuv420p[out]",
-        "-map", "[out]", "-map", "0:a", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
-        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", salida,
+        "-filter_complex",
+        f"[1:v]{subs_hlg}[s];[0:v][s]overlay=0:0:format=yuv420p10,format=yuv420p10le[out]",
+        "-map", "[out]", "-map", "0:a", "-c:v", "libx265", "-crf", "14", "-preset", "slow",
+        "-x265-params", "colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:log-level=error",
+        "-color_primaries", "bt2020", "-color_trc", "arib-std-b67", "-colorspace", "bt2020nc",
+        "-tag:v", "hvc1", "-c:a", "copy", "-movflags", "+faststart", salida,
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     vacio = Image.new("RGBA", (W, H), (0, 0, 0, 0))

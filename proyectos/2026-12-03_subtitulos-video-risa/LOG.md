@@ -12,3 +12,6 @@
 - v02 (feedback: "solo letras y más pequeños"): sin cápsula ni destello; letra 38 px (antes 50), blanca con
   contorno morado oscuro, sombra corta y brillo morado tipo logo. Lavanda en la palabra clave se mantiene.
 - v03: frase 3 corregida por el usuario -> "Me pones un Jäger Red Bull, porfa" (Jäger Red Bull en lavanda). Frase 1 pendiente de confirmar.
+- v04 (feedback: dejar la imagen como el original): sin conversión a SDR. Se mantiene HEVC 10 bits HDR HLG bt2020
+  (x265 crf 14, ~10 Mbps, audio copiado tal cual). Solo los subtítulos se pasan de sRGB a HLG (blanco 203 nits).
+  Fidelidad fuera de subtítulos: PSNR 52 dB frente al original (visualmente idéntico). Se pierde la capa Dolby Vision del iPhone.
