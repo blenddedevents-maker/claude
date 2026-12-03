@@ -25,7 +25,7 @@ BLANCO = (255, 255, 255)
 SUBS = [
     (0.05, 1.35, "Hola buenas, ¿tenéis cubatas?", {"cubatas?"}),
     (3.40, 4.90, "Sí, perdona, ¿qué decías?", {"¿qué", "decías?"}),
-    (5.40, 6.40, "Me pones dos, porfa", {"porfa"}),
+    (5.30, 6.40, "Me pones un Jäger Red Bull, porfa", {"Jäger", "Red", "Bull,"}),
     (6.40, 7.10, "Voy.", {"Voy."}),
 ]
 

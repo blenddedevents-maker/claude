@@ -11,3 +11,4 @@
   con halo, destello en la esquina, palabra clave en lavanda, entrada con rebote. Script: `03_trabajo/subtitular.py`.
 - v02 (feedback: "solo letras y más pequeños"): sin cápsula ni destello; letra 38 px (antes 50), blanca con
   contorno morado oscuro, sombra corta y brillo morado tipo logo. Lavanda en la palabra clave se mantiene.
+- v03: frase 3 corregida por el usuario -> "Me pones un Jäger Red Bull, porfa" (Jäger Red Bull en lavanda). Frase 1 pendiente de confirmar.
