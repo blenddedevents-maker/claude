@@ -18,3 +18,4 @@
 - v05 (feedback: letra como `01_referencias/visual/estilo-subtitulos-tiktok.jpg`): Montserrat Black (OFL, npm @fontsource)
   en MAYÚSCULAS, 40 px, blanca con borde oscuro y sombra dura; palabra clave en morado de marca (#A55FFF) en vez de rojo.
   Se mantiene HDR del original.
+- v06: frase 3 -> "Ponme un Jäger Red Bull, porfa" (corrección del usuario).
