@@ -62,19 +62,19 @@ base = gray + (base - gray) * sat_keep
 if variante == "rojo":
     stops = [
         (0.00, (0.10, 0.02, 0.05)),   # negro vino
-        (0.30, (0.30, 0.12, 0.16)),   # granate
-        (0.55, (0.60, 0.40, 0.42)),   # rojo rosado
-        (0.80, (0.88, 0.78, 0.78)),   # rosa pálido
-        (1.00, (0.98, 0.94, 0.93)),   # blanco cálido
+        (0.30, (0.36, 0.07, 0.13)),   # granate
+        (0.55, (0.72, 0.30, 0.36)),   # rojo rosado
+        (0.80, (0.94, 0.72, 0.72)),   # rosa pálido
+        (1.00, (0.99, 0.90, 0.89)),   # blanco cálido
     ]
     halo_col = np.array([0.95, 0.12, 0.22], dtype=np.float32)
 else:  # mix morado + rojizo
     stops = [
         (0.00, (0.08, 0.03, 0.09)),   # negro ciruela
-        (0.30, (0.27, 0.13, 0.24)),   # berenjena
-        (0.55, (0.58, 0.40, 0.54)),   # magenta / morado rojizo
-        (0.80, (0.86, 0.79, 0.88)),   # lavanda rosada
-        (1.00, (0.96, 0.95, 0.97)),   # blanco lila
+        (0.30, (0.30, 0.08, 0.28)),   # berenjena
+        (0.55, (0.66, 0.30, 0.56)),   # magenta / morado rojizo
+        (0.80, (0.88, 0.72, 0.92)),   # lavanda rosada
+        (1.00, (0.96, 0.92, 0.99)),   # blanco lila
     ]
     halo_col = np.array([0.85, 0.15, 0.55], dtype=np.float32)
 
@@ -82,13 +82,13 @@ xs = np.array([p for p, _ in stops], dtype=np.float32)
 cols = np.array([c for _, c in stops], dtype=np.float32)
 L = np.clip(lum * 0.86 + 0.08, 0, 1)  # bajar contraste / negros lavados
 mapped = np.stack([np.interp(L, xs, cols[:, i]) for i in range(3)], axis=2)
-graded = 0.70 * mapped + 0.30 * base
+graded = 0.88 * mapped + 0.12 * base
 
 # 4) Halo de color en los bordes del arrastre (aberración / fuga de luz)
 edge = np.abs(smear - soft).mean(axis=2)
 edge = nd.gaussian_filter(edge, sigma=10 * s)
 edge = np.clip(edge / (edge.max() + 1e-6) * 1.6, 0, 1)[..., None]
-graded = graded + edge * halo_col * 0.15 - edge * 0.03
+graded = graded + edge * halo_col * 0.28 - edge * 0.03
 
 # separación cromática horizontal sutil
 r = np.roll(graded[..., 0], int(3 * s), axis=1)
@@ -97,7 +97,7 @@ graded = np.stack([r, graded[..., 1], b], axis=2)
 
 # fuga de color en la parte superior (como el cielo morado del cartel)
 top = np.clip(1 - yy / (h * 0.45), 0, 1)[..., None] ** 2
-graded = 1 - (1 - graded) * (1 - top * halo_col * 0.12)
+graded = 1 - (1 - graded) * (1 - top * halo_col * 0.30)
 
 # 5) Viñeta suave
 vd = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)

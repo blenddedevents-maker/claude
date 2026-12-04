@@ -10,3 +10,4 @@
 - v01: demasiado borroso y saturado, el sujeto no se reconocía. Descartado.
 - v02: menos arrastre, color más contenido, sujeto legible. Enviado para revisión.
 - v03: a petición del usuario, menos exagerado (menos arrastre, halo y grano; más color original). `efecto_v02.py` guarda los parámetros de v02.
+- v04: mismo borroso que v03, más color (degradado más saturado, más halo y fuga superior). `efecto_v03.py` guarda v03.
