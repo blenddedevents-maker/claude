@@ -1,0 +1,114 @@
+"""Efecto 'ghost blur' tipo cartel dimelogarba, con grade morado-rojizo.
+
+Uso: python3 efecto.py entrada.jpg salida.jpg [variante]
+variantes: mix (morado+rojo), rojo (más rojizo)
+"""
+import sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+
+src, dst = sys.argv[1], sys.argv[2]
+variante = sys.argv[3] if len(sys.argv) > 3 else "mix"
+rng = np.random.default_rng(7)
+
+img = np.asarray(Image.open(src).convert("RGB")).astype(np.float32) / 255.0
+h, w, _ = img.shape
+s = w / 1080.0  # escala respecto al tamaño original
+
+
+def motion_h(a, length):
+    return nd.uniform_filter1d(a, size=max(3, int(length)), axis=1, mode="nearest")
+
+
+def motion_diag(a, length, angle_deg):
+    # rota, aplica blur horizontal y deshace la rotación
+    r = nd.rotate(a, angle_deg, axes=(1, 0), reshape=False, order=1, mode="nearest")
+    r = motion_h(r, length)
+    return nd.rotate(r, -angle_deg, axes=(1, 0), reshape=False, order=1, mode="nearest")
+
+
+# 1) Desenfoque de movimiento + fantasma (doble exposición desplazada)
+soft = nd.gaussian_filter(img, sigma=(2.2 * s, 2.2 * s, 0))
+smear = motion_h(img, 140 * s)
+smear2 = motion_diag(img, 90 * s, 8)
+ghost = np.roll(motion_h(img, 40 * s), int(-70 * s), axis=1)
+ghost2 = np.roll(nd.gaussian_filter(img, sigma=(6 * s, 6 * s, 0)), int(55 * s), axis=1)
+
+# máscara: zona central algo más nítida, bordes y parte alta más arrastrados
+yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+cx, cy = w * 0.62, h * 0.42  # aprox. la gorra
+d = np.sqrt(((xx - cx) / w) ** 2 + ((yy - cy) / h) ** 2)
+m = np.clip((d - 0.10) / 0.45, 0, 1)[..., None]
+m = 0.35 + 0.65 * m  # nunca 100 % nítido
+
+base = soft * (1 - m) + (0.6 * smear + 0.4 * smear2) * m
+base = 0.72 * base + 0.16 * ghost + 0.12 * ghost2
+# "lighten" del fantasma para que los blancos se coman las formas
+base = np.maximum(base, 0.85 * ghost) * 0.5 + base * 0.5
+
+# 2) Glow de altas luces (bloom)
+lum = base @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+hi = np.clip((lum - 0.6) / 0.4, 0, 1)[..., None] * base
+bloom = motion_h(nd.gaussian_filter(hi, sigma=(18 * s, 18 * s, 0)), 120 * s)
+base = 1 - (1 - base) * (1 - 0.55 * bloom)  # screen
+
+# 3) Grade: desaturar, levantar negros, mapear a degradado de color
+lum = base @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+sat_keep = 0.22
+gray = np.repeat(lum[..., None], 3, axis=2)
+base = gray + (base - gray) * sat_keep
+
+if variante == "rojo":
+    stops = [
+        (0.00, (0.10, 0.02, 0.05)),   # negro vino
+        (0.30, (0.32, 0.06, 0.14)),   # granate
+        (0.55, (0.66, 0.24, 0.34)),   # rojo rosado
+        (0.80, (0.90, 0.68, 0.70)),   # rosa pálido
+        (1.00, (0.98, 0.94, 0.93)),   # blanco cálido
+    ]
+    halo_col = np.array([0.95, 0.12, 0.22], dtype=np.float32)
+else:  # mix morado + rojizo
+    stops = [
+        (0.00, (0.08, 0.03, 0.09)),   # negro ciruela
+        (0.30, (0.30, 0.08, 0.24)),   # berenjena
+        (0.55, (0.62, 0.26, 0.48)),   # magenta / morado rojizo
+        (0.80, (0.88, 0.72, 0.86)),   # lavanda rosada
+        (1.00, (0.96, 0.95, 0.97)),   # blanco lila
+    ]
+    halo_col = np.array([0.85, 0.15, 0.55], dtype=np.float32)
+
+xs = np.array([p for p, _ in stops], dtype=np.float32)
+cols = np.array([c for _, c in stops], dtype=np.float32)
+L = np.clip(lum * 0.86 + 0.08, 0, 1)  # bajar contraste / negros lavados
+mapped = np.stack([np.interp(L, xs, cols[:, i]) for i in range(3)], axis=2)
+graded = 0.80 * mapped + 0.20 * base
+
+# 4) Halo de color en los bordes del arrastre (aberración / fuga de luz)
+edge = np.abs(smear - soft).mean(axis=2)
+edge = nd.gaussian_filter(edge, sigma=10 * s)
+edge = np.clip(edge / (edge.max() + 1e-6) * 1.6, 0, 1)[..., None]
+graded = graded + edge * halo_col * 0.45 - edge * 0.08
+
+# separación cromática horizontal sutil
+r = np.roll(graded[..., 0], int(6 * s), axis=1)
+b = np.roll(graded[..., 2], int(-6 * s), axis=1)
+graded = np.stack([r, graded[..., 1], b], axis=2)
+
+# fuga de color en la parte superior (como el cielo morado del cartel)
+top = np.clip(1 - yy / (h * 0.45), 0, 1)[..., None] ** 2
+graded = 1 - (1 - graded) * (1 - top * halo_col * 0.28)
+
+# 5) Viñeta suave
+vd = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+graded *= (1 - 0.22 * np.clip(vd - 0.55, 0, 1))[..., None]
+
+# 6) Grano
+grain = rng.normal(0, 1, (h, w)).astype(np.float32)
+grain = nd.gaussian_filter(grain, 0.7 * s)
+grain = grain / grain.std()
+graded = graded + grain[..., None] * 0.045
+
+out = (np.clip(graded, 0, 1) * 255 + 0.5).astype(np.uint8)
+Image.fromarray(out).save(dst, quality=95)
+print("ok", dst, out.shape)
