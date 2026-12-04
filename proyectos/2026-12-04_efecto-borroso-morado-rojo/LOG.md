@@ -9,3 +9,4 @@
 - Script: `03_trabajo/efecto.py` (variantes `mix` = morado+rojizo, `rojo` = más rojizo). `efecto_v01.py` guarda los parámetros de v01.
 - v01: demasiado borroso y saturado, el sujeto no se reconocía. Descartado.
 - v02: menos arrastre, color más contenido, sujeto legible. Enviado para revisión.
+- v03: a petición del usuario, menos exagerado (menos arrastre, halo y grano; más color original). `efecto_v02.py` guarda los parámetros de v02.

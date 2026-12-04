@@ -29,33 +29,33 @@ def motion_diag(a, length, angle_deg):
 
 
 # 1) Desenfoque de movimiento + fantasma (doble exposición desplazada)
-soft = nd.gaussian_filter(img, sigma=(1.2 * s, 1.2 * s, 0))
-smear = motion_h(img, 90 * s)
-smear2 = motion_diag(img, 60 * s, 8)
-ghost = np.roll(motion_h(img, 40 * s), int(-70 * s), axis=1)
-ghost2 = np.roll(nd.gaussian_filter(img, sigma=(6 * s, 6 * s, 0)), int(55 * s), axis=1)
+soft = nd.gaussian_filter(img, sigma=(0.6 * s, 0.6 * s, 0))
+smear = motion_h(img, 55 * s)
+smear2 = motion_diag(img, 35 * s, 8)
+ghost = np.roll(motion_h(img, 25 * s), int(-40 * s), axis=1)
+ghost2 = np.roll(nd.gaussian_filter(img, sigma=(6 * s, 6 * s, 0)), int(30 * s), axis=1)
 
 # máscara: zona central algo más nítida, bordes y parte alta más arrastrados
 yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
 cx, cy = w * 0.62, h * 0.42  # aprox. la gorra
 d = np.sqrt(((xx - cx) / w) ** 2 + ((yy - cy) / h) ** 2)
 m = np.clip((d - 0.18) / 0.45, 0, 1)[..., None]
-m = 0.12 + 0.6 * m  # nunca 100 % nítido
+m = 0.05 + 0.4 * m  # nunca 100 % nítido
 
 base = soft * (1 - m) + (0.6 * smear + 0.4 * smear2) * m
-base = 0.80 * base + 0.12 * ghost + 0.08 * ghost2
+base = 0.88 * base + 0.07 * ghost + 0.05 * ghost2
 # "lighten" del fantasma para que los blancos se coman las formas
-base = np.maximum(base, 0.85 * ghost) * 0.3 + base * 0.7
+base = np.maximum(base, 0.85 * ghost) * 0.15 + base * 0.85
 
 # 2) Glow de altas luces (bloom)
 lum = base @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
 hi = np.clip((lum - 0.6) / 0.4, 0, 1)[..., None] * base
 bloom = motion_h(nd.gaussian_filter(hi, sigma=(18 * s, 18 * s, 0)), 120 * s)
-base = 1 - (1 - base) * (1 - 0.35 * bloom)  # screen
+base = 1 - (1 - base) * (1 - 0.22 * bloom)  # screen
 
 # 3) Grade: desaturar, levantar negros, mapear a degradado de color
 lum = base @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
-sat_keep = 0.22
+sat_keep = 0.35
 gray = np.repeat(lum[..., None], 3, axis=2)
 base = gray + (base - gray) * sat_keep
 
@@ -82,22 +82,22 @@ xs = np.array([p for p, _ in stops], dtype=np.float32)
 cols = np.array([c for _, c in stops], dtype=np.float32)
 L = np.clip(lum * 0.86 + 0.08, 0, 1)  # bajar contraste / negros lavados
 mapped = np.stack([np.interp(L, xs, cols[:, i]) for i in range(3)], axis=2)
-graded = 0.85 * mapped + 0.15 * base
+graded = 0.70 * mapped + 0.30 * base
 
 # 4) Halo de color en los bordes del arrastre (aberración / fuga de luz)
 edge = np.abs(smear - soft).mean(axis=2)
 edge = nd.gaussian_filter(edge, sigma=10 * s)
 edge = np.clip(edge / (edge.max() + 1e-6) * 1.6, 0, 1)[..., None]
-graded = graded + edge * halo_col * 0.30 - edge * 0.05
+graded = graded + edge * halo_col * 0.15 - edge * 0.03
 
 # separación cromática horizontal sutil
-r = np.roll(graded[..., 0], int(6 * s), axis=1)
-b = np.roll(graded[..., 2], int(-6 * s), axis=1)
+r = np.roll(graded[..., 0], int(3 * s), axis=1)
+b = np.roll(graded[..., 2], int(-3 * s), axis=1)
 graded = np.stack([r, graded[..., 1], b], axis=2)
 
 # fuga de color en la parte superior (como el cielo morado del cartel)
 top = np.clip(1 - yy / (h * 0.45), 0, 1)[..., None] ** 2
-graded = 1 - (1 - graded) * (1 - top * halo_col * 0.22)
+graded = 1 - (1 - graded) * (1 - top * halo_col * 0.12)
 
 # 5) Viñeta suave
 vd = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
@@ -107,7 +107,7 @@ graded *= (1 - 0.22 * np.clip(vd - 0.55, 0, 1))[..., None]
 grain = rng.normal(0, 1, (h, w)).astype(np.float32)
 grain = nd.gaussian_filter(grain, 0.7 * s)
 grain = grain / grain.std()
-graded = graded + grain[..., None] * 0.04
+graded = graded + grain[..., None] * 0.028
 
 out = (np.clip(graded, 0, 1) * 255 + 0.5).astype(np.uint8)
 Image.fromarray(out).save(dst, quality=95)
