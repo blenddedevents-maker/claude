@@ -61,7 +61,7 @@ Alex Giménez</textarea>
     <label>Entradas en</label><input type="text" id="entradas" value="Forvenues">
 
     <h2>Semáforo</h2>
-    <label class="check"><input type="checkbox" id="sem" checked> Mostrar semáforo</label>
+    <label class="check"><input type="checkbox" id="sem"> Mostrar leyenda del semáforo</label>
     <div class="luz"><span class="punto" style="background:#ff2d55"></span><input type="text" id="l1" value="Tienes novia"></div>
     <div class="luz"><span class="punto" style="background:#ffc400"></span><input type="text" id="l2" value="Lío, pero nada serio"></div>
     <div class="luz"><span class="punto" style="background:#22e07a"></span><input type="text" id="l3" value="Libre"></div>
@@ -126,7 +126,7 @@ function mascaraLuces() {
   for (let i = 0; i < p.length; i += 4) {
     const mx = Math.max(p[i], p[i + 1], p[i + 2]), mn = Math.min(p[i], p[i + 1], p[i + 2]);
     const v = mx / 255, sat = mx ? (mx - mn) / mx : 0;
-    p[i + 3] = 255 * ss(0.8, 0.97, v) * ss(0.5, 0.72, sat) * (p[i + 3] / 255);
+    p[i + 3] = 255 * ss(0.8, 0.95, v) * ss(0.46, 0.56, sat) * (p[i + 3] / 255);
   }
   c.putImageData(d, 0, 0);
   return o;

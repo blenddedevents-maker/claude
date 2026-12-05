@@ -12,3 +12,4 @@
 | 2026-12-05 | decisión | Usuario aporta foto de semáforo (captura de visor: 02_assets/entrada/foto-semaforo_captura.jpg). Botones del visor eliminados con inpainting → 02_assets/generados/foto-semaforo-limpia_v01.jpg. |
 | 2026-12-05 | instalación | opencv-python-headless (pip) para limpiar la captura (script 03_trabajo/scripts/limpiar-captura.py). |
 | 2026-12-05 | versión | v02: control "Conservar luces de color" (las luces rojas/verdes no se tiñen de morado y brillan), zoom hasta 0.5 con relleno desenfocado, franja del semáforo en cristal esmerilado. Ejemplo con zoom 1.08 · horiz 0.42 · vert 0.15. |
+| 2026-12-05 | versión | v03: sin leyenda del semáforo (queda como opción desactivada en la plantilla). Ajuste de "conservar luces" para que la luz verde recupere color. Ejemplo con zoom 1 · horiz 0.45 · vert 0.5. |
