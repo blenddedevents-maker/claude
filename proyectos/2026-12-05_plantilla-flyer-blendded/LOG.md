@@ -18,3 +18,4 @@
 | 2026-12-05 | versión | v04: estilo urbano (por defecto) — foto en B/N contrastada con duotono morado, grano de fotocopia, cinta superior con texto, temática a rotulador amarillo, pegatinas rojo/amarillo/verde, fecha gigante en Anton gastada, etiquetas tipo pegatina. El estilo elegante sigue disponible en un selector. |
 | 2026-12-05 | decisión | Usuario aporta logo oficial cromado en PNG transparente (02_assets/entrada/logo-blendded-cromado.png). Sustituye a la recreación tipográfica en ambos estilos. Copia recortada a 1400px en 03_trabajo/logo-blendded_1400.png, incrustada en la plantilla. |
 | 2026-12-05 | versión | v05: estilo urbano con el logo oficial; temática y pegatinas bajadas para no pisar el destello inferior del logo. |
+| 2026-12-05 | versión | v06: temática "Semáforo" (antes "Fiesta del semáforo"), rotulador más grande y bajado para no tocar el destello del logo. |
