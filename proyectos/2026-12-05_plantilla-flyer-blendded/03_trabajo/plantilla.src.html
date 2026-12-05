@@ -33,7 +33,10 @@ button { width:100%; margin-top:22px; padding:14px; border:0; border-radius:10px
   <div class="lienzo"><canvas id="c" width="1080" height="1350"></canvas></div>
   <form id="f" autocomplete="off">
     <h1>BLENDDED</h1>
-    <div class="nota">Plantilla de cartel · post Instagram 1080×1350</div>
+    <div class="nota">Plantilla de cartel · Instagram post 1080×1350 / story 1080×1920</div>
+
+    <h2>Formato</h2>
+    <select id="formato"><option value="post" selected>Post 4:5 (1080×1350)</option><option value="story">Story 9:16 (1080×1920)</option></select>
 
     <h2>Estilo</h2>
     <select id="estilo"><option value="urbano" selected>Urbano</option><option value="elegante">Elegante (v03)</option></select>
@@ -78,7 +81,15 @@ Alex Giménez</textarea>
 </div>
 
 <script>
-const W = 1080, H = 1350, M = 64;
+const W = 1080, M = 64;
+let H = 1350;
+// desplazamientos para la story: arriba deja libre la barra de Instagram, abajo la zona de respuesta
+let T = 0, B = 0;
+function ajustarFormato() {
+  const story = $('formato').value === 'story';
+  H = story ? 1920 : 1350; T = story ? 250 : 0; B = story ? 290 : 0;
+  if (cv.height !== H) cv.height = H;
+}
 const cv = document.getElementById('c');
 let ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -232,8 +243,10 @@ function ajustar(t, x, y, maxW, size, peso, fam, color, align = 'center', track 
 }
 
 function render() {
+  ajustarFormato();
   if ($('estilo').value === 'urbano') return renderUrbano();
   fondo();
+  ctx.save(); ctx.translate(0, (H - 1350) / 2);
   const yl = logo();
   // esquinas
   texto($('sala').value.toUpperCase(), M, 78, '700 20px "Inter Tight"', 'rgba(255,255,255,0.8)', 'left', 6);
@@ -275,6 +288,7 @@ function render() {
   ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(M, ey, ew, 46, 23); ctx.fill();
   ctx.restore();
   texto(ent, M + 28, ey + 31, '800 20px "Inter Tight"', '#ffffff', 'left', 5);
+  ctx.restore();
 }
 
 
@@ -305,12 +319,12 @@ function fondoUrbano() {
     ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = kl * 0.6; ctx.filter = 'blur(14px)'; ctx.drawImage(m, 0, 0);
     ctx.restore();
   }
-  let g = ctx.createLinearGradient(0, 0, 0, 460);
+  let g = ctx.createLinearGradient(0, 0, 0, 460 + T);
   g.addColorStop(0, 'rgba(8,4,12,0.85)'); g.addColorStop(1, 'rgba(8,4,12,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 460);
-  g = ctx.createLinearGradient(0, 760, 0, H);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 460 + T);
+  g = ctx.createLinearGradient(0, 760 + B, 0, H);
   g.addColorStop(0, 'rgba(8,4,12,0)'); g.addColorStop(0.5, 'rgba(8,4,12,0.8)'); g.addColorStop(1, 'rgba(8,4,12,0.96)');
-  ctx.fillStyle = g; ctx.fillRect(0, 760, W, H - 760);
+  ctx.fillStyle = g; ctx.fillRect(0, 760 + B, W, H - 760 - B);
 }
 
 function grano(cant) {
@@ -392,11 +406,11 @@ function renderUrbano() {
   const fecha = $('fecha').value;
 
   // cinta superior
-  if ($('cinta').checked) cinta(70, -2.5, `${sala}  ·  ${ciudad}  ·  ${fecha}`, '#0b0710', '#ffffff');
+  if ($('cinta').checked) cinta(70 + T, -2.5, `${sala}  ·  ${ciudad}  ·  ${fecha}`, '#0b0710', '#ffffff');
 
   // logo oficial
   const yl = 330;
-  dibujarLogo(W / 2, 200, W + 10, 0);
+  dibujarLogo(W / 2, 200 + T, W + 10, 0);
 
   // temática en bloque gigante, tinta lila impresa
   const tema = $('tema').value.toUpperCase();
@@ -404,23 +418,23 @@ function renderUrbano() {
     ctx.font = '400 300px Anton'; ctx.letterSpacing = '2px';
     const ts = Math.min(210, 300 * (W - 2 * M) * 0.72 / ctx.measureText(tema).width);
     ctx.font = `400 ${ts}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = TINTA; ctx.fillText(tema, W / 2, 545);
+    ctx.fillStyle = TINTA; ctx.fillText(tema, W / 2, 545 + T);
     ctx.letterSpacing = '0px';
   }, 5, 1);
 
   // pegatinas de semáforo
   if ($('pegatinas').checked) {
-    pegatina(W - M - 150, 585, 30, '#ff2d55');
-    pegatina(W - M - 82, 617, 30, '#ffc400');
-    pegatina(W - M - 12, 591, 30, '#22e07a');
+    pegatina(W - M - 150, 585 + T, 30, '#ff2d55');
+    pegatina(W - M - 82, 617 + T, 30, '#ffc400');
+    pegatina(W - M - 12, 591 + T, 30, '#22e07a');
   }
   if ($('sem').checked) {
     const n = [$('l1').value, $('l2').value, $('l3').value], cols = ['#ff2d55', '#ffc400', '#22e07a'];
-    n.forEach((t, i) => etiqueta(t.toUpperCase(), M, 820 + i * 52, -1, 30, cols[i], '#0b0710'));
+    n.forEach((t, i) => etiqueta(t.toUpperCase(), M, 820 + B + i * 52, -1, 30, cols[i], '#0b0710'));
   }
 
   // bloque inferior
-  const yb = 1190;
+  const yb = 1190 + B;
   ctx.font = '400 250px Anton'; ctx.letterSpacing = '-4px';
   const fw = ctx.measureText(fecha).width; ctx.letterSpacing = '0px';
   impreso(() => {
@@ -458,7 +472,7 @@ $('descargar').addEventListener('click', () => {
     const a = document.createElement('a');
     const nombre = ($('tema').value + '-' + $('fecha').value).toLowerCase()
       .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
-    a.href = URL.createObjectURL(b); a.download = 'blendded_' + nombre + '.png'; a.click();
+    a.href = URL.createObjectURL(b); a.download = 'blendded_' + nombre + '_' + $('formato').value + '.png'; a.click();
   }, 'image/png');
 });
 
