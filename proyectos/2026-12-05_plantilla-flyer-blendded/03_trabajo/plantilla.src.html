@@ -78,7 +78,8 @@ Alex Giménez</textarea>
 
 <script>
 const W = 1080, H = 1350, M = 64;
-const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const cv = document.getElementById('c');
+let ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
 let foto = null;
 const LOGO = new Image(); LOGO.src = '__LOGO__';
@@ -369,6 +370,21 @@ function pegatina(x, y, r, color) {
   ctx.restore();
 }
 
+const TINTA = '#e4ccff';
+function impreso(dibujo, seed, fuerza = 1) {
+  // pinta en una capa aparte y le quita tinta (efecto serigrafía/cartel impreso) sin agujerear el fondo
+  const o = document.createElement('canvas'); o.width = W; o.height = H;
+  const real = ctx; ctx = o.getContext('2d');
+  dibujo();
+  const r = ruido(seed);
+  ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 16000 * fuerza; i++) { ctx.globalAlpha = 0.2 + r() * 0.5; ctx.beginPath(); ctx.arc(r() * W, r() * H, 0.4 + r() * 1.1, 0, 7); ctx.fill(); }
+  for (let i = 0; i < 120 * fuerza; i++) { ctx.globalAlpha = 0.1 + r() * 0.2; ctx.fillRect(r() * W, r() * H, 30 + r() * 200, 0.6 + r()); }
+  for (let i = 0; i < 40 * fuerza; i++) { ctx.globalAlpha = 0.08 + r() * 0.15; ctx.beginPath(); ctx.arc(r() * W, r() * H, 20 + r() * 70, 0, 7); ctx.fill(); }
+  ctx.restore();
+  ctx = real; ctx.drawImage(o, 0, 0);
+}
+
 function renderUrbano() {
   fondoUrbano();
   const sala = $('sala').value.toUpperCase(), ciudad = $('ciudad').value.toUpperCase();
@@ -381,20 +397,21 @@ function renderUrbano() {
   const yl = 330;
   dibujarLogo(W / 2, yl - 70, W + 10, -1.5);
 
-  // temática a rotulador
-  ctx.save(); ctx.translate(W / 2 + 10, yl + 185); ctx.rotate(-4 * Math.PI / 180);
-  let ts = 130; ctx.font = `400 ${ts}px "Permanent Marker"`;
-  while (ctx.measureText($('tema').value).width > W - 2 * M - 120 && ts > 30) { ts--; ctx.font = `400 ${ts}px "Permanent Marker"`; }
-  ctx.textAlign = 'center';
-  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 14;
-  ctx.fillStyle = '#ffd60a'; ctx.fillText($('tema').value, 0, 0);
-  ctx.restore();
+  // temática en bloque gigante, tinta lila impresa
+  const tema = $('tema').value.toUpperCase();
+  impreso(() => {
+    ctx.font = '400 300px Anton'; ctx.letterSpacing = '2px';
+    const ts = Math.min(300, 300 * (W - 2 * M) / ctx.measureText(tema).width);
+    ctx.font = `400 ${ts}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = TINTA; ctx.fillText(tema, W / 2, 640);
+    ctx.letterSpacing = '0px';
+  }, 5, 1);
 
   // pegatinas de semáforo
   if ($('pegatinas').checked) {
-    pegatina(M + 40, yl + 270, 30, '#ff2d55');
-    pegatina(M + 108, yl + 302, 30, '#ffc400');
-    pegatina(M + 178, yl + 278, 30, '#22e07a');
+    pegatina(W - M - 150, 690, 30, '#ff2d55');
+    pegatina(W - M - 82, 722, 30, '#ffc400');
+    pegatina(W - M - 12, 696, 30, '#22e07a');
   }
   if ($('sem').checked) {
     const n = [$('l1').value, $('l2').value, $('l3').value], cols = ['#ff2d55', '#ffc400', '#22e07a'];
@@ -403,11 +420,12 @@ function renderUrbano() {
 
   // bloque inferior
   const yb = 1190;
-  ctx.save();
-  ctx.font = '400 250px Anton'; ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'alphabetic'; ctx.letterSpacing = '-4px';
-  ctx.fillText(fecha, M - 8, yb);
-  const fw = ctx.measureText(fecha).width;
-  ctx.restore(); ctx.letterSpacing = '0px';
+  ctx.font = '400 250px Anton'; ctx.letterSpacing = '-4px';
+  const fw = ctx.measureText(fecha).width; ctx.letterSpacing = '0px';
+  impreso(() => {
+    ctx.font = '400 250px Anton'; ctx.fillStyle = TINTA; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.letterSpacing = '-4px';
+    ctx.fillText(fecha, M - 8, yb); ctx.letterSpacing = '0px';
+  }, 9, 1);
 
   const xr = M + fw + 26;
   etiqueta(($('dia').value + ' ' + $('hora').value).toUpperCase(), xr, yb - 178, 2, 40, '#ffffff', '#0b0710');
