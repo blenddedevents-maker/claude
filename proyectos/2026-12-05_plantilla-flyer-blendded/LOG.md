@@ -23,3 +23,4 @@
 | 2026-12-05 | versión | v08: quitado el efecto de desgaste de la fecha (dejaba puntitos blancos/transparentes alrededor). |
 | 2026-12-05 | versión | v09: quitada la palabra "DJS" en amarillo; los nombres de los DJs empiezan en el margen izquierdo. |
 | 2026-12-05 | versión | v10: toque "cartel impreso" inspirado en la referencia — "SEMÁFORO" en bloque gigante (Anton) a todo el ancho y fecha en el mismo color lila plano (#e4ccff) con textura de tinta/serigrafía (aplicada en capa aparte, sin agujerear el fondo). Pegatinas movidas a la derecha bajo el título. |
+| 2026-12-05 | versión | v11: logo recto (sin giro) y "SEMÁFORO" más pequeño (~72% del ancho), algo más arriba; pegatinas subidas en proporción. |

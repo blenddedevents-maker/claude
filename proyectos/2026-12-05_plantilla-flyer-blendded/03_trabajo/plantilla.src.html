@@ -395,23 +395,23 @@ function renderUrbano() {
 
   // logo oficial
   const yl = 330;
-  dibujarLogo(W / 2, yl - 70, W + 10, -1.5);
+  dibujarLogo(W / 2, yl - 70, W + 10, 0);
 
   // temática en bloque gigante, tinta lila impresa
   const tema = $('tema').value.toUpperCase();
   impreso(() => {
     ctx.font = '400 300px Anton'; ctx.letterSpacing = '2px';
-    const ts = Math.min(300, 300 * (W - 2 * M) / ctx.measureText(tema).width);
+    const ts = Math.min(210, 300 * (W - 2 * M) * 0.72 / ctx.measureText(tema).width);
     ctx.font = `400 ${ts}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = TINTA; ctx.fillText(tema, W / 2, 640);
+    ctx.fillStyle = TINTA; ctx.fillText(tema, W / 2, 610);
     ctx.letterSpacing = '0px';
   }, 5, 1);
 
   // pegatinas de semáforo
   if ($('pegatinas').checked) {
-    pegatina(W - M - 150, 690, 30, '#ff2d55');
-    pegatina(W - M - 82, 722, 30, '#ffc400');
-    pegatina(W - M - 12, 696, 30, '#22e07a');
+    pegatina(W - M - 150, 650, 30, '#ff2d55');
+    pegatina(W - M - 82, 682, 30, '#ffc400');
+    pegatina(W - M - 12, 656, 30, '#22e07a');
   }
   if ($('sem').checked) {
     const n = [$('l1').value, $('l2').value, $('l3').value], cols = ['#ff2d55', '#ffc400', '#22e07a'];
