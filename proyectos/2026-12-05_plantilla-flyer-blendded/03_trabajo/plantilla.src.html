@@ -18,6 +18,7 @@ h2 { font:700 11px "Inter Tight", sans-serif; letter-spacing:.2em; text-transfor
 label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
 input[type=text], textarea { width:100%; background:#0e0519; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:9px 10px; font:inherit; }
 textarea { min-height:70px; resize:vertical; }
+select { width:100%; background:#0e0519; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:9px 10px; font:inherit; }
 input[type=range] { width:100%; accent-color:var(--acc); }
 .fila { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .check { display:flex; gap:8px; align-items:center; color:var(--txt); font-size:14px; }
@@ -33,6 +34,9 @@ button { width:100%; margin-top:22px; padding:14px; border:0; border-radius:10px
   <form id="f" autocomplete="off">
     <h1>BLENDDED</h1>
     <div class="nota">Plantilla de cartel · post Instagram 1080×1350</div>
+
+    <h2>Estilo</h2>
+    <select id="estilo"><option value="urbano" selected>Urbano</option><option value="elegante">Elegante (v03)</option></select>
 
     <h2>Foto de fondo</h2>
     <input type="file" id="foto" accept="image/*">
@@ -61,6 +65,7 @@ Alex Giménez</textarea>
     <label>Entradas en</label><input type="text" id="entradas" value="Forvenues">
 
     <h2>Semáforo</h2>
+    <label class="check"><input type="checkbox" id="pegatinas" checked> Pegatinas de colores (urbano)</label>
     <label class="check"><input type="checkbox" id="sem"> Mostrar leyenda del semáforo</label>
     <div class="luz"><span class="punto" style="background:#ff2d55"></span><input type="text" id="l1" value="Tienes novia"></div>
     <div class="luz"><span class="punto" style="background:#ffc400"></span><input type="text" id="l2" value="Lío, pero nada serio"></div>
@@ -235,6 +240,7 @@ function ajustar(t, x, y, maxW, size, peso, fam, color, align = 'center', track 
 }
 
 function render() {
+  if ($('estilo').value === 'urbano') return renderUrbano();
   fondo();
   const yl = logo();
   // esquinas
@@ -279,6 +285,165 @@ function render() {
   texto(ent, M + 28, ey + 31, '800 20px "Inter Tight"', '#ffffff', 'left', 5);
 }
 
+
+// ---------- ESTILO URBANO ----------
+function ruido(seed) { let x = seed; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
+
+function fondoUrbano() {
+  ctx.fillStyle = '#0b0710'; ctx.fillRect(0, 0, W, H);
+  if (foto) {
+    if (+$('zoom').value < 1) {
+      const s = Math.max(W / foto.width, H / foto.height) * 1.1;
+      ctx.save(); ctx.filter = 'blur(40px) brightness(0.6)';
+      ctx.drawImage(foto, (W - foto.width * s) / 2, (H - foto.height * s) / 2, foto.width * s, foto.height * s);
+      ctx.restore();
+    }
+    ctx.save(); ctx.filter = 'grayscale(1) contrast(1.45) brightness(0.9)'; dibujarFoto(ctx); ctx.restore();
+  }
+  // duotono: sombras casi negras, luces moradas
+  const t = +$('tinte').value;
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.35 + t * 0.6;
+  ctx.fillStyle = '#6b2bd9'; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  const kl = +$('luces').value;
+  if (foto && kl > 0) {
+    const m = mascaraLuces();
+    ctx.save(); ctx.globalAlpha = kl; ctx.drawImage(m, 0, 0);
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = kl * 0.6; ctx.filter = 'blur(14px)'; ctx.drawImage(m, 0, 0);
+    ctx.restore();
+  }
+  let g = ctx.createLinearGradient(0, 0, 0, 460);
+  g.addColorStop(0, 'rgba(8,4,12,0.85)'); g.addColorStop(1, 'rgba(8,4,12,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 460);
+  g = ctx.createLinearGradient(0, 760, 0, H);
+  g.addColorStop(0, 'rgba(8,4,12,0)'); g.addColorStop(0.5, 'rgba(8,4,12,0.8)'); g.addColorStop(1, 'rgba(8,4,12,0.96)');
+  ctx.fillStyle = g; ctx.fillRect(0, 760, W, H - 760);
+}
+
+function grano(cant) {
+  // grano de fotocopia + rayas
+  const o = document.createElement('canvas'); o.width = W / 2; o.height = H / 2;
+  const c = o.getContext('2d'), d = c.createImageData(o.width, o.height), r = ruido(42);
+  for (let i = 0; i < d.data.length; i += 4) {
+    const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 * cant;
+  }
+  c.putImageData(d, 0, 0);
+  ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(o, 0, 0, W, H); ctx.restore();
+  const r2 = ruido(7);
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+  for (let i = 0; i < 14; i++) { ctx.lineWidth = r2() * 2; const x = r2() * W; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + (r2() - 0.5) * 40, H); ctx.stroke(); }
+  ctx.restore();
+}
+
+function desgastar(x, y, w, h, n, seed) {
+  // quita motas de lo ya pintado (efecto tinta gastada / serigrafía)
+  const r = ruido(seed);
+  ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  for (let i = 0; i < n; i++) { ctx.globalAlpha = 0.4 + r() * 0.6; ctx.beginPath(); ctx.arc(x + r() * w, y + r() * h, r() * 2.6 + 0.4, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+function cinta(y, ang, texto_, fondo_, color) {
+  // tira de cinta con texto repetido, de lado a lado y algo girada
+  ctx.save();
+  ctx.translate(W / 2, y); ctx.rotate(ang * Math.PI / 180);
+  ctx.fillStyle = fondo_; ctx.fillRect(-W, -30, W * 2, 60);
+  ctx.font = '400 34px Anton'; ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.letterSpacing = '3px';
+  const unidad = texto_ + '   ✦   ';
+  const uw = ctx.measureText(unidad).width;
+  for (let x = -W - 40; x < W; x += uw) ctx.fillText(unidad, x, 2);
+  ctx.restore(); ctx.letterSpacing = '0px';
+}
+
+function etiqueta(t, x, y, ang, size, fondo_, color, pad = 14) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(ang * Math.PI / 180);
+  ctx.font = `400 ${size}px Anton`; ctx.letterSpacing = '2px';
+  const w = ctx.measureText(t).width + pad * 2, h = size * 1.32;
+  ctx.fillStyle = fondo_; ctx.fillRect(0, -h / 2, w, h);
+  ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.fillText(t, pad, size * 0.06);
+  ctx.restore(); ctx.letterSpacing = '0px';
+  return w;
+}
+
+function pegatina(x, y, r, color) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = '#f4f1ea'; ctx.beginPath(); ctx.arc(x, y, r + 7, 0, 7); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.35, r * 0.28, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+function renderUrbano() {
+  fondoUrbano();
+  const sala = $('sala').value.toUpperCase(), ciudad = $('ciudad').value.toUpperCase();
+  const fecha = $('fecha').value;
+
+  // cinta superior
+  cinta(70, -2.5, `${sala}  ·  ${ciudad}  ·  ${fecha}`, '#0b0710', '#ffffff');
+
+  // logo de marca: serif blanco, sin brillos, tinta gastada
+  const txt = 'BLENDDED';
+  ctx.font = '400 220px Gloock'; ctx.letterSpacing = '2px';
+  const size = 220 * (W - 2 * M) / ctx.measureText(txt).width;
+  ctx.letterSpacing = '0px';
+  const yl = 330;
+  ctx.save(); ctx.translate(W / 2, yl); ctx.rotate(-1.5 * Math.PI / 180);
+  ctx.font = `400 ${size}px Gloock`; ctx.letterSpacing = '2px'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff'; ctx.fillText(txt, 0, 0);
+  ctx.restore(); ctx.letterSpacing = '0px';
+  desgastar(0, yl - size * 0.8, W, size, 2600, 11);
+
+  // temática a rotulador
+  ctx.save(); ctx.translate(W / 2 + 10, yl + 120); ctx.rotate(-4 * Math.PI / 180);
+  let ts = 92; ctx.font = `400 ${ts}px "Permanent Marker"`;
+  while (ctx.measureText($('tema').value).width > W - 2 * M - 120 && ts > 30) { ts--; ctx.font = `400 ${ts}px "Permanent Marker"`; }
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 14;
+  ctx.fillStyle = '#ffd60a'; ctx.fillText($('tema').value, 0, 0);
+  ctx.restore();
+
+  // pegatinas de semáforo
+  if ($('pegatinas').checked) {
+    pegatina(M + 40, yl + 250, 30, '#ff2d55');
+    pegatina(M + 108, yl + 282, 30, '#ffc400');
+    pegatina(M + 178, yl + 258, 30, '#22e07a');
+  }
+  if ($('sem').checked) {
+    const n = [$('l1').value, $('l2').value, $('l3').value], cols = ['#ff2d55', '#ffc400', '#22e07a'];
+    n.forEach((t, i) => etiqueta(t.toUpperCase(), M, 820 + i * 52, -1, 30, cols[i], '#0b0710'));
+  }
+
+  // bloque inferior
+  const yb = 1190;
+  ctx.save();
+  ctx.font = '400 250px Anton'; ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'alphabetic'; ctx.letterSpacing = '-4px';
+  ctx.fillText(fecha, M - 8, yb);
+  const fw = ctx.measureText(fecha).width;
+  ctx.restore(); ctx.letterSpacing = '0px';
+  desgastar(M - 8, yb - 210, fw + 10, 215, 1200, 23);
+
+  const xr = M + fw + 26;
+  etiqueta(($('dia').value + ' ' + $('hora').value).toUpperCase(), xr, yb - 178, 2, 40, '#ffffff', '#0b0710');
+  etiqueta(sala, xr, yb - 112, -1.5, 40, '#7c3cff', '#ffffff');
+  etiqueta(ciudad, xr, yb - 46, 1, 40, '#ff2d55', '#ffffff');
+
+  // DJs
+  const djs = $('djs').value.split('\n').map(s => s.trim()).filter(Boolean);
+  texto('DJS', M, yb + 66, '400 34px "Permanent Marker"', '#ffd60a');
+  ajustar(djs.join(' / ').toUpperCase(), M + 82, yb + 64, W - 2 * M - 82, 40, '400', 'Anton', '#ffffff', 'left', 2);
+
+  // entradas: pegatina amarilla
+  etiqueta(('Entradas en ' + $('entradas').value).toUpperCase(), W - M - 380, yb + 122, -2, 30, '#ffd60a', '#0b0710', 18);
+
+  grano(0.22);
+}
+
 $('foto').addEventListener('change', e => {
   const file = e.target.files[0]; if (!file) return;
   const r = new FileReader();
@@ -296,6 +461,7 @@ $('descargar').addEventListener('click', () => {
 });
 
 document.fonts.load('400 40px Gloock').then(() => Promise.all([
+  document.fonts.load('400 40px Anton'), document.fonts.load('400 40px "Permanent Marker"'),
   document.fonts.load('italic 700 40px "Bodoni Moda"'), document.fonts.load('italic 500 40px "Bodoni Moda"'),
   document.fonts.load('800 20px "Inter Tight"'), document.fonts.load('700 20px "Inter Tight"'), document.fonts.load('500 20px "Inter Tight"'),
 ])).then(() => { render(); window.listo = true; });

@@ -13,3 +13,6 @@
 | 2026-12-05 | instalación | opencv-python-headless (pip) para limpiar la captura (script 03_trabajo/scripts/limpiar-captura.py). |
 | 2026-12-05 | versión | v02: control "Conservar luces de color" (las luces rojas/verdes no se tiñen de morado y brillan), zoom hasta 0.5 con relleno desenfocado, franja del semáforo en cristal esmerilado. Ejemplo con zoom 1.08 · horiz 0.42 · vert 0.15. |
 | 2026-12-05 | versión | v03: sin leyenda del semáforo (queda como opción desactivada en la plantilla). Ajuste de "conservar luces" para que la luz verde recupere color. Ejemplo con zoom 1 · horiz 0.45 · vert 0.5. |
+| 2026-12-05 | decisión | Feedback: "demasiado elegante, más urbano". Se mantiene el logotipo serif (marca) y se cambia todo lo demás a estilo calle. |
+| 2026-12-05 | instalación | Fuentes @fontsource 5.3.0: Anton (condensada gruesa) y Permanent Marker (rotulador). Licencia OFL. |
+| 2026-12-05 | versión | v04: estilo urbano (por defecto) — foto en B/N contrastada con duotono morado, grano de fotocopia, cinta superior con texto, temática a rotulador amarillo, pegatinas rojo/amarillo/verde, fecha gigante en Anton gastada, etiquetas tipo pegatina. El estilo elegante sigue disponible en un selector. |

@@ -8,7 +8,9 @@ faces = [("Gloock", "gloock-latin-400-normal", 400, "normal"),
          ("Bodoni Moda", "bodoni-moda-latin-700-italic", 700, "italic"),
          ("Inter Tight", "inter-tight-latin-500-normal", 500, "normal"),
          ("Inter Tight", "inter-tight-latin-700-normal", 700, "normal"),
-         ("Inter Tight", "inter-tight-latin-800-normal", 800, "normal")]
+         ("Inter Tight", "inter-tight-latin-800-normal", 800, "normal"),
+         ("Anton", "anton-latin-400-normal", 400, "normal"),
+         ("Permanent Marker", "permanent-marker-latin-400-normal", 400, "normal")]
 css = "".join(
     f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};"
     f"src:url(data:font/woff2;base64,{base64.b64encode((fdir/(f+'.woff2')).read_bytes()).decode()}) format('woff2');}}\n"
