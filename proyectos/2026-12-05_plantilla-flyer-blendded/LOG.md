@@ -21,3 +21,4 @@
 | 2026-12-05 | versión | v06: temática "Semáforo" (antes "Fiesta del semáforo"), rotulador más grande y bajado para no tocar el destello del logo. |
 | 2026-12-05 | versión | v07: entradas en blendded.es (antes Forvenues). La etiqueta de entradas se alinea a la derecha según el largo del texto. |
 | 2026-12-05 | versión | v08: quitado el efecto de desgaste de la fecha (dejaba puntitos blancos/transparentes alrededor). |
+| 2026-12-05 | versión | v09: quitada la palabra "DJS" en amarillo; los nombres de los DJs empiezan en el margen izquierdo. |

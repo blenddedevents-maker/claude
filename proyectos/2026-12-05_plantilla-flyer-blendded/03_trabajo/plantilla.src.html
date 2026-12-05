@@ -416,8 +416,7 @@ function renderUrbano() {
 
   // DJs
   const djs = $('djs').value.split('\n').map(s => s.trim()).filter(Boolean);
-  texto('DJS', M, yb + 66, '400 34px "Permanent Marker"', '#ffd60a');
-  ajustar(djs.join(' / ').toUpperCase(), M + 82, yb + 64, W - 2 * M - 82, 40, '400', 'Anton', '#ffffff', 'left', 2);
+  ajustar(djs.join(' / ').toUpperCase(), M, yb + 64, W - 2 * M, 40, '400', 'Anton', '#ffffff', 'left', 2);
 
   // entradas: pegatina amarilla
   const tEnt = ('Entradas en ' + $('entradas').value).toUpperCase();
