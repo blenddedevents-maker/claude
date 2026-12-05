@@ -36,12 +36,13 @@ button { width:100%; margin-top:22px; padding:14px; border:0; border-radius:10px
 
     <h2>Foto de fondo</h2>
     <input type="file" id="foto" accept="image/*">
-    <label>Zoom</label><input type="range" id="zoom" min="1" max="2.5" step="0.01" value="1">
+    <label>Zoom</label><input type="range" id="zoom" min="0.5" max="2.5" step="0.01" value="1">
     <div class="fila">
       <div><label>Mover horizontal</label><input type="range" id="px" min="0" max="1" step="0.01" value="0.5"></div>
       <div><label>Mover vertical</label><input type="range" id="py" min="0" max="1" step="0.01" value="0.5"></div>
     </div>
     <label>Tinte morado</label><input type="range" id="tinte" min="0" max="1" step="0.01" value="0.55">
+    <label>Conservar luces de color (neones, semáforos…)</label><input type="range" id="luces" min="0" max="1" step="0.01" value="0.9">
 
     <h2>Fiesta</h2>
     <label>Temática</label><input type="text" id="tema" value="Fiesta del semáforo">
@@ -109,13 +110,39 @@ function destello(x, y, r, color) {
   ctx.restore();
 }
 
+function dibujarFoto(c) {
+  const z = +$('zoom').value;
+  const s = Math.max(W / foto.width, H / foto.height) * z;
+  const dw = foto.width * s, dh = foto.height * s;
+  c.drawImage(foto, (W - dw) * +$('px').value, (H - dh) * +$('py').value, dw, dh);
+}
+
+function mascaraLuces() {
+  // copia solo los píxeles muy brillantes y saturados (luces) para pintarlos encima del tinte
+  const o = document.createElement('canvas'); o.width = W; o.height = H;
+  const c = o.getContext('2d'); dibujarFoto(c);
+  const d = c.getImageData(0, 0, W, H), p = d.data;
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < p.length; i += 4) {
+    const mx = Math.max(p[i], p[i + 1], p[i + 2]), mn = Math.min(p[i], p[i + 1], p[i + 2]);
+    const v = mx / 255, sat = mx ? (mx - mn) / mx : 0;
+    p[i + 3] = 255 * ss(0.8, 0.97, v) * ss(0.5, 0.72, sat) * (p[i + 3] / 255);
+  }
+  c.putImageData(d, 0, 0);
+  return o;
+}
+
 function fondo() {
   ctx.fillStyle = '#16072b'; ctx.fillRect(0, 0, W, H);
   if (foto) {
-    const z = +$('zoom').value;
-    const s = Math.max(W / foto.width, H / foto.height) * z;
-    const dw = foto.width * s, dh = foto.height * s;
-    ctx.drawImage(foto, -(dw - W) * +$('px').value, -(dh - H) * +$('py').value, dw, dh);
+    if (+$('zoom').value < 1) {
+      // la foto no llena el cartel: relleno con una copia ampliada y desenfocada
+      const s = Math.max(W / foto.width, H / foto.height) * 1.1;
+      ctx.save(); ctx.filter = 'blur(40px) brightness(0.7)';
+      ctx.drawImage(foto, (W - foto.width * s) / 2, (H - foto.height * s) / 2, foto.width * s, foto.height * s);
+      ctx.restore();
+    }
+    dibujarFoto(ctx);
   } else {
     const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.45, H * 0.8);
     g.addColorStop(0, '#4b1a8c'); g.addColorStop(1, '#0d0418');
@@ -129,6 +156,15 @@ function fondo() {
   ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = t * 0.6;
   ctx.fillStyle = '#3a1478'; ctx.fillRect(0, 0, W, H);
   ctx.restore();
+  const kl = +$('luces').value;
+  if (foto && kl > 0) {
+    const m = mascaraLuces();
+    ctx.save();
+    ctx.globalAlpha = kl; ctx.drawImage(m, 0, 0);
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = kl * 0.7; ctx.filter = 'blur(18px)';
+    ctx.drawImage(m, 0, 0);
+    ctx.restore();
+  }
   // degradados de lectura arriba y abajo
   let g = ctx.createLinearGradient(0, 0, 0, 520);
   g.addColorStop(0, 'rgba(14,4,28,0.92)'); g.addColorStop(1, 'rgba(14,4,28,0)');
@@ -167,9 +203,15 @@ function semaforo(y0) {
   const n = [$('l1').value, $('l2').value, $('l3').value];
   const colW = (W - 2 * M) / 3;
   // carcasa
+  // carcasa de cristal esmerilado: deja ver la foto desenfocada detrás
   ctx.save();
-  ctx.fillStyle = 'rgba(12,4,24,0.55)'; ctx.strokeStyle = 'rgba(190,160,255,0.35)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(M, y0, W - 2 * M, 200, 100); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(M, y0, W - 2 * M, 200, 100); ctx.clip();
+  ctx.filter = 'blur(16px)'; ctx.drawImage(cv, 0, 0); ctx.filter = 'none';
+  ctx.fillStyle = 'rgba(14,5,28,0.38)'; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle = 'rgba(200,175,255,0.45)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(M, y0, W - 2 * M, 200, 100); ctx.stroke();
   ctx.restore();
   LUCES.forEach((l, i) => {
     const cx = M + colW * i + colW / 2, cy = y0 + 62;

@@ -9,3 +9,6 @@
 | 2026-12-05 | instalación | Playwright + Chromium (preinstalados) para exportar PNG. Python PIL 13 + numpy 2.5 para la foto de prueba. |
 | 2026-12-05 | decisión | Sin acceso a bancos de fotos desde el contenedor: foto de prueba sintética generada (02_assets/generados/foto-prueba-club_v01.jpg). |
 | 2026-12-05 | versión | v01: plantilla-blendded_v01.html (un solo archivo, offline) + cartel-semaforo-frenesi_v01.png. |
+| 2026-12-05 | decisión | Usuario aporta foto de semáforo (captura de visor: 02_assets/entrada/foto-semaforo_captura.jpg). Botones del visor eliminados con inpainting → 02_assets/generados/foto-semaforo-limpia_v01.jpg. |
+| 2026-12-05 | instalación | opencv-python-headless (pip) para limpiar la captura (script 03_trabajo/scripts/limpiar-captura.py). |
+| 2026-12-05 | versión | v02: control "Conservar luces de color" (las luces rojas/verdes no se tiñen de morado y brillan), zoom hasta 0.5 con relleno desenfocado, franja del semáforo en cristal esmerilado. Ejemplo con zoom 1.08 · horiz 0.42 · vert 0.15. |
