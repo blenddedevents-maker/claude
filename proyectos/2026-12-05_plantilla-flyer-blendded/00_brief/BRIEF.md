@@ -1,6 +1,6 @@
 # BRIEF — Plantilla de cartel para BLENDDED
 
-Estado: **borrador listo para aprobar** (2026-12-05)
+Estado: **aprobado** (2026-12-05) — sin slogan; hora 00:00h
 
 ## 1. Qué es
 Una plantilla de cartel de Instagram reutilizable para las fiestas de BLENDDED: se cambia la foto de fondo, la fecha, el sitio, los DJs y la temática, y sale el PNG listo para publicar.
