@@ -15,5 +15,6 @@ css = "".join(
     f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};"
     f"src:url(data:font/woff2;base64,{base64.b64encode((fdir/(f+'.woff2')).read_bytes()).decode()}) format('woff2');}}\n"
     for fam, f, w, st in faces)
-out.write_text(src.read_text().replace("/*FUENTES*/", css))
+logo = "data:image/png;base64," + base64.b64encode((src.parent / "logo-blendded_1400.png").read_bytes()).decode()
+out.write_text(src.read_text().replace("/*FUENTES*/", css).replace("__LOGO__", logo))
 print("ok", out, out.stat().st_size // 1024, "KB")

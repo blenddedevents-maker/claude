@@ -81,6 +81,15 @@ const W = 1080, H = 1350, M = 64;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
 let foto = null;
+const LOGO = new Image(); LOGO.src = '__LOGO__';
+// dibuja el logo oficial; (cx, cy) = centro de las letras. Las letras ocupan del 21.7% al 63.5% de la altura del PNG
+function dibujarLogo(cx, cy, ancho, ang = 0) {
+  const h = ancho * LOGO.height / LOGO.width;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang * Math.PI / 180);
+  ctx.drawImage(LOGO, -ancho / 2, -h * 0.426, ancho, h);
+  ctx.restore();
+  return h * 0.418; // alto de las letras
+}
 
 const LUCES = [
   { c: '#ff2d55', n: 'Rojo' },
@@ -180,27 +189,8 @@ function fondo() {
 }
 
 function logo() {
-  const txt = 'BLENDDED';
-  let size = 220;
-  ctx.font = `400 ${size}px Gloock`; ctx.letterSpacing = '2px';
-  size = size * (W - 2 * M) / ctx.measureText(txt).width;
   const y = 300;
-  ctx.save();
-  ctx.font = `400 ${size}px Gloock`; ctx.letterSpacing = '2px';
-  ctx.textAlign = 'center';
-  // halo
-  ctx.shadowColor = 'rgba(150,110,255,0.9)'; ctx.shadowBlur = 40;
-  ctx.fillStyle = '#ffffff'; ctx.fillText(txt, W / 2, y);
-  ctx.shadowColor = 'rgba(90,140,255,0.6)'; ctx.shadowBlur = 12;
-  ctx.fillText(txt, W / 2, y);
-  ctx.restore();
-  ctx.letterSpacing = '0px';
-  // destellos inspirados en el logo
-  const cap = size * 0.7;
-  destello(M + 18, y - cap * 0.98, 34, 'rgba(110,150,255,0.8)');
-  destello(W / 2 - 18, y - cap * 1.08, 46, 'rgba(190,120,255,0.8)');
-  destello(W / 2 - 40, y + 4, 40, 'rgba(120,170,255,0.85)');
-  destello(W - M - 150, y - cap * 0.96, 26, 'rgba(200,140,255,0.8)');
+  dibujarLogo(W / 2, y - 72, W + 10);
   return y;
 }
 
@@ -387,20 +377,12 @@ function renderUrbano() {
   // cinta superior
   cinta(70, -2.5, `${sala}  ·  ${ciudad}  ·  ${fecha}`, '#0b0710', '#ffffff');
 
-  // logo de marca: serif blanco, sin brillos, tinta gastada
-  const txt = 'BLENDDED';
-  ctx.font = '400 220px Gloock'; ctx.letterSpacing = '2px';
-  const size = 220 * (W - 2 * M) / ctx.measureText(txt).width;
-  ctx.letterSpacing = '0px';
+  // logo oficial
   const yl = 330;
-  ctx.save(); ctx.translate(W / 2, yl); ctx.rotate(-1.5 * Math.PI / 180);
-  ctx.font = `400 ${size}px Gloock`; ctx.letterSpacing = '2px'; ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff'; ctx.fillText(txt, 0, 0);
-  ctx.restore(); ctx.letterSpacing = '0px';
-  desgastar(0, yl - size * 0.8, W, size, 2600, 11);
+  dibujarLogo(W / 2, yl - 70, W + 10, -1.5);
 
   // temática a rotulador
-  ctx.save(); ctx.translate(W / 2 + 10, yl + 120); ctx.rotate(-4 * Math.PI / 180);
+  ctx.save(); ctx.translate(W / 2 + 10, yl + 150); ctx.rotate(-4 * Math.PI / 180);
   let ts = 92; ctx.font = `400 ${ts}px "Permanent Marker"`;
   while (ctx.measureText($('tema').value).width > W - 2 * M - 120 && ts > 30) { ts--; ctx.font = `400 ${ts}px "Permanent Marker"`; }
   ctx.textAlign = 'center';
@@ -410,9 +392,9 @@ function renderUrbano() {
 
   // pegatinas de semáforo
   if ($('pegatinas').checked) {
-    pegatina(M + 40, yl + 250, 30, '#ff2d55');
-    pegatina(M + 108, yl + 282, 30, '#ffc400');
-    pegatina(M + 178, yl + 258, 30, '#22e07a');
+    pegatina(M + 40, yl + 270, 30, '#ff2d55');
+    pegatina(M + 108, yl + 302, 30, '#ffc400');
+    pegatina(M + 178, yl + 278, 30, '#22e07a');
   }
   if ($('sem').checked) {
     const n = [$('l1').value, $('l2').value, $('l3').value], cols = ['#ff2d55', '#ffc400', '#22e07a'];
@@ -460,7 +442,7 @@ $('descargar').addEventListener('click', () => {
   }, 'image/png');
 });
 
-document.fonts.load('400 40px Gloock').then(() => Promise.all([
+LOGO.decode().then(() => document.fonts.load('400 40px Gloock')).then(() => Promise.all([
   document.fonts.load('400 40px Anton'), document.fonts.load('400 40px "Permanent Marker"'),
   document.fonts.load('italic 700 40px "Bodoni Moda"'), document.fonts.load('italic 500 40px "Bodoni Moda"'),
   document.fonts.load('800 20px "Inter Tight"'), document.fonts.load('700 20px "Inter Tight"'), document.fonts.load('500 20px "Inter Tight"'),
