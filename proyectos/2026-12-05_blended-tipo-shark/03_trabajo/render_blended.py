@@ -1,4 +1,4 @@
-"""Genera "BLENDED" al estilo de la referencia SHARK:
+"""Genera "BLENDDED" al estilo de la referencia SHARK:
 sans geométrica muy gruesa, rosa pastel, textura gastada, fondo degradado azul.
 Uso: python3 render_blended.py <version>   (ej. v01)
 """
@@ -12,7 +12,7 @@ FONT = ROOT / "02_assets/generados/fuentes/montserrat-black.ttf"
 OUT = ROOT / "04_salidas/borradores"
 VER = sys.argv[1] if len(sys.argv) > 1 else "v01"
 
-TEXT = "BLENDED"
+TEXT = "BLENDDED"
 W, H = 3000, 900
 ROSA = (242, 200, 222)
 AZUL_CLARO = (128, 155, 200)
