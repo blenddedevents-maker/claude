@@ -34,7 +34,7 @@ Referencias:
 | Fecha | 23/12 (sábado? — confirmar día de la semana y hora) |
 | Lugar | Frenesí Club · Vinaròs |
 | DJs | Marc Padilla · Sergi Mora · Alex Giménez |
-| Entradas | Forvenues |
+| Entradas | blendded.es |
 | Temática | Fiesta del semáforo |
 | 🔴 Rojo | Tienes novia/o |
 | 🟡 Amarillo | Lío, pero nada serio |

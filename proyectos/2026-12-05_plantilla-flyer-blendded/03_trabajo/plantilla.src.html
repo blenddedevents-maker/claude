@@ -62,7 +62,7 @@ button { width:100%; margin-top:22px; padding:14px; border:0; border-radius:10px
     <label>DJs (uno por línea)</label><textarea id="djs">Marc Padilla
 Sergi Mora
 Alex Giménez</textarea>
-    <label>Entradas en</label><input type="text" id="entradas" value="Forvenues">
+    <label>Entradas en</label><input type="text" id="entradas" value="blendded.es">
 
     <h2>Semáforo</h2>
     <label class="check"><input type="checkbox" id="pegatinas" checked> Pegatinas de colores (urbano)</label>
@@ -421,7 +421,10 @@ function renderUrbano() {
   ajustar(djs.join(' / ').toUpperCase(), M + 82, yb + 64, W - 2 * M - 82, 40, '400', 'Anton', '#ffffff', 'left', 2);
 
   // entradas: pegatina amarilla
-  etiqueta(('Entradas en ' + $('entradas').value).toUpperCase(), W - M - 380, yb + 122, -2, 30, '#ffd60a', '#0b0710', 18);
+  const tEnt = ('Entradas en ' + $('entradas').value).toUpperCase();
+  ctx.font = '400 30px Anton'; ctx.letterSpacing = '2px';
+  const wEnt = ctx.measureText(tEnt).width + 36; ctx.letterSpacing = '0px';
+  etiqueta(tEnt, W - M - wEnt, yb + 122, -2, 30, '#ffd60a', '#0b0710', 18);
 
   grano(0.22);
 }

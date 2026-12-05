@@ -19,3 +19,4 @@
 | 2026-12-05 | decisión | Usuario aporta logo oficial cromado en PNG transparente (02_assets/entrada/logo-blendded-cromado.png). Sustituye a la recreación tipográfica en ambos estilos. Copia recortada a 1400px en 03_trabajo/logo-blendded_1400.png, incrustada en la plantilla. |
 | 2026-12-05 | versión | v05: estilo urbano con el logo oficial; temática y pegatinas bajadas para no pisar el destello inferior del logo. |
 | 2026-12-05 | versión | v06: temática "Semáforo" (antes "Fiesta del semáforo"), rotulador más grande y bajado para no tocar el destello del logo. |
+| 2026-12-05 | versión | v07: entradas en blendded.es (antes Forvenues). La etiqueta de entradas se alinea a la derecha según el largo del texto. |
