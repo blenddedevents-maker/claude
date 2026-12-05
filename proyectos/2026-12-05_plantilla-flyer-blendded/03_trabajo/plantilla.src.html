@@ -65,6 +65,7 @@ Alex Giménez</textarea>
     <label>Entradas en</label><input type="text" id="entradas" value="blendded.es">
 
     <h2>Semáforo</h2>
+    <label class="check"><input type="checkbox" id="cinta"> Cinta superior con sala · ciudad · fecha (urbano)</label>
     <label class="check"><input type="checkbox" id="pegatinas" checked> Pegatinas de colores (urbano)</label>
     <label class="check"><input type="checkbox" id="sem"> Mostrar leyenda del semáforo</label>
     <div class="luz"><span class="punto" style="background:#ff2d55"></span><input type="text" id="l1" value="Tienes novia"></div>
@@ -391,11 +392,11 @@ function renderUrbano() {
   const fecha = $('fecha').value;
 
   // cinta superior
-  cinta(70, -2.5, `${sala}  ·  ${ciudad}  ·  ${fecha}`, '#0b0710', '#ffffff');
+  if ($('cinta').checked) cinta(70, -2.5, `${sala}  ·  ${ciudad}  ·  ${fecha}`, '#0b0710', '#ffffff');
 
   // logo oficial
   const yl = 330;
-  dibujarLogo(W / 2, yl - 70, W + 10, 0);
+  dibujarLogo(W / 2, 200, W + 10, 0);
 
   // temática en bloque gigante, tinta lila impresa
   const tema = $('tema').value.toUpperCase();
@@ -403,15 +404,15 @@ function renderUrbano() {
     ctx.font = '400 300px Anton'; ctx.letterSpacing = '2px';
     const ts = Math.min(210, 300 * (W - 2 * M) * 0.72 / ctx.measureText(tema).width);
     ctx.font = `400 ${ts}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = TINTA; ctx.fillText(tema, W / 2, 610);
+    ctx.fillStyle = TINTA; ctx.fillText(tema, W / 2, 545);
     ctx.letterSpacing = '0px';
   }, 5, 1);
 
   // pegatinas de semáforo
   if ($('pegatinas').checked) {
-    pegatina(W - M - 150, 650, 30, '#ff2d55');
-    pegatina(W - M - 82, 682, 30, '#ffc400');
-    pegatina(W - M - 12, 656, 30, '#22e07a');
+    pegatina(W - M - 150, 585, 30, '#ff2d55');
+    pegatina(W - M - 82, 617, 30, '#ffc400');
+    pegatina(W - M - 12, 591, 30, '#22e07a');
   }
   if ($('sem').checked) {
     const n = [$('l1').value, $('l2').value, $('l3').value], cols = ['#ff2d55', '#ffc400', '#22e07a'];

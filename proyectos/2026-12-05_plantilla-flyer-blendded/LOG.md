@@ -26,3 +26,4 @@
 | 2026-12-05 | versión | v11: logo recto (sin giro) y "SEMÁFORO" más pequeño (~72% del ancho), algo más arriba; pegatinas subidas en proporción. |
 | 2026-12-05 | versión | v12: "SEMÁFORO" y fecha en el morado de los destellos del logo (#a015fa, muestreado del PNG oficial). |
 | 2026-12-05 | decisión | Morado del logo descartado: se vuelve al lila claro. La versión vigente es la v11 (fuente revertida, idéntica a plantilla-blendded_v11.html). |
+| 2026-12-05 | versión | v13: sin la cinta superior (queda como opción desactivada). Logo subido al hueco de la cinta y "SEMÁFORO" más arriba; pegatinas acompañan. |
