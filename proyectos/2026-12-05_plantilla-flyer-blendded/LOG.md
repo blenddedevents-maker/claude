@@ -20,3 +20,4 @@
 | 2026-12-05 | versión | v05: estilo urbano con el logo oficial; temática y pegatinas bajadas para no pisar el destello inferior del logo. |
 | 2026-12-05 | versión | v06: temática "Semáforo" (antes "Fiesta del semáforo"), rotulador más grande y bajado para no tocar el destello del logo. |
 | 2026-12-05 | versión | v07: entradas en blendded.es (antes Forvenues). La etiqueta de entradas se alinea a la derecha según el largo del texto. |
+| 2026-12-05 | versión | v08: quitado el efecto de desgaste de la fecha (dejaba puntitos blancos/transparentes alrededor). |

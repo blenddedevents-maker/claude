@@ -408,7 +408,6 @@ function renderUrbano() {
   ctx.fillText(fecha, M - 8, yb);
   const fw = ctx.measureText(fecha).width;
   ctx.restore(); ctx.letterSpacing = '0px';
-  desgastar(M - 8, yb - 210, fw + 10, 215, 1200, 23);
 
   const xr = M + fw + 26;
   etiqueta(($('dia').value + ' ' + $('hora').value).toUpperCase(), xr, yb - 178, 2, 40, '#ffffff', '#0b0710');
