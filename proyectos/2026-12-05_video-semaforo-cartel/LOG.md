@@ -12,3 +12,8 @@
   · 16.15 s: difuminado progresivo + tinte morado; 16.55 s: entra el cartel con rebote, halo morado y destello; 3,7 s de cola.
   · Audio: original hasta 16,8 s + cola con la música del hueco sin voz (4.45-6.0 s) en bucle, ahogada (paso bajo) y fundida; whoosh al salir el cartel.
   · Scripts: `03_trabajo/montar.py` (vídeo) y `03_trabajo/audio.sh` (audio).
+- v02 (feedback: quitar el ruido del final, más ampliaciones y reducciones; subtítulos OK):
+  · Quitado el whoosh del cartel (la cola de música ahogada se mantiene).
+  · Cámara por guion (`CAM` en montar.py): ~30 movimientos. Ampliaciones rápidas (0,12-0,15 s) en palabras clave
+    hasta x1,32 con giro ±1°, reducciones tras los cortes (de x1,3 a x1,0), empuje de tensión antes de la caída.
+    Zoom centrado al 42 % de alto para no cortar caras.

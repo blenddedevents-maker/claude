@@ -45,8 +45,28 @@ SUBS = [
 
 # ---------- cámara ----------
 CORTES = [2.033, 6.267, 10.933]       # transiciones zoom-blur
-PLANOS = [0.0, 2.033, 6.267, 10.933, 14.25, DUR_ORIG]
-PUNCHES = [2.36, 3.28, 8.14, 9.46, 13.58]   # "23", "BLENDDED", "peligrosa", "Traffic", "próximo"
+# Guion de cámara: (inicio, zoom destino, duración del movimiento, giro en grados).
+# Movimientos rápidos (0.15 s) en palabras = ampliaciones; los lentos = reducciones/empujes.
+CAM = [
+    (0.00, 1.28, 0.00, 0.0), (0.05, 1.00, 0.70, 0.0),          # arranca cerca y se abre
+    (0.76, 1.12, 0.15, -1.0), (1.00, 1.24, 0.15, 1.0),          # "acordáis" / "estábamos"
+    (1.45, 1.00, 0.30, 0.0),
+    (2.36, 1.16, 0.15, 1.0), (2.82, 1.30, 0.15, -1.2),          # "23" / "diciembre"
+    (3.28, 1.00, 0.18, 0.0), (3.50, 1.14, 0.90, 0.0),           # "BLENDDED": se abre de golpe
+    (4.45, 1.00, 1.50, 0.0),                                    # paneo al Frenesí
+    (6.27, 1.30, 0.00, 0.0), (6.30, 1.00, 0.70, 0.0),           # tras el corte, reducción
+    (7.22, 1.15, 0.15, 1.0), (7.96, 1.00, 0.18, 0.0),           # "navideña"
+    (8.14, 1.28, 0.15, -1.2), (9.04, 1.00, 0.20, 0.0),          # "peligrosa"
+    (9.46, 1.12, 0.12, 1.0), (9.92, 1.22, 0.12, -1.0), (10.16, 1.32, 0.12, 1.2),  # Traffic Light Party
+    (10.60, 1.00, 0.30, 0.0),
+    (10.93, 1.26, 0.00, 0.0), (10.96, 1.00, 0.60, 0.0),         # tras el corte, reducción
+    (11.66, 1.20, 0.15, -1.0), (12.20, 1.00, 0.20, 0.0),        # "así"
+    (13.00, 1.15, 0.15, 1.0), (13.58, 1.30, 0.15, -1.0),        # "contamos" / "próximo vídeo"
+    (14.14, 1.00, 0.35, 0.0),
+    (14.50, 1.16, 1.40, 0.0),                                   # tensión antes de caer
+    (15.95, 1.28, 0.08, 0.0), (16.05, 1.06, 0.40, 0.0),         # golpe
+]
+ZOOM_CY = 0.42                          # centro del zoom (alto relativo): las caras quedan dentro
 IMPACTO = 15.95                        # el chico toca el suelo
 BLUR_INI = 16.15                       # empieza el difuminado
 CARTEL_INI = 16.55                     # aparece el cartel
@@ -134,21 +154,28 @@ def componer(fondo, capa, cx, cy, escala=1.0, opacidad=1.0):
     zona[:] = trozo[..., :3] * a + zona * (1 - a)
 
 
-def zoom(frame, z, dx=0.0, dy=0.0):
-    M = np.float32([[z, 0, (1 - z) * W / 2 + dx], [0, z, (1 - z) * H / 2 + dy]])
+def zoom(frame, z, dx=0.0, dy=0.0, rot=0.0):
+    M = cv2.getRotationMatrix2D((W / 2, H * ZOOM_CY), rot, z)
+    M[0, 2] += dx
+    M[1, 2] += dy
     return cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
+def ease_in_out(k):
+    k = min(max(k, 0.0), 1.0)
+    return 4 * k ** 3 if k < 0.5 else 1 - (-2 * k + 2) ** 3 / 2
+
+
 def camara(t):
-    """Devuelve (zoom, dx, dy, fuerza_zoom_blur)."""
-    z = 1.0
-    for a, b in zip(PLANOS, PLANOS[1:]):
-        if a <= t < b:
-            z *= 1.0 + 0.06 * (t - a) / (b - a)          # empuje lento por plano
-    for p in PUNCHES:                                    # ampliación en palabra clave
-        d = t - p
-        if 0 <= d < 1.1:
-            z *= 1.0 + 0.10 * (ease_out(d / 0.12) if d < 0.12 else max(0.0, 1 - (d - 0.12) / 0.98) ** 2)
+    """Devuelve (zoom, dx, dy, giro, fuerza_zoom_blur)."""
+    z, r = 1.0, 0.0
+    for ini, zd, dur, rd in CAM:
+        if t < ini:
+            break
+        k = 1.0 if dur == 0 else (t - ini) / dur
+        e = ease_out(k) if dur <= 0.2 else ease_in_out(k)
+        z = z + (zd - z) * e
+        r = r + (rd - r) * e
     blur = 0.0
     for c in CORTES:                                     # transición zoom-blur
         d = t - c
@@ -162,10 +189,9 @@ def camara(t):
         amp = 26 * (1 - d / 0.35)
         dx = amp * math.sin(d * 95)
         dy = amp * math.cos(d * 70)
-        z *= 1.0 + 0.07 * (1 - d / 0.35)
     if t >= BLUR_INI:                                    # empuje lento durante el cartel
         z *= 1.0 + 0.05 * min(1.0, (t - BLUR_INI) / DUR_CARTEL)
-    return z, dx, dy, blur
+    return z, dx, dy, r, blur
 
 
 def main(entrada, cartel, salida):
@@ -197,13 +223,13 @@ def main(entrada, cartel, salida):
             ultimo = np.frombuffer(crudo, np.uint16).reshape(H, W, 3).astype(np.float32) / 65535.0
         f = ultimo
 
-        z, dx, dy, zb = camara(t)
+        z, dx, dy, rot, zb = camara(t)
         if zb > 0.02:                                    # zoom blur: media de varias escalas
             n = 7
-            f = sum(zoom(f, z * (1 + 0.10 * zb * j / (n - 1)), dx, dy) for j in range(n)) / n
+            f = sum(zoom(f, z * (1 + 0.10 * zb * j / (n - 1)), dx, dy, rot) for j in range(n)) / n
             f = f * (1 + 0.12 * zb)
         else:
-            f = zoom(f, z, dx, dy)
+            f = zoom(f, z, dx, dy, rot)
 
         if t >= BLUR_INI:                                # difuminado + tinte morado
             k = ease_out((t - BLUR_INI) / 0.7)
