@@ -30,3 +30,5 @@
 | 2026-12-05 | versión | FINAL aprobado por el usuario: v13 → 04_salidas/final/cartel-semaforo-frenesi_final.png y plantilla-blendded_final.html. |
 | 2026-12-05 | versión | Plantilla v14: selector de formato post 4:5 / story 9:16 (1080×1920). En story, el bloque de arriba baja 250 px y el de abajo 290 px para respetar las zonas que tapa Instagram. El post sale idéntico a la v13 (comprobado píxel a píxel). |
 | 2026-12-05 | versión | Story v01 (cartel-semaforo-frenesi-story_v01.png): foto con zoom 1 · horiz 0.70 · vert 0.5 para centrar la luz roja. Probado zoom 0.78 con relleno desenfocado: se notaban los bordes de la foto, descartado. |
+| 2026-12-06 | decisión | Temática cambia de "Semáforo" a "Traffic Light Party". |
+| 2026-12-06 | versión | Plantilla v15: la temática se parte en dos líneas con "/" (o sola si es larga); cada línea se ajusta al ancho del bloque y las pegatinas se colocan debajo. Story v02 (cartel-traffic-light-party-story_v02.png) y, de regalo, post con el mismo texto (cartel-traffic-light-party_v01.png, sin aprobar). |

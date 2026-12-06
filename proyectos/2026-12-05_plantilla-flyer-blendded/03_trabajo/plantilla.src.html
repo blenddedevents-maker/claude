@@ -52,7 +52,7 @@ button { width:100%; margin-top:22px; padding:14px; border:0; border-radius:10px
     <label>Conservar luces de color (neones, semáforos…)</label><input type="range" id="luces" min="0" max="1" step="0.01" value="0.9">
 
     <h2>Fiesta</h2>
-    <label>Temática</label><input type="text" id="tema" value="Semáforo">
+    <label>Temática (pon / para partirla en dos líneas)</label><input type="text" id="tema" value="Traffic Light / Party">
     <div class="fila">
       <div><label>Fecha grande</label><input type="text" id="fecha" value="23.12"></div>
       <div><label>Día</label><input type="text" id="dia" value="Miércoles"></div>
@@ -412,21 +412,35 @@ function renderUrbano() {
   const yl = 330;
   dibujarLogo(W / 2, 200 + T, W + 10, 0);
 
-  // temática en bloque gigante, tinta lila impresa
-  const tema = $('tema').value.toUpperCase();
+  // temática en bloque gigante, tinta lila impresa. Si es larga se parte en 2 líneas, cada una a todo el ancho del bloque
+  const tema = $('tema').value.toUpperCase().trim();
+  const anchoBloque = (W - 2 * M) * 0.72, CAP = 0.86;
+  const tam = t => { ctx.font = '400 300px Anton'; ctx.letterSpacing = '2px'; const v = Math.min(210, 300 * anchoBloque / ctx.measureText(t).width); ctx.letterSpacing = '0px'; return v; };
+  let lineas = tema.includes('/') ? tema.split('/').map(x => x.trim()).filter(Boolean) : [tema];
+  const pal = tema.split(/\s+/);
+  if (lineas.length === 1 && pal.length > 1 && tam(tema) < 160) {
+    let mejor = null;
+    for (let i = 1; i < pal.length; i++) {
+      const l = [pal.slice(0, i).join(' '), pal.slice(i).join(' ')];
+      const d = Math.abs(l[0].length - l[1].length);
+      if (!mejor || d < mejor.d) mejor = { l, d };
+    }
+    lineas = mejor.l;
+  }
+  let yBase = 392 + T;
+  const posiciones = lineas.map((t, i) => { const sz = tam(t); yBase += (i ? 14 : 0) + sz * CAP; return { t, sz, y: yBase }; });
   impreso(() => {
-    ctx.font = '400 300px Anton'; ctx.letterSpacing = '2px';
-    const ts = Math.min(210, 300 * (W - 2 * M) * 0.72 / ctx.measureText(tema).width);
-    ctx.font = `400 ${ts}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = TINTA; ctx.fillText(tema, W / 2, 545 + T);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = TINTA; ctx.letterSpacing = '2px';
+    for (const p of posiciones) { ctx.font = `400 ${p.sz}px Anton`; ctx.fillText(p.t, W / 2, p.y); }
     ctx.letterSpacing = '0px';
   }, 5, 1);
+  const yFinTema = yBase;
 
   // pegatinas de semáforo
   if ($('pegatinas').checked) {
-    pegatina(W - M - 150, 585 + T, 30, '#ff2d55');
-    pegatina(W - M - 82, 617 + T, 30, '#ffc400');
-    pegatina(W - M - 12, 591 + T, 30, '#22e07a');
+    pegatina(W - M - 150, yFinTema + 40, 30, '#ff2d55');
+    pegatina(W - M - 82, yFinTema + 72, 30, '#ffc400');
+    pegatina(W - M - 12, yFinTema + 46, 30, '#22e07a');
   }
   if ($('sem').checked) {
     const n = [$('l1').value, $('l2').value, $('l3').value], cols = ['#ff2d55', '#ffc400', '#22e07a'];
