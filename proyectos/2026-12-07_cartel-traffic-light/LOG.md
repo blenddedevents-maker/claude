@@ -15,4 +15,6 @@
 | 2026-12-07 | versión | v07 → BAD SANTA en cabecera (se quita del portátil), título TLP más pequeño, escena del oso reducida al 88 %, gorro de Papá Noel dibujado a mano con Pillow (`03_trabajo/gorro.py`), nieve: puntitos blancos redondos semiopacos. |
 | 2026-12-07 | intento | Buscar foto libre de gorro (Wikimedia, Pixabay, Pexels, Unsplash): bloqueado por la red del entorno (403/429). |
 | 2026-12-07 | versión | v08 → gorro realista (`03_trabajo/gorro_real.py`): terciopelo rojo y pelo blanco hechos con miles de hebras, volumen y luz como la foto, sombra de contacto sobre el oso, oreja izquierda por delante. Sustituye al gorro tipo pegatina de v07. |
+| 2026-12-07 | decisión | El usuario aporta su propio cartel (`01_referencias/visual/ejemplo-gorro_referencia.jpg`, 832x1248) y lo quiere así. Única corrección pedida: "FRENÈSÍ" → "FRENESÍ" (se borra el acento grave de la primera E). |
+| 2026-12-07 | versión | v09 → `cartel-bad-santa_v09.png` (tamaño original) + `cartel-bad-santa_v09_1080x1620.png` (ampliado con nitidez suave). |
 | 2026-12-07 | pendiente | Confirmar apellido: el cartel del oso decía "ALEX JIMÉNEZ" y el lila "ALEX GIMÉNEZ" (v01 usa GIMÉNEZ). |
