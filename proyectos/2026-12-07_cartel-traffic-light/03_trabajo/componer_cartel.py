@@ -211,7 +211,7 @@ for i, c in enumerate([(240, 50, 80), (252, 200, 0), (40, 200, 110)]):
 
 # ---------- 6. BAD SANTA en la pantalla del portátil ----------
 f_bs = ImageFont.truetype(ANTON, 120)
-bs = texto_motas('BAD SANTA', f_bs, (228, 40, 58), track=3, densidad=0.006, color_mota=(240, 236, 245))
+bs = texto_motas('BAD SANTA', f_bs, LILA_OSC, track=3, densidad=0.006, color_mota=(240, 236, 245))
 bh = 58
 bs = bs.resize((int(bs.width * bh / bs.height), bh), Image.LANCZOS)
 bs_sh = Image.new('RGBA', bs.size, (58, 30, 92, 255))

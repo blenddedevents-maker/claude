@@ -10,4 +10,5 @@
 | 2026-12-07 | versión | v03 → fondo teñido de lila claro (#E8DCFA aprox.), oso, semáforos y monitor intactos. |
 | 2026-12-07 | versión | v04 → título por colores de semáforo (TRAFFIC verde, LIGHT naranja, PARTY rojo) con sombra morada oscura; logo BLENDDED matizado (tinte lavanda, menos brillo/contraste, halo más suave). |
 | 2026-12-07 | versión | v05 → "BAD SANTA" en la trasera del portátil, tamaño medio, rojo semáforo con sombra morada (estilo del título). |
+| 2026-12-07 | versión | v06 → "BAD SANTA" en lila (mismo morado que el 23.12). |
 | 2026-12-07 | pendiente | Confirmar apellido: el cartel del oso decía "ALEX JIMÉNEZ" y el lila "ALEX GIMÉNEZ" (v01 usa GIMÉNEZ). |
