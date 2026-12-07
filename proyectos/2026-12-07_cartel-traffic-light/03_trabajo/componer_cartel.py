@@ -3,10 +3,17 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
+sys.path.insert(0, 'proyectos/2026-12-07_cartel-traffic-light/03_trabajo')
+from gorro import gorro
 BASE = 'proyectos/2026-12-07_cartel-traffic-light/'
 OUT = sys.argv[1]
 ANTON = BASE + '03_trabajo/fuentes/anton.ttf'
 BEBAS = BASE + '03_trabajo/fuentes/bebas-neue.ttf'
+INTER_BLACK = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
+
+# parámetros de maquetación
+GORRO_ANCHO, GORRO_ANG, GORRO_X, GORRO_Y, GORRO_ALTO = 400, -8, 352, 318, 0.68
+ESCALA, ESC_DEST_BOT = 0.88, 1182
 
 oso = Image.open(BASE + '02_assets/entrada/cartel-oso_original.png').convert('RGB')
 lila = Image.open(BASE + '02_assets/entrada/cartel-lila_referencia.png').convert('RGB')
@@ -47,6 +54,40 @@ LILA_FONDO = np.array([232, 220, 250.])
 teñido = arr * (LILA_FONDO / crema)
 arr = arr * (1 - mfondo) + teñido * mfondo
 lienzo = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+
+# ---------- 1c. gorro de Navidad sobre la cabeza del oso ----------
+lienzo = lienzo.convert('RGBA')
+g = gorro(ancho=GORRO_ANCHO, angulo=GORRO_ANG)
+g = g.resize((g.width, int(g.height * GORRO_ALTO)), Image.LANCZOS)
+# sombra suave del gorro sobre el oso
+gs = Image.new('RGBA', g.size, (60, 30, 20, 0))
+gs.putalpha(g.split()[3].filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.35)))
+lienzo.alpha_composite(gs, (GORRO_X + 4, GORRO_Y + 12))
+lienzo.alpha_composite(g, (GORRO_X, GORRO_Y))
+
+# ---------- 1d. reducir la escena (oso+semáforos+portátil) para dejar sitio a BAD SANTA ----------
+fondo_lila = Image.fromarray(np.clip(np.asarray(fondo).astype(float) * (LILA_FONDO / crema), 0, 255).astype(np.uint8)).convert('RGBA')
+ESC_TOP, ESC_BOT = 326, 1182
+escena = lienzo.crop((0, ESC_TOP, W, ESC_BOT))
+ew, eh = int(W * ESCALA), int((ESC_BOT - ESC_TOP) * ESCALA)
+escena = escena.resize((ew, eh), Image.LANCZOS)
+m_esc = Image.new('L', (ew, eh), 0)
+ImageDraw.Draw(m_esc).rectangle((14, 6, ew - 15, eh - 7), fill=255)
+m_esc = m_esc.filter(ImageFilter.GaussianBlur(5))
+lienzo = fondo_lila.copy()
+lienzo.paste(escena, ((W - ew) // 2, ESC_DEST_BOT - eh), m_esc)
+
+# ---------- 1e. copos de nieve: puntitos blancos redondos, medio opacos ----------
+rng_n = np.random.default_rng(23)
+nieve = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+dn = ImageDraw.Draw(nieve)
+for _ in range(260):
+    x, y = rng_n.uniform(0, W), rng_n.uniform(0, H)
+    r = rng_n.choice([2.2, 2.8, 3.4, 4.2, 5.2], p=[0.25, 0.3, 0.22, 0.15, 0.08])
+    a_ = int(rng_n.uniform(70, 160))
+    dn.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, a_))
+nieve = nieve.filter(ImageFilter.GaussianBlur(0.9))
+lienzo.alpha_composite(nieve)
 
 # ---------- 2. logo cromado BLENDDED extraído del cartel lila ----------
 crop = lila.crop((0, 300, 1080, 640))
@@ -139,6 +180,14 @@ def etiqueta(txt, font, bg, fg, pad=(14, 6), angulo=0):
 def pegar_centro(img, capa, cx, y):
     img.alpha_composite(capa, (int(cx - capa.width / 2), int(y)))
 
+# ---------- 3a. BAD SANTA grande (como el ejemplo) ----------
+f_bad = ImageFont.truetype(INTER_BLACK, 160)
+bad = texto_capa('BAD SANTA', f_bad, (34, 20, 62), track=2)
+bad_w = 800
+bad = bad.resize((bad_w, int(bad.height * bad_w / bad.width)), Image.LANCZOS)
+lienzo.alpha_composite(bad, ((W - bad_w) // 2, 142))
+bad_bottom = 142 + bad.height
+
 # ---------- 3. título TRAFFIC LIGHT PARTY ----------
 f_tit = ImageFont.truetype(ANTON, 150)
 COLORES_TIT = [('TRAFFIC', (34, 168, 84)), ('LIGHT', (247, 150, 20)), ('PARTY', (228, 40, 58))]
@@ -152,11 +201,11 @@ x = 0
 for p in palabras:
     tit.alpha_composite(p, (x, alto - p.height))
     x += p.width + esp
-tw = 940
+tw = 780
 tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
 sh = Image.new('RGBA', tit.size, SOMBRA_TIT + (255,))
 sh.putalpha(tit.split()[3])
-ty = 150
+ty = bad_bottom + 20
 lienzo.alpha_composite(sh, ((W - tw) // 2 + 6, ty + 6))
 lienzo.alpha_composite(tit, ((W - tw) // 2, ty))
 tit_bottom = ty + tit.height
@@ -208,17 +257,6 @@ bx = dx + ent.width + 26
 by = fy + 64
 for i, c in enumerate([(240, 50, 80), (252, 200, 0), (40, 200, 110)]):
     lienzo.alpha_composite(bola(c), (bx + i * 40, by + (14 if i == 1 else 0)))
-
-# ---------- 6. BAD SANTA en la pantalla del portátil ----------
-f_bs = ImageFont.truetype(ANTON, 120)
-bs = texto_motas('BAD SANTA', f_bs, LILA_OSC, track=3, densidad=0.006, color_mota=(240, 236, 245))
-bh = 58
-bs = bs.resize((int(bs.width * bh / bs.height), bh), Image.LANCZOS)
-bs_sh = Image.new('RGBA', bs.size, (58, 30, 92, 255))
-bs_sh.putalpha(bs.split()[3])
-bx0, by0 = (W - bs.width) // 2, 951
-lienzo.alpha_composite(bs_sh, (bx0 + 4, by0 + 4))
-lienzo.alpha_composite(bs, (bx0, by0))
 
 lienzo.convert('RGB').save(OUT, quality=95)
 print('ok', OUT)

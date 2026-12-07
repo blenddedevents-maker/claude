@@ -11,4 +11,6 @@
 | 2026-12-07 | versión | v04 → título por colores de semáforo (TRAFFIC verde, LIGHT naranja, PARTY rojo) con sombra morada oscura; logo BLENDDED matizado (tinte lavanda, menos brillo/contraste, halo más suave). |
 | 2026-12-07 | versión | v05 → "BAD SANTA" en la trasera del portátil, tamaño medio, rojo semáforo con sombra morada (estilo del título). |
 | 2026-12-07 | versión | v06 → "BAD SANTA" en lila (mismo morado que el 23.12). |
+| 2026-12-07 | decisión | Del ejemplo del usuario (`01_referencias/visual/ejemplo-bad-santa_referencia.jpg`) solo se toma "BAD SANTA": grande, Inter Display Black, morado muy oscuro, encima de TRAFFIC LIGHT PARTY. Nada más del ejemplo (ni ramas ni bolas). |
+| 2026-12-07 | versión | v07 → BAD SANTA en cabecera (se quita del portátil), título TLP más pequeño, escena del oso reducida al 88 %, gorro de Papá Noel dibujado a mano con Pillow (`03_trabajo/gorro.py`), nieve: puntitos blancos redondos semiopacos. |
 | 2026-12-07 | pendiente | Confirmar apellido: el cartel del oso decía "ALEX JIMÉNEZ" y el lila "ALEX GIMÉNEZ" (v01 usa GIMÉNEZ). |
