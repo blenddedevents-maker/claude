@@ -1,5 +1,5 @@
 """Revelado del render: halo de lente, oscurecido editorial, viñeteado, aberración y grano.
-Uso: python3 revelado.py ENTRADA.png SALIDA.png
+Uso: python3 revelado.py ENTRADA.png SALIDA.png [CAPA_RGBA.png]
 """
 import sys
 import numpy as np
@@ -9,6 +9,16 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 src, dst = sys.argv[1], sys.argv[2]
 im = np.asarray(Image.open(src)).astype(np.float32)
 im = im[..., :3] / (65535.0 if im.max() > 255 else 255.0)
+if len(sys.argv) > 3:   # capa de primer plano (mismo encuadre), compuesta antes del revelado
+    ly = np.asarray(Image.open(sys.argv[3])).astype(np.float32)
+    ly = ly / (65535.0 if ly.max() > 255 else 255.0)
+    a = ly[..., 3:4]
+    im = ly[..., :3] * a + im * (1 - a) if ly[..., :3].max() <= 1.0 else im
+# rojo de señal más intenso: solo tonos rojos (el ámbar y el verde no se tocan)
+r, g, b = im[..., 0], im[..., 1], im[..., 2]
+redness = np.clip((r - np.maximum(g, b)) / (r + 1e-4) * 1.6 - 0.35, 0, 1) * np.clip(1 - (g / (r + 1e-4) - 0.35) * 4, 0, 1)
+mn = np.minimum(g, b)[..., None]
+im = im - (im - mn) * 0 - redness[..., None] * np.stack([np.zeros_like(r), (g - mn[..., 0]) * 0.45 + mn[..., 0] * 0.35, (b - mn[..., 0]) * 0.45 + mn[..., 0] * 0.35], -1)
 H, W, _ = im.shape
 rng = np.random.default_rng(23)
 

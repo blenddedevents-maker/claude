@@ -14,3 +14,8 @@
 | 2026-12-07 | versión | v01 (borrador interno, sin Navidad). Correcciones: viseras, matriz LED, emisión |
 | 2026-12-07 | decisión | Usuario pide toque navideño → guirnaldas reales en calle + microluces en poste |
 | 2026-12-07 | versión | v02: render con alumbrado navideño (160 spp, 1080×1350) + revelado + maqueta. Exportado 1x y @2x |
+| 2026-12-07 | decisión | Ronda final de DA (sin rediseño): título 196→174 px; fecha 23/12 a 184 px fina + estrella BLENDDED; line up en filas con filetes; base con más aire (sin filete, margen 78 px) |
+| 2026-12-07 | decisión | Detalle de marca: chispa de 4 puntas del logotipo redibujada plana en plata (#c3c8cf), junto a la fecha y como separador FRENESÍ ✦ VINARÒS. El logotipo no se toca |
+| 2026-12-07 | decisión | Navidad: se añade capa de copos (52, render aparte con misma cámara/luz). Rama de abeto en primer plano PROBADA Y DESCARTADA: a f/1.4 se lee como mancha gris, no como abeto |
+| 2026-12-07 | decisión | Revelado: rojo de la lente más intenso (solo tonos rojos) |
+| 2026-12-07 | versión | v03 exportada 1080×1350 y @2x. Pendiente de aprobación para pasar a final/ |

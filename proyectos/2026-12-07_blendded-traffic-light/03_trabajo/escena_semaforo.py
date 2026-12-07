@@ -9,8 +9,10 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "render.png"
 W = int(sys.argv[2]) if len(sys.argv) > 2 else 540
 H = int(sys.argv[3]) if len(sys.argv) > 3 else 675
 SPP = int(sys.argv[4]) if len(sys.argv) > 4 else 64
+CAPA = len(sys.argv) > 5 and sys.argv[5] == "capa"   # solo primer plano navideño, fondo transparente
 random.seed(7)
 RAIN_N = 750
+SNOW_N = 52
 
 addon_utils.enable("cycles", default_set=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -329,6 +331,55 @@ for i in range(RAIN_N):
     o = mesh_obj("lluvia", bm); o.location = loc
     o.rotation_euler = wind.to_track_quat("Z", "Y").to_euler()
     o.data.materials.append(M_RAIN); o.visible_shadow = False
+
+# ---------- capa de primer plano navideño (render aparte, misma cámara y luz) ----------
+if CAPA:
+    rng = random.Random(1223)
+    escena = list(sc.objects)
+    from mathutils import Matrix
+    M_FIR = plastic("abeto", (0.010, 0.030, 0.014), 0.38, 400)
+    def fir_branch(p0, p1, needle_len, density, seed):
+        r = random.Random(seed)
+        bm = bmesh.new()
+        axis = (p1 - p0); L = axis.length; ax = axis.normalized()
+        # tallo
+        mtx = Matrix.Translation((p0 + p1) / 2) @ ax.to_track_quat("Z", "Y").to_matrix().to_4x4()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.0028, radius2=0.0012, depth=L, matrix=mtx)
+        # base ortonormal
+        side = ax.cross(Vector((0, 0, 1))).normalized(); up = ax.cross(side).normalized()
+        n = int(L * density)
+        for i in range(n):
+            t = i / n
+            c = p0 + axis * t
+            ln = needle_len * (0.75 + 0.25 * min(1, (1 - t) * 4)) * r.uniform(0.85, 1.1)
+            for k in range(5):
+                a = r.uniform(0, 2 * math.pi)
+                # agujas en cepillo, más densas a los lados (abeto real), inclinadas hacia la punta
+                a = a if r.random() < 0.4 else (r.choice((0.0, math.pi)) + r.gauss(0, 0.45))
+                d = (side * math.cos(a) + up * math.sin(a) * 0.55) * math.sin(math.radians(58)) + ax * math.cos(math.radians(58))
+                d.normalize()
+                ctr = c + d * ln / 2
+                m = Matrix.Translation(ctr) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
+                bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=0.0013, radius2=0.0003, depth=ln, matrix=m)
+        o = mesh_obj("abeto", bm); o.data.materials.append(M_FIR)
+        return o
+    # (rama de abeto en primer plano probada y descartada: a f/1.4 se lee como mancha, no como abeto)
+    # algunos copos (aguanieve de diciembre): pocos, la mayoría desenfocados
+    m, nt, out = nodes_mat("nieve")
+    b = nt.nodes.new("ShaderNodeBsdfPrincipled"); b.inputs["Base Color"].default_value = (0.92, 0.94, 0.97, 1)
+    b.inputs["Roughness"].default_value = 0.6; b.inputs["Subsurface Weight"].default_value = 0.4
+    nt.links.new(b.outputs[0], out.inputs[0])
+    for i in range(SNOW_N):
+        u = rng.uniform(-0.29, 0.115); v = rng.uniform(-0.25, 0.25)
+        d = rng.choice([rng.uniform(0.7, 1.5), rng.uniform(1.5, 3.2), rng.uniform(1.5, 3.2)])
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=rng.uniform(0.0028, 0.0055))
+        o = mesh_obj("copo", bm); o.location = cam_point(u, v, d)
+        o.scale = (1, rng.uniform(0.5, 1), rng.uniform(0.6, 1)); o.rotation_euler = (rng.random()*3, rng.random()*3, 0)
+        o.data.materials.append(m)
+    for o in escena:
+        if o.type == "MESH": o.visible_camera = False
+    sc.render.film_transparent = True
+    sc.render.image_settings.color_mode = "RGBA"
 
 sc.render.filepath = OUT
 bpy.ops.render.render(write_still=True)
