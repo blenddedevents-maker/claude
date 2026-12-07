@@ -26,3 +26,10 @@
 | 2026-12-07 | decisión | v05: guirnalda muy desenfocada cerca del objetivo (discos ámbar grandes, franja sup. dcha.); destellos dorados sueltos cerca del foco; nieve sin cambios; rama de abeto retirada (ambigua) |
 | 2026-12-07 | decisión | v05: antetítulo "CHRISTMAS EDITION" en dorado (#d9b67c) con la estrella BLENDDED, entre logo y título |
 | 2026-12-07 | versión | v05 exportada 1080×1350 y @2x. Pendiente de aprobación para final/ |
+| 2026-12-07 | material | Nuevas referencias: carteles reales de Frenesí (Tardeo Navidad, Rock Frenético) y cartel propio del usuario con el oso → 01_referencias/visual/ |
+| 2026-12-07 | versión | v06: decoración navideña 3D (abeto con nieve y escarcha, bolas roja/dorada/plateada, microluces) en esquinas sobre la v05 |
+| 2026-12-07 | decisión | v07 (no entregada): fusión sobre fondo nocturno con el oso re-iluminado; descartada al pedir el usuario que SU cartel sea la base |
+| 2026-12-07 | aviso | El oso del usuario es el personaje "Ted" (Universal). Se avisó del riesgo de derechos; el usuario decide usarlo y asume la imagen |
+| 2026-12-07 | instalación | rembg 2.0.89 (modelos BiRefNet / ISNet) — recorte del oso, semáforos y monitor del cartel del usuario |
+| 2026-12-07 | decisión | v08: base = cartel del usuario (fondo lila, oso + 3 semáforos + monitor, etiquetas, 23.12). Del nuestro: título BAD SANTA + subtítulo TRAFFIC LIGHT PARTY (petición del usuario), tipografía Archivo, abeto 3D con nieve y bolas en esquinas superiores y laterales, nieve suave, estrella BLENDDED en la CTA; los 3 puntos de color pasan a ser 3 bolas (roja, dorada, verde) |
+| 2026-12-07 | versión | v08 exportada 1080×1350 y @2x (cartel-bad-santa_v08). Fecha en formato 23.12 como en el cartel del usuario |

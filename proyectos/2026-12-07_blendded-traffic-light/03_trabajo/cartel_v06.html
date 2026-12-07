@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Archivo";src:url(fuentes/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;}
+:root{--blanco:#eef1f4;--plata:#c3c8cf;--linea:rgba(238,241,244,.24);--oro:#d9b67c;--m:64px;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:#050506;overflow:hidden}
+.c{position:relative;width:1080px;height:1350px;font-family:"Archivo";color:var(--blanco);
+   -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.logo{position:absolute;left:26px;top:10px;width:640px}
+/* estrella BLENDDED: la chispa de cuatro puntas del logotipo, redibujada plana en plata */
+.estrella{display:inline-block;fill:var(--plata)}
+
+/* 1 · título: un punto más contenido */
+.titulo{position:absolute;left:calc(var(--m) - 6px);top:286px;font-weight:900;font-variation-settings:"wdth" 62;
+   font-size:174px;line-height:.80;letter-spacing:-.004em;text-transform:uppercase}
+.titulo span{display:block}
+/* antetítulo navideño: pequeño, dorado, no compite con el título */
+.edicion{position:absolute;left:var(--m);top:238px;display:flex;align-items:center;gap:12px;color:var(--oro);
+   font-weight:600;font-variation-settings:"wdth" 62;font-size:21px;letter-spacing:.34em;line-height:1}
+.edicion .estrella{fill:var(--oro);width:11px;height:18px;margin-top:-2px}
+
+/* 2 · fecha con protagonismo: fina y grande, marcada con la estrella */
+.fecha{position:absolute;left:calc(var(--m) - 4px);top:766px;display:flex;align-items:flex-end;gap:26px}
+.fecha .d{position:relative;font-weight:250;font-variation-settings:"wdth" 62;font-size:184px;line-height:.73;letter-spacing:-.025em}
+.fecha .d .estrella{position:absolute;right:-34px;top:-34px;width:27px;height:43px}
+.fecha .h{font-weight:600;font-variation-settings:"wdth" 62;font-size:24px;line-height:1.2;letter-spacing:.16em;padding-bottom:1px}
+
+/* 3 · line up: tres filas iguales, separadas por filetes finos */
+.lineup{position:absolute;left:var(--m);top:956px;width:372px;list-style:none;
+   font-weight:700;font-variation-settings:"wdth" 62;font-size:40px;letter-spacing:.035em;line-height:1}
+.lineup li{padding:14px 0 12px;border-top:1px solid var(--linea)}
+.lineup li:last-child{border-bottom:1px solid var(--linea)}
+
+/* 4 · base con aire */
+.base{position:absolute;left:var(--m);right:var(--m);bottom:78px;display:flex;justify-content:space-between;align-items:center;
+   font-weight:600;font-variation-settings:"wdth" 62;font-size:23px;letter-spacing:.18em;line-height:1}
+.lugar{display:flex;align-items:center;gap:20px}
+.lugar img{height:29px;display:block}
+.lugar .estrella{width:10px;height:16px;margin-top:-2px}
+.dcha{display:flex;align-items:center;gap:30px}
+.cta b{font-weight:800;letter-spacing:.14em}
+.edad{border:1.5px solid var(--blanco);padding:7px 8px 6px 10px;font-weight:700;letter-spacing:.06em}
+</style></head><body><div class="c">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="chispa" viewBox="0 0 100 160"><path d="M50 0 Q54.5 75 100 80 Q54.5 85 50 160 Q45.5 85 0 80 Q45.5 75 50 0Z"/></symbol>
+</defs></svg>
+<img class="foto" src="fondo.png">
+<img class="logo" src="logo-blendded.png" alt="BLENDDED">
+<div class="edicion"><svg class="estrella"><use href="#chispa"/></svg><span>CHRISTMAS EDITION</span></div>
+<h1 class="titulo"><span>Traffic</span><span>Light</span><span>Party</span></h1>
+<div class="fecha"><div class="d">23/12<svg class="estrella"><use href="#chispa"/></svg></div><div class="h">MIÉRCOLES<br>00:00H</div></div>
+<ul class="lineup"><li>MARC PADILLA</li><li>SERGI MORA</li><li>ALEX GIMÉNEZ</li></ul>
+<div class="base">
+  <div class="lugar"><img src="logo-frenesi.png" alt="FRENESÍ"><svg class="estrella"><use href="#chispa"/></svg><span>VINARÒS</span></div>
+  <div class="dcha"><span class="cta">ENTRADAS EN <b>BLENDDED.ES</b></span><span class="edad">+16</span></div>
+</div>
+</div></body></html>

@@ -1,5 +1,6 @@
 """Revelado del render: halo de lente, oscurecido editorial, viñeteado, aberración y grano.
-Uso: python3 revelado.py ENTRADA.png SALIDA.png [CAPA_RGBA.png]
+Uso: python3 revelado.py ENTRADA.png SALIDA.png [CAPA_LUZ.png|-] [DECORACION_RGBA.png|-] [OSO_RGBA.png]
+LAYOUT=centro (env) -> composición v07: se oscurecen bandas superior e inferior en vez de la columna izquierda.
 """
 import sys
 import numpy as np
@@ -9,11 +10,22 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 src, dst = sys.argv[1], sys.argv[2]
 im = np.asarray(Image.open(src)).astype(np.float32)
 im = im[..., :3] / (65535.0 if im.max() > 255 else 255.0)
-if len(sys.argv) > 3:   # capa de luz navideña (mismo encuadre, sobre negro): suma en modo trama
-    ly = np.asarray(Image.open(sys.argv[3])).astype(np.float32)
+import os
+LAYOUT = os.environ.get("LAYOUT", "columna")
+def arg(i): return sys.argv[i] if len(sys.argv) > i and sys.argv[i] != "-" else None
+def rgba(p):
+    x = np.asarray(Image.open(p).convert("RGBA") if Image.open(p).mode not in ("RGBA", "I;16") else Image.open(p)).astype(np.float32)
+    return x / (65535.0 if x.max() > 255 else 255.0)
+if arg(3):   # capa de luz navideña (mismo encuadre, sobre negro): suma en modo trama
+    ly = np.asarray(Image.open(arg(3))).astype(np.float32)
     ly = ly[..., :3] / (65535.0 if ly.max() > 255 else 255.0)
     ly = np.clip(ly - np.median(ly, axis=(0, 1)), 0, 1)        # quita el nivel de negro del cielo
     im = 1 - (1 - im) * (1 - ly)
+capas_sup = [rgba(p) for p in (arg(5), arg(4)) if p]   # oso, después decoración (encima)
+if LAYOUT == "columna":   # comportamiento v06: se componen antes del revelado
+    for c in capas_sup:
+        im = c[..., :3] * c[..., 3:4] + im * (1 - c[..., 3:4])
+    capas_sup = []
 # rojo de señal más intenso: solo tonos rojos (el ámbar y el verde no se tocan)
 r, g, b = im[..., 0], im[..., 1], im[..., 2]
 redness = np.clip((r - np.maximum(g, b)) / (r + 1e-4) * 1.6 - 0.35, 0, 1) * np.clip(1 - (g / (r + 1e-4) - 0.35) * 4, 0, 1)
@@ -36,11 +48,21 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 u, v = xx / W, yy / H
 def smooth(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
-left = 0.42 + 0.58 * smooth(0.18, 0.62, u)
-base = 1.0 - 0.55 * smooth(0.80, 1.0, v)
-top = 1.0 - 0.35 * (1 - smooth(0.0, 0.16, v))
-vig = 1.0 - 0.30 * (((u - 0.62) / 0.75) ** 2 + ((v - 0.5) / 0.75) ** 2)
+if LAYOUT == "centro":   # título arriba a todo el ancho, datos abajo
+    left = np.ones_like(u)
+    top = 0.30 + 0.70 * smooth(0.20, 0.38, v)
+    base = 1.0 - 0.72 * smooth(0.78, 0.92, v)
+    vig = 1.0 - 0.28 * (((u - 0.55) / 0.75) ** 2 + ((v - 0.55) / 0.8) ** 2)
+else:
+    left = 0.42 + 0.58 * smooth(0.18, 0.62, u)
+    base = 1.0 - 0.55 * smooth(0.80, 1.0, v)
+    top = 1.0 - 0.35 * (1 - smooth(0.0, 0.16, v))
+    vig = 1.0 - 0.30 * (((u - 0.62) / 0.75) ** 2 + ((v - 0.5) / 0.75) ** 2)
 lin = lin * (left * base * top * np.clip(vig, 0, 1))[..., None]
+# capas de primer plano (oso, decoración): tras el oscurecido, antes de aberración y grano
+for c in capas_sup:
+    cl = c[..., :3] ** 2.2; ca = c[..., 3:4]
+    lin = cl * ca + lin * (1 - ca)
 
 # 3. aberración cromática lateral mínima (lente real), crece hacia los bordes
 cx, cy = W * 0.5, H * 0.5

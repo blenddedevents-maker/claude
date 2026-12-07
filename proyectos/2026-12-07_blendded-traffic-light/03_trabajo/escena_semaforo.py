@@ -11,6 +11,8 @@ H = int(sys.argv[3]) if len(sys.argv) > 3 else 675
 SPP = int(sys.argv[4]) if len(sys.argv) > 4 else 64
 CAPA = len(sys.argv) > 5 and sys.argv[5] == "capa"   # solo primer plano navideño, fondo transparente
 random.seed(7)
+import os
+LENS = float(os.environ.get("LENS", "70")); SHX = float(os.environ.get("SHX", "-0.17")); SHY = float(os.environ.get("SHY", "0"))
 RAIN_N = 750
 SNOW_N = 110
 
@@ -257,13 +259,13 @@ lo2 = link(bpy.data.objects.new("relleno", ld2)); lo2.location = (-2.5, -3.0, -2
 lo2.rotation_euler = (Vector((0, 0, 0)) - lo2.location).to_track_quat("-Z", "Y").to_euler()
 
 # ---------- cámara ----------
-cd = bpy.data.cameras.new("cam"); cd.lens = 70; cd.sensor_width = 36; cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36
+cd = bpy.data.cameras.new("cam"); cd.lens = LENS; cd.sensor_width = 36; cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36
 cam = link(bpy.data.objects.new("cam", cd)); sc.camera = cam
 cam.location = Vector((-0.95, -2.55, -0.85))
 target = Vector((0.0, -0.1, 0.02))
 cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
 cam.rotation_euler.y += math.radians(-3.0)   # ligera inclinación (cámara en mano)
-cd.shift_x = -0.17
+cd.shift_x = SHX; cd.shift_y = SHY
 cd.dof.use_dof = True
 cd.dof.focus_distance = (Vector((0, front_y - 0.1, 0.0)) - cam.location).length
 cd.dof.aperture_fstop = 1.4
@@ -274,8 +276,11 @@ cd.dof.aperture_rotation = math.radians(12)
 # ---------- elementos colocados en el espacio de cámara ----------
 bpy.context.view_layer.update()
 CM = cam.matrix_world
+H0, CX0, CY0 = 18/70, -0.17*2*18/70, 0.0          # encuadre original (lens 70)
+H1 = 18/LENS; CX1, CY1 = SHX*2*H1, SHY*2*H1        # encuadre actual
 def cam_point(u, v, d):
-    # u, v en unidades tan(ángulo) relativas al eje óptico (sin shift)
+    # u, v en coordenadas del encuadre original; se reescalan al encuadre actual
+    u = CX1 + (u - CX0) * H1 / H0; v = CY1 + (v - CY0) * H1 / H0
     return CM @ Vector((u*d, v*d, -d))
 # farolas de sodio de una calle que se aleja (en diagonal) + ventanas sueltas
 bk = []

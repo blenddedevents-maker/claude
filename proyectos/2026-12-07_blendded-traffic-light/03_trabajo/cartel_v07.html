@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Archivo";src:url(fuentes/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;}
+:root{--blanco:#eef1f4;--plata:#c3c8cf;--oro:#d9b67c;--linea:rgba(238,241,244,.24);--m:64px;
+      --rojo:#e3241b;--ambar:#f29a1d;--verde:#2fd27a;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:#050506;overflow:hidden}
+.c{position:relative;width:1080px;height:1350px;font-family:"Archivo";color:var(--blanco);
+   -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal}
+.foto{position:absolute;left:0;top:-42px;width:1080px;height:1392px;object-fit:cover;object-position:50% 0}
+.estrella{display:inline-block;fill:var(--plata)}
+.logo{position:absolute;left:50%;top:6px;width:500px;transform:translateX(-50%)}
+
+/* título: BAD SANTA protagonista, TRAFFIC LIGHT PARTY como subtítulo con los colores del semáforo */
+.titulo{position:absolute;left:0;right:0;top:164px;text-align:center;font-weight:900;font-variation-settings:"wdth" 62;
+   font-size:236px;line-height:.78;letter-spacing:-.004em;text-transform:uppercase}
+.sub{position:absolute;left:0;right:0;top:362px;text-align:center;font-weight:800;font-variation-settings:"wdth" 62;
+   font-size:52px;line-height:1;letter-spacing:.075em}
+.sub .r{color:var(--rojo)} .sub .a{color:var(--ambar)} .sub .v{color:var(--verde)}
+
+/* etiquetas de datos */
+.chips{position:absolute;left:0;right:0;top:436px;display:flex;justify-content:center;gap:12px}
+.chip{font-weight:700;font-variation-settings:"wdth" 62;font-size:25px;letter-spacing:.09em;line-height:1;
+   padding:9px 13px 8px;color:#0b0b0c;background:var(--blanco)}
+.chip.r{background:var(--rojo);color:#fff}.chip.a{background:var(--ambar)}.chip.v{background:var(--verde)}
+
+/* bloque inferior */
+.fecha{position:absolute;left:calc(var(--m) - 4px);top:1104px;font-weight:250;font-variation-settings:"wdth" 62;
+   font-size:178px;line-height:.73;letter-spacing:-.025em}
+.fecha .estrella{position:absolute;right:-32px;top:-30px;width:26px;height:42px}
+.lineup{position:absolute;left:520px;right:var(--m);top:1094px;list-style:none;font-weight:700;
+   font-variation-settings:"wdth" 62;font-size:36px;letter-spacing:.035em;line-height:1}
+.lineup li{padding:11px 0 9px;border-top:1px solid var(--linea)}
+.lineup li:last-child{border-bottom:1px solid var(--linea)}
+.base{position:absolute;left:0;right:0;bottom:48px;display:flex;justify-content:center;align-items:center;
+   font-weight:600;font-variation-settings:"wdth" 62;font-size:25px;letter-spacing:.17em;line-height:1}
+.cta b{font-weight:800;letter-spacing:.13em}
+.base img{height:28px;display:block}
+.base .estrella{width:10px;height:16px;margin:0 14px -1px}
+</style></head><body><div class="c">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="chispa" viewBox="0 0 100 160"><path d="M50 0 Q54.5 75 100 80 Q54.5 85 50 160 Q45.5 85 0 80 Q45.5 75 50 0Z"/></symbol>
+</defs></svg>
+<img class="foto" src="fondo.png">
+<img class="logo" src="logo-blendded.png" alt="BLENDDED">
+<h1 class="titulo">Bad Santa</h1>
+<div class="sub"><span class="r">TRAFFIC</span> <span class="a">LIGHT</span> <span class="v">PARTY</span></div>
+<div class="chips"><span class="chip">MIÉRCOLES 00:00H</span><span class="chip r">FRENESÍ CLUB</span><span class="chip a">VINARÒS</span><span class="chip v">+16</span></div>
+<div class="fecha">23/12<svg class="estrella"><use href="#chispa"/></svg></div>
+<ul class="lineup"><li>MARC PADILLA</li><li>SERGI MORA</li><li>ALEX GIMÉNEZ</li></ul>
+<div class="base">
+  <img src="logo-frenesi.png" alt="FRENESÍ"><svg class="estrella"><use href="#chispa"/></svg>
+  <span class="cta">ENTRADAS EN <b>BLENDDED.ES</b></span>
+</div>
+</div></body></html>
