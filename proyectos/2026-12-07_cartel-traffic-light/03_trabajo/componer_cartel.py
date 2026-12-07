@@ -209,5 +209,16 @@ by = fy + 64
 for i, c in enumerate([(240, 50, 80), (252, 200, 0), (40, 200, 110)]):
     lienzo.alpha_composite(bola(c), (bx + i * 40, by + (14 if i == 1 else 0)))
 
+# ---------- 6. BAD SANTA en la pantalla del portátil ----------
+f_bs = ImageFont.truetype(ANTON, 120)
+bs = texto_motas('BAD SANTA', f_bs, (228, 40, 58), track=3, densidad=0.006, color_mota=(240, 236, 245))
+bh = 58
+bs = bs.resize((int(bs.width * bh / bs.height), bh), Image.LANCZOS)
+bs_sh = Image.new('RGBA', bs.size, (58, 30, 92, 255))
+bs_sh.putalpha(bs.split()[3])
+bx0, by0 = (W - bs.width) // 2, 951
+lienzo.alpha_composite(bs_sh, (bx0 + 4, by0 + 4))
+lienzo.alpha_composite(bs, (bx0, by0))
+
 lienzo.convert('RGB').save(OUT, quality=95)
 print('ok', OUT)
