@@ -31,6 +31,23 @@ mask = mask.filter(ImageFilter.GaussianBlur(3))
 # proteger el semáforo central que asoma desde y~333
 lienzo = Image.composite(fondo, lienzo, mask)
 
+# ---------- 1b. teñir el fondo de lila (solo el fondo conectado con los bordes) ----------
+from scipy import ndimage
+arr = np.asarray(lienzo).astype(float)
+crema = np.array([246, 241, 239.])
+dist = np.abs(arr - crema).max(axis=2)
+sat = arr.max(axis=2) - arr.min(axis=2)
+cand = (dist < 40) & (sat < 22)
+lab, _ = ndimage.label(cand)
+borde_ids = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+borde_ids = borde_ids[borde_ids > 0]
+mfondo = np.isin(lab, borde_ids).astype(float)
+mfondo = ndimage.gaussian_filter(mfondo, 1.2)[..., None]
+LILA_FONDO = np.array([232, 220, 250.])
+teñido = arr * (LILA_FONDO / crema)
+arr = arr * (1 - mfondo) + teñido * mfondo
+lienzo = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+
 # ---------- 2. logo cromado BLENDDED extraído del cartel lila ----------
 crop = lila.crop((0, 300, 1080, 640))
 a = np.asarray(crop).astype(float)

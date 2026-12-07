@@ -6,4 +6,6 @@
 | 2026-12-07 | instalación | Fuentes Anton y Bebas Neue 5.3.1 (npm @fontsource, convertidas a TTF con fonttools) → `03_trabajo/fuentes/`. Pillow 13 ya instalado. |
 | 2026-12-07 | versión | v01 → `04_salidas/borradores/cartel-oso-traffic-light_v01.png` (script `03_trabajo/componer_cartel.py`). |
 | 2026-12-07 | versión | v02 → logo BLENDDED sin pastilla: solo letras cromadas + destellos + halo lila suave, algo más grande (430 px). |
+| 2026-12-07 | instalación | scipy 1.18.1 (pip) → detectar el fondo conectado a los bordes para teñirlo. |
+| 2026-12-07 | versión | v03 → fondo teñido de lila claro (#E8DCFA aprox.), oso, semáforos y monitor intactos. |
 | 2026-12-07 | pendiente | Confirmar apellido: el cartel del oso decía "ALEX JIMÉNEZ" y el lila "ALEX GIMÉNEZ" (v01 usa GIMÉNEZ). |
