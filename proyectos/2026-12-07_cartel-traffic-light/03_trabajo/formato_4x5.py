@@ -56,21 +56,20 @@ ImageDraw.Draw(mm).rectangle((10, 0, sw - 11, H), fill=255)
 mm = mm.filter(ImageFilter.GaussianBlur(5))
 lienzo.paste(esc, (ox, 0), mm)
 
-# logo Frenesí del primer cartel: pastilla redondeada, recoloreada al morado oscuro del cartel
-oso = Image.open(BASE + '02_assets/entrada/cartel-oso_original.png').convert('RGB')
-logo = oso.crop((434, 1261, 646, 1318))
-a = np.asarray(logo).astype(float)
-L = a.mean(axis=2, keepdims=True)
-t = np.clip((L - 40) / 180, 0, 1)            # 0 = pastilla, 1 = letras blancas
-morado = np.array([30, 18, 56.])
-blanco = np.array([255, 255, 255.])
-rgb = morado * (1 - t) + blanco * t
-logo = Image.fromarray(rgb.astype(np.uint8)).convert('RGBA')
-m = Image.new('L', (logo.width * 4, logo.height * 4), 0)
-ImageDraw.Draw(m).rounded_rectangle((4, 4, m.width - 5, m.height - 5), radius=40, fill=255)
-logo.putalpha(m.resize(logo.size, Image.LANCZOS))
+# logo Frenesí amarillo (PNG del usuario) dentro de una pastilla morada oscura para que lea sobre el lila
+lg = Image.open(BASE + '02_assets/entrada/logo-frenesi_amarillo.png').convert('RGBA')
+lg = lg.crop(lg.split()[3].point(lambda v: 255 if v > 20 else 0).getbbox())
 lh = 46
-logo = logo.resize((round(logo.width * lh / logo.height), lh), Image.LANCZOS)
+pad_x, pad_y = 18, 11
+ih = lh - pad_y * 2
+lg = lg.resize((round(lg.width * ih / lg.height), ih), Image.LANCZOS)
+S4 = 4
+pw, ph = lg.width + pad_x * 2, lh
+pm = Image.new('L', (pw * S4, ph * S4), 0)
+ImageDraw.Draw(pm).rounded_rectangle((0, 0, pw * S4 - 1, ph * S4 - 1), radius=10 * S4, fill=255)
+logo = Image.new('RGBA', (pw, ph), (30, 18, 56, 255))
+logo.putalpha(pm.resize((pw, ph), Image.LANCZOS))
+logo.alpha_composite(lg, (pad_x, pad_y))
 
 # a la derecha, debajo de las bolitas, alineado con el final de la línea de DJs
 dj_fin = ox + round(808 * s)
@@ -80,6 +79,6 @@ ImageDraw.Draw(sombra).rounded_rectangle((15, 19, logo.width + 15, logo.height +
 lienzo.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(6)), (lx - 15, ly - 15))
 lienzo.alpha_composite(logo, (lx, ly))
 
-out = BASE + '04_salidas/borradores/cartel-bad-santa_v10_4x5.png'
+out = BASE + '04_salidas/borradores/cartel-bad-santa_v11_4x5.png'
 lienzo.convert('RGB').save(out)
 print(out, lienzo.size, (lx, ly, logo.size))
