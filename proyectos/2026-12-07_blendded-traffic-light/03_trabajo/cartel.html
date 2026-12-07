@@ -30,6 +30,12 @@ html,body{width:1080px;height:1350px;background:#e6dcf2;overflow:hidden}
 .cta{position:absolute;left:406px;top:1256px;font-weight:800;font-size:27px;letter-spacing:.012em;line-height:1;
    background:var(--amarillo);padding:8px 13px 7px;display:flex;align-items:center;gap:10px}
 .cta svg{width:12px;height:19px;fill:var(--tinta);margin-top:-2px}
+/* tres luces de semáforo (como el cartel original) y copos por encima de todo */
+.luces{position:absolute;left:800px;top:1257px;display:flex;gap:10px}
+.luces i{display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.28),0 3px 6px rgba(34,17,58,.3)}
+.luces i::after{content:"";display:block;width:9px;height:7px;margin:6px 0 0 8px;border-radius:50%;background:rgba(255,255,255,.75)}
+.luces .r{background:var(--rojo)} .luces .a{background:var(--amarillo)} .luces .v{background:var(--verde)}
+.nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(34,17,58,.35))}
 </style></head><body><div class="c">
 <svg width="0" height="0" style="position:absolute"><defs>
   <symbol id="chispa" viewBox="0 0 100 160"><path d="M50 0 Q54.5 75 100 80 Q54.5 85 50 160 Q45.5 85 0 80 Q45.5 75 50 0Z"/></symbol>
@@ -42,4 +48,6 @@ html,body{width:1080px;height:1350px;background:#e6dcf2;overflow:hidden}
 <div class="fecha w62">23.12</div>
 <div class="djs w62">MARC PADILLA / SERGI MORA / ALEX GIMÉNEZ</div>
 <div class="cta w62"><svg><use href="#chispa"/></svg><span>ENTRADAS EN BLENDDED.ES</span></div>
+<div class="luces"><i class="r"></i><i class="a"></i><i class="v"></i></div>
+<img class="nieve" src="nieve.png">
 </div></body></html>

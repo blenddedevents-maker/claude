@@ -33,3 +33,10 @@
 | 2026-12-07 | instalación | rembg 2.0.89 (modelos BiRefNet / ISNet) — recorte del oso, semáforos y monitor del cartel del usuario |
 | 2026-12-07 | decisión | v08: base = cartel del usuario (fondo lila, oso + 3 semáforos + monitor, etiquetas, 23.12). Del nuestro: título BAD SANTA + subtítulo TRAFFIC LIGHT PARTY (petición del usuario), tipografía Archivo, abeto 3D con nieve y bolas en esquinas superiores y laterales, nieve suave, estrella BLENDDED en la CTA; los 3 puntos de color pasan a ser 3 bolas (roja, dorada, verde) |
 | 2026-12-07 | versión | v08 exportada 1080×1350 y @2x (cartel-bad-santa_v08). Fecha en formato 23.12 como en el cartel del usuario |
+
+## v09 — sin decoración, copos y gorro al oso
+- Feedback: v08 «demasiado cargado». Se quitan ramas de abeto y bolas (y las 3 bolas de abajo → vuelven las 3 luces de semáforo en CSS, como el cartel original).
+- Gorro de Papá Noel 3D (`03_trabajo/gorro_navidad.py`, Blender/Cycles, vista Standard para que el rojo no se vuelva rosa) inclinado a la derecha, sin tapar la luz roja del semáforo superior → `02_assets/generados/gorro-navidad_render_v09.png`.
+- Fondo: `fondo_v09.py` (lila + pieza central + gorro con sombra suave; sin nieve interna).
+- Copos: `nieve_v09.py` → `copos-nieve_v09.png`, capa por encima del texto (pequeños nítidos, medianos y unos pocos grandes desenfocados) con sombra muy leve para que se lean sobre el lila.
+- Salida: `04_salidas/borradores/cartel-bad-santa_v09.png` (+@2x).
