@@ -43,32 +43,30 @@ alpha = np.maximum(alpha_letras, magenta * 0.95)
 yy2, xx2 = np.mgrid[0:alpha.shape[0], 0:alpha.shape[1]]
 alpha[(yy2 > 252) & ~((xx2 > 530) & (xx2 < 620))] = 0
 alpha[(yy2 < 60) & ~((xx2 > 530) & (xx2 < 620)) & ~((xx2 > 60) & (xx2 < 130))] = 0
-alpha_img = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+alpha[(R > B + 15) & (R > 120)] = 0  # restos rojos del semáforo de fondo
+# incluir el biselado oscuro del contorno: dilatar la máscara de letras unos píxeles
+nucleo = Image.fromarray((alpha * 255).astype(np.uint8))
+borde_raw = nucleo.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))
+rojo = Image.fromarray(((R > B + 15) & (R > 120)).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(5))
+borde = ImageChops.subtract(borde_raw, rojo)
+alpha_img = ImageChops.lighter(nucleo, borde)
 logo = crop.convert('RGBA')
 logo.putalpha(alpha_img)
 logo = logo.crop(logo.getbbox())
 
-# pastilla oscura con brillo lila (como el badge original, pero con el logo cromado)
-lw = 330
+# sin fondo: solo letras + destellos, con halo lila suave para que lean sobre el crema
+lw = 430
 logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
-pw, ph = lw + 60, logo.height + 18
-pastilla = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
-pd = ImageDraw.Draw(pastilla)
-pd.rounded_rectangle((0, 0, pw - 1, ph - 1), radius=14, fill=(22, 14, 34, 255))
-glow = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
-ImageDraw.Draw(glow).ellipse((pw * 0.15, ph * 0.2, pw * 0.85, ph * 0.8), fill=(120, 60, 200, 110))
-glow = glow.filter(ImageFilter.GaussianBlur(22))
-m = pastilla.split()[3]
-pastilla = Image.alpha_composite(pastilla, glow)
-pastilla.putalpha(m)
-pastilla.alpha_composite(logo, ((pw - logo.width) // 2, (ph - logo.height) // 2))
-sombra = Image.new('RGBA', (pw + 40, ph + 40), (0, 0, 0, 0))
-ImageDraw.Draw(sombra).rounded_rectangle((20, 26, pw + 20, ph + 26), radius=14, fill=(40, 20, 60, 70))
-sombra = sombra.filter(ImageFilter.GaussianBlur(10))
+halo = Image.new('RGBA', logo.size, (110, 60, 190, 255))
+halo.putalpha(logo.split()[3].point(lambda v: int(v * 0.55)))
+pad = 30
+capa_halo = Image.new('RGBA', (logo.width + pad * 2, logo.height + pad * 2), (0, 0, 0, 0))
+capa_halo.alpha_composite(halo, (pad, pad + 3))
+capa_halo = capa_halo.filter(ImageFilter.GaussianBlur(6))
 lienzo = lienzo.convert('RGBA')
-px, py = (W - pw) // 2, 22
-lienzo.alpha_composite(sombra, (px - 20, py - 20))
-lienzo.alpha_composite(pastilla, (px, py))
+px, py = (W - logo.width) // 2, 22
+lienzo.alpha_composite(capa_halo, (px - pad, py - pad))
+lienzo.alpha_composite(logo, (px, py))
 
 # ---------- utilidades de texto estilo cartel lila ----------
 LILA = (196, 176, 235)
