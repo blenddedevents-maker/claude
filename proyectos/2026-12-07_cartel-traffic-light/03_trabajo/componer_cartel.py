@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
 sys.path.insert(0, 'proyectos/2026-12-07_cartel-traffic-light/03_trabajo')
-from gorro import gorro
+from gorro_real import gorro_realista
 BASE = 'proyectos/2026-12-07_cartel-traffic-light/'
 OUT = sys.argv[1]
 ANTON = BASE + '03_trabajo/fuentes/anton.ttf'
@@ -55,15 +55,18 @@ teñido = arr * (LILA_FONDO / crema)
 arr = arr * (1 - mfondo) + teñido * mfondo
 lienzo = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
-# ---------- 1c. gorro de Navidad sobre la cabeza del oso ----------
-lienzo = lienzo.convert('RGBA')
-g = gorro(ancho=GORRO_ANCHO, angulo=GORRO_ANG)
-g = g.resize((g.width, int(g.height * GORRO_ALTO)), Image.LANCZOS)
-# sombra suave del gorro sobre el oso
-gs = Image.new('RGBA', g.size, (60, 30, 20, 0))
-gs.putalpha(g.split()[3].filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.35)))
-lienzo.alpha_composite(gs, (GORRO_X + 4, GORRO_Y + 12))
-lienzo.alpha_composite(g, (GORRO_X, GORRO_Y))
+# ---------- 1c. gorro de Navidad realista sobre la cabeza del oso ----------
+capa_gorro, sombra_gorro, m_orejas = gorro_realista(oso, W, H)
+arr = np.asarray(lienzo.convert('RGB')).astype(float)
+arr *= (1 - sombra_gorro * np.array([1.0, 1.05, 1.1]))[..., None].squeeze()[..., None] if False else (1 - sombra_gorro)[..., None]
+original = arr.copy()
+lienzo = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert('RGBA')
+lienzo.alpha_composite(capa_gorro)
+# orejas por delante del gorro
+o = np.asarray(lienzo.convert('RGB')).astype(float)
+orig_rgb = np.asarray(oso).astype(float)
+o = orig_rgb * m_orejas[..., None] + o * (1 - m_orejas[..., None])
+lienzo = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).convert('RGBA')
 
 # ---------- 1d. reducir la escena (oso+semáforos+portátil) para dejar sitio a BAD SANTA ----------
 fondo_lila = Image.fromarray(np.clip(np.asarray(fondo).astype(float) * (LILA_FONDO / crema), 0, 255).astype(np.uint8)).convert('RGBA')
