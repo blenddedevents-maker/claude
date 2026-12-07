@@ -60,12 +60,19 @@ lienzo.paste(esc, (ox, 0), mm)
 
 # logo Frenesí amarillo (PNG del usuario) dentro de una pastilla morada oscura para que lea sobre el lila
 lg = Image.open(BASE + '02_assets/entrada/logo-frenesi_amarillo.png').convert('RGBA')
+# añadir la tilde a la última letra (FRENESÍ): trazo inclinado del mismo amarillo y grosor
+la = np.asarray(lg)
+amarillo = tuple(int(v) for v in np.median(la[la[..., 3] > 250][:, :3], axis=0)) + (255,)
+S4 = 4
+til = Image.new('RGBA', (lg.width * S4, lg.height * S4), (0, 0, 0, 0))
+ImageDraw.Draw(til).polygon([(x * S4, y * S4) for x, y in [(1300, 106), (1342, 106), (1382, 50), (1340, 50)]], fill=amarillo)
+lg.alpha_composite(til.resize(lg.size, Image.LANCZOS))
 lg = lg.crop(lg.split()[3].point(lambda v: 255 if v > 20 else 0).getbbox())
 # sin pastilla: solo letras amarillas, más grandes, con sombra morada suave para que lean sobre el lila
-lh = 50
+lh = 68   # 50 px de letra + la tilde
 logo = lg.resize((round(lg.width * lh / lg.height), lh), Image.LANCZOS)
 dj_fin = ox + round(808 * s)
-lx, ly = (W - logo.width) // 2, 1286   # centrado abajo
+lx, ly = (W - logo.width) // 2, 1268   # centrado abajo
 sh = Image.new('RGBA', (logo.width + 40, logo.height + 40), (0, 0, 0, 0))
 sa = Image.new('RGBA', logo.size, (40, 20, 80, 255)); sa.putalpha(logo.split()[3].point(lambda v: int(v * 0.85)))
 sh.alpha_composite(sa, (22, 23))
@@ -76,6 +83,6 @@ contorno.putalpha(logo.split()[3].filter(ImageFilter.MaxFilter(3)))
 lienzo.alpha_composite(contorno, (lx, ly))
 lienzo.alpha_composite(logo, (lx, ly))
 
-out = BASE + '04_salidas/borradores/cartel-bad-santa_v12_4x5.png'
+out = BASE + '04_salidas/borradores/cartel-bad-santa_v13_4x5.png'
 lienzo.convert('RGB').save(out)
 print(out, lienzo.size, (lx, ly, logo.size))
