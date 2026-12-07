@@ -22,3 +22,7 @@
 | 2026-12-07 | decisión | Refinamiento navideño v04 (capa aparte, misma cámara; semáforo/fondo como holdout para oclusión real): microluces oro y plata a 5-7 m (bokeh pequeño) arriba dcha. y cortina en borde izq.; 150 copos pequeños (algunos teñidos por las lentes); rama de abeto en el plano de foco, esquina sup. dcha., con microluces |
 | 2026-12-07 | decisión | Revelado: bombillas cálidas viradas a oro (solo luces cálidas poco saturadas; lentes y luces frías intactas) |
 | 2026-12-07 | versión | v04 exportada 1080×1350 y @2x. Maqueta, textos y logo sin cambios respecto a v03. Pendiente de aprobación para final/ |
+| 2026-12-07 | técnico | Corrección: la capa navideña se guardaba con alpha y las luces desenfocadas se recortaban (v04 se veía más tenue de lo previsto). Ahora la capa se renderiza sobre negro y se suma en modo trama (screen) |
+| 2026-12-07 | decisión | v05: guirnalda muy desenfocada cerca del objetivo (discos ámbar grandes, franja sup. dcha.); destellos dorados sueltos cerca del foco; nieve sin cambios; rama de abeto retirada (ambigua) |
+| 2026-12-07 | decisión | v05: antetítulo "CHRISTMAS EDITION" en dorado (#d9b67c) con la estrella BLENDDED, entre logo y título |
+| 2026-12-07 | versión | v05 exportada 1080×1350 y @2x. Pendiente de aprobación para final/ |

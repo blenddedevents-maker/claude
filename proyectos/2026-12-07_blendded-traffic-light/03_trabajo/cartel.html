@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <style>
 @font-face{font-family:"Archivo";src:url(fuentes/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;}
-:root{--blanco:#eef1f4;--plata:#c3c8cf;--linea:rgba(238,241,244,.24);--m:64px;}
+:root{--blanco:#eef1f4;--plata:#c3c8cf;--linea:rgba(238,241,244,.24);--oro:#d9b67c;--m:64px;}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;background:#050506;overflow:hidden}
 .c{position:relative;width:1080px;height:1350px;font-family:"Archivo";color:var(--blanco);
@@ -16,6 +16,10 @@ html,body{width:1080px;height:1350px;background:#050506;overflow:hidden}
 .titulo{position:absolute;left:calc(var(--m) - 6px);top:286px;font-weight:900;font-variation-settings:"wdth" 62;
    font-size:174px;line-height:.80;letter-spacing:-.004em;text-transform:uppercase}
 .titulo span{display:block}
+/* antetítulo navideño: pequeño, dorado, no compite con el título */
+.edicion{position:absolute;left:var(--m);top:238px;display:flex;align-items:center;gap:12px;color:var(--oro);
+   font-weight:600;font-variation-settings:"wdth" 62;font-size:21px;letter-spacing:.34em;line-height:1}
+.edicion .estrella{fill:var(--oro);width:11px;height:18px;margin-top:-2px}
 
 /* 2 · fecha con protagonismo: fina y grande, marcada con la estrella */
 .fecha{position:absolute;left:calc(var(--m) - 4px);top:766px;display:flex;align-items:flex-end;gap:26px}
@@ -44,6 +48,7 @@ html,body{width:1080px;height:1350px;background:#050506;overflow:hidden}
 </defs></svg>
 <img class="foto" src="fondo.png">
 <img class="logo" src="logo-blendded.png" alt="BLENDDED">
+<div class="edicion"><svg class="estrella"><use href="#chispa"/></svg><span>CHRISTMAS EDITION</span></div>
 <h1 class="titulo"><span>Traffic</span><span>Light</span><span>Party</span></h1>
 <div class="fecha"><div class="d">23/12<svg class="estrella"><use href="#chispa"/></svg></div><div class="h">MIÉRCOLES<br>00:00H</div></div>
 <ul class="lineup"><li>MARC PADILLA</li><li>SERGI MORA</li><li>ALEX GIMÉNEZ</li></ul>

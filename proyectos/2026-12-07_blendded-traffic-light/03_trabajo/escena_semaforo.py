@@ -373,23 +373,25 @@ if CAPA:
             o = mesh_obj(name, bm); o.location = p
             o.data.materials.append(emit("mf", col, st * rng.uniform(0.6, 1.2))); o.visible_shadow = False
     ORO, PLATA = (1.0, 0.66, 0.34), (0.82, 0.89, 1.0)
-    tira(cam_point(-0.06, 0.262, 5.5), cam_point(0.20, 0.222, 5.5), 0.22, 12, ORO, 95, 0.009, "tira_oro")
-    tira(cam_point(-0.02, 0.215, 6.8), cam_point(0.20, 0.178, 6.8), 0.18, 11, PLATA, 80, 0.009, "tira_plata")
+    tira(cam_point(-0.06, 0.262, 5.5), cam_point(0.20, 0.222, 5.5), 0.22, 12, ORO, 42, 0.009, "tira_oro")
+    tira(cam_point(-0.02, 0.215, 6.8), cam_point(0.20, 0.178, 6.8), 0.18, 11, PLATA, 18, 0.009, "tira_plata")
     for j, uu in enumerate((-0.300, -0.288, -0.276)):     # cortina vertical, tres hilos
-        tira(cam_point(uu, 0.27 - j*0.02, 6.0 + j*0.6), cam_point(uu + 0.002, -0.27, 6.0 + j*0.6), 0.0, 11, ORO if j != 1 else PLATA, 80, 0.009, "cortina")
-    d0 = 2.72
-    A = cam_point(0.128, 0.285, d0); B = cam_point(0.030, 0.222, d0 - 0.03)
-    fir_branch(A, B, 0.026, 1300, 11)
-    for (t, du, dv, ln, sd) in [(0.12, -0.02, -0.06, 0.13, 12), (0.24, 0.02, 0.07, 0.12, 13), (0.38, -0.025, -0.05, 0.11, 14), (0.5, 0.02, 0.06, 0.1, 15), (0.64, -0.02, -0.05, 0.08, 16), (0.78, 0.015, 0.05, 0.06, 17)]:
-        P = A.lerp(B, t); Q = P + (cam_point(0.10 + du, 0.27 + dv, d0) - cam_point(0.10, 0.27, d0)).normalized() * ln
-        fir_branch(P, Q, 0.022, 1300, sd)
-    lb = bpy.data.lights.new("contra_rama", "POINT"); lb.energy = 5.0; lb.shadow_soft_size = 0.08; lb.color = (1.0, 0.72, 0.42)
-    lob = link(bpy.data.objects.new("contra_rama", lb)); lob.location = cam_point(0.07, 0.27, d0 + 0.30)
-    for k in range(5):   # microluces sobre la rama (nítidas: destellos dorados)
-        P = A.lerp(B, 0.12 + k * 0.19) + Vector((rng.uniform(-0.012, 0.012), rng.uniform(-0.012, 0.012), rng.uniform(-0.01, 0.01)))
-        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=0.0026)
-        o = mesh_obj("microluz_rama", bm); o.location = P
-        o.data.materials.append(emit("mr", (1.0, 0.72, 0.42), 22)); o.visible_shadow = False
+        tira(cam_point(uu, 0.27 - j*0.02, 6.0 + j*0.6), cam_point(uu + 0.002, -0.27, 6.0 + j*0.6), 0.0, 11, ORO if j != 1 else PLATA, 9, 0.009, "cortina")
+    # v05: rama de abeto retirada (se leía ambigua y competía con la guirnalda cercana)
+    if False:
+        d0 = 2.72
+        A = cam_point(0.128, 0.285, d0); B = cam_point(0.030, 0.222, d0 - 0.03)
+        fir_branch(A, B, 0.026, 1300, 11)
+        for (t, du, dv, ln, sd) in [(0.12, -0.02, -0.06, 0.13, 12), (0.24, 0.02, 0.07, 0.12, 13), (0.38, -0.025, -0.05, 0.11, 14), (0.5, 0.02, 0.06, 0.1, 15), (0.64, -0.02, -0.05, 0.08, 16), (0.78, 0.015, 0.05, 0.06, 17)]:
+            P = A.lerp(B, t); Q = P + (cam_point(0.10 + du, 0.27 + dv, d0) - cam_point(0.10, 0.27, d0)).normalized() * ln
+            fir_branch(P, Q, 0.022, 1300, sd)
+        lb = bpy.data.lights.new("contra_rama", "POINT"); lb.energy = 5.0; lb.shadow_soft_size = 0.08; lb.color = (1.0, 0.72, 0.42)
+        lob = link(bpy.data.objects.new("contra_rama", lb)); lob.location = cam_point(0.07, 0.27, d0 + 0.30)
+        for k in range(5):   # microluces sobre la rama (nítidas: destellos dorados)
+            P = A.lerp(B, 0.12 + k * 0.19) + Vector((rng.uniform(-0.012, 0.012), rng.uniform(-0.012, 0.012), rng.uniform(-0.01, 0.01)))
+            bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=0.0026)
+            o = mesh_obj("microluz_rama", bm); o.location = P
+            o.data.materials.append(emit("mr", (1.0, 0.72, 0.42), 22)); o.visible_shadow = False
     # algunos copos (aguanieve de diciembre): pocos, la mayoría desenfocados
     m, nt, out = nodes_mat("nieve")
     b = nt.nodes.new("ShaderNodeBsdfPrincipled"); b.inputs["Base Color"].default_value = (0.92, 0.94, 0.97, 1)
@@ -408,14 +410,32 @@ if CAPA:
         o = mesh_obj("copo", bm); o.location = cam_point(u, v, d)
         o.scale = (1, rng.uniform(0.5, 1), rng.uniform(0.6, 1)); o.rotation_euler = (rng.random()*3, rng.random()*3, 0)
         o.data.materials.append(m)
+    # v05 · guirnalda muy cerca del objetivo (discos cálidos grandes) en la franja superior derecha
+    rng5 = random.Random(2412)      # generador propio: no altera nieve ni abeto ya aprobados
+    p1, p2 = cam_point(0.000, 0.262, 1.0), cam_point(0.150, 0.215, 1.0)
+    for k in range(5):
+        t = k / 4
+        p = p1.lerp(p2, t) + Vector((0, 0, -0.03 * 4 * t * (1 - t)))
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=0.0065)
+        o = mesh_obj("guirnalda_cerca", bm); o.location = p
+        o.data.materials.append(emit("gc", (1.0, 0.40, 0.10), 3.0 * rng5.uniform(0.8, 1.15))); o.visible_shadow = False
+        o.visible_diffuse = False; o.visible_glossy = False; o.visible_transmission = False; o.visible_volume_scatter = False
+    # v05 · destellos dorados sueltos cerca del plano de foco (pequeños, entre texto y semáforo)
+    for k in range(16):
+        u = rng5.uniform(-0.15, -0.05); v = rng5.uniform(-0.22, 0.22); d = rng5.uniform(3.4, 4.6)
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=5, radius=0.004)
+        o = mesh_obj("destello_oro", bm); o.location = cam_point(u, v, d)
+        o.data.materials.append(emit("do", (1.0, 0.45, 0.12), 9 * rng5.uniform(0.5, 1.1))); o.visible_shadow = False
+        o.visible_diffuse = False; o.visible_glossy = False
     for o in escena:
         if o.type == "MESH":
             if o.name.startswith(("bokeh", "bombilla", "lluvia", "fachada")) or o.data.materials and o.data.materials[0].name.startswith(("e", "b")) and o.name.startswith("bokeh"):
                 o.visible_camera = False          # luces de fondo ya presentes en la foto
             else:
                 o.is_holdout = True               # semáforo, poste, viseras... tapan lo nuevo
-    sc.render.film_transparent = True
-    sc.render.image_settings.color_mode = "RGBA"
+    # capa de luz sobre negro: se suma a la foto en modo trama (screen), como una doble exposición
+    sc.render.film_transparent = False
+    sc.render.image_settings.color_mode = "RGB"
 
 sc.render.filepath = OUT
 bpy.ops.render.render(write_still=True)
