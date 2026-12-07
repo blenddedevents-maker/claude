@@ -5,10 +5,11 @@ from PIL import Image, ImageDraw, ImageFilter
 BASE = 'proyectos/2026-12-07_cartel-traffic-light/'
 src = Image.open(BASE + '04_salidas/borradores/cartel-bad-santa_v09.png').convert('RGB')
 W, H = 1080, 1350
-s = H / src.height
-sw = round(src.width * s)                    # 900
-esc = src.resize((sw, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.0, 50, 2))
-ox = (W - sw) // 2                           # 90 px a cada lado
+HC = 1312                                    # alto del cartel dentro del 4:5 (deja aire abajo para el logo)
+s = HC / src.height
+sw = round(src.width * s)
+esc = src.resize((sw, HC), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.0, 50, 2))
+ox = (W - sw) // 2
 
 # ampliar a lo ancho: laterales con fondo lila limpio + nieve + copos del propio cartel
 from scipy import ndimage
@@ -18,6 +19,7 @@ borde = np.concatenate([ea[:, 1:8], ea[:, -8:-1]], axis=1)
 fila = np.median(borde, axis=1)
 fila = ndimage.median_filter(fila, size=(61, 1))
 fila = ndimage.gaussian_filter1d(fila, 20, axis=0)
+fila = np.concatenate([fila, np.repeat(fila[-1:], H - HC, axis=0)], axis=0)
 fondo = np.repeat(fila[:, None, :], W, axis=1)
 rng = np.random.default_rng(5)
 fondo += rng.normal(0, 2.2, fondo.shape)
@@ -51,34 +53,29 @@ for _ in range(220):
     dn.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, int(rng.uniform(90, 200))))
 lienzo.alpha_composite(nv.filter(ImageFilter.GaussianBlur(0.5)))
 # pegar el cartel con los bordes fundidos (16 px)
-mm = Image.new('L', (sw, H), 0)
-ImageDraw.Draw(mm).rectangle((10, 0, sw - 11, H), fill=255)
+mm = Image.new('L', (sw, HC), 0)
+ImageDraw.Draw(mm).rectangle((10, 0, sw - 11, HC - 11), fill=255)
 mm = mm.filter(ImageFilter.GaussianBlur(5))
 lienzo.paste(esc, (ox, 0), mm)
 
 # logo Frenesí amarillo (PNG del usuario) dentro de una pastilla morada oscura para que lea sobre el lila
 lg = Image.open(BASE + '02_assets/entrada/logo-frenesi_amarillo.png').convert('RGBA')
 lg = lg.crop(lg.split()[3].point(lambda v: 255 if v > 20 else 0).getbbox())
-lh = 46
-pad_x, pad_y = 18, 11
-ih = lh - pad_y * 2
-lg = lg.resize((round(lg.width * ih / lg.height), ih), Image.LANCZOS)
-S4 = 4
-pw, ph = lg.width + pad_x * 2, lh
-pm = Image.new('L', (pw * S4, ph * S4), 0)
-ImageDraw.Draw(pm).rounded_rectangle((0, 0, pw * S4 - 1, ph * S4 - 1), radius=10 * S4, fill=255)
-logo = Image.new('RGBA', (pw, ph), (30, 18, 56, 255))
-logo.putalpha(pm.resize((pw, ph), Image.LANCZOS))
-logo.alpha_composite(lg, (pad_x, pad_y))
-
-# a la derecha, debajo de las bolitas, alineado con el final de la línea de DJs
+# sin pastilla: solo letras amarillas, más grandes, con sombra morada suave para que lean sobre el lila
+lh = 50
+logo = lg.resize((round(lg.width * lh / lg.height), lh), Image.LANCZOS)
 dj_fin = ox + round(808 * s)
-lx, ly = dj_fin - logo.width, 1288
-sombra = Image.new('RGBA', (logo.width + 30, logo.height + 30), (0, 0, 0, 0))
-ImageDraw.Draw(sombra).rounded_rectangle((15, 19, logo.width + 15, logo.height + 19), radius=10, fill=(40, 20, 70, 70))
-lienzo.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(6)), (lx - 15, ly - 15))
+lx, ly = (W - logo.width) // 2, 1286   # centrado abajo
+sh = Image.new('RGBA', (logo.width + 40, logo.height + 40), (0, 0, 0, 0))
+sa = Image.new('RGBA', logo.size, (40, 20, 80, 255)); sa.putalpha(logo.split()[3].point(lambda v: int(v * 0.85)))
+sh.alpha_composite(sa, (22, 23))
+sh = sh.filter(ImageFilter.GaussianBlur(3))
+lienzo.alpha_composite(sh, (lx - 20, ly - 20))
+contorno = Image.new('RGBA', logo.size, (40, 20, 80, 255))
+contorno.putalpha(logo.split()[3].filter(ImageFilter.MaxFilter(3)))
+lienzo.alpha_composite(contorno, (lx, ly))
 lienzo.alpha_composite(logo, (lx, ly))
 
-out = BASE + '04_salidas/borradores/cartel-bad-santa_v11_4x5.png'
+out = BASE + '04_salidas/borradores/cartel-bad-santa_v12_4x5.png'
 lienzo.convert('RGB').save(out)
 print(out, lienzo.size, (lx, ly, logo.size))

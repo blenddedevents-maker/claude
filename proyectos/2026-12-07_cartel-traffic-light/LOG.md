@@ -19,4 +19,5 @@
 | 2026-12-07 | versión | v09 → `cartel-bad-santa_v09.png` (tamaño original) + `cartel-bad-santa_v09_1080x1620.png` (ampliado con nitidez suave). |
 | 2026-12-07 | versión | v10 → `cartel-bad-santa_v10_4x5.png` (1080x1350, 4:5): cartel v09 escalado a 1350 de alto, laterales rellenados con fondo lila limpio + nieve + copos del propio cartel (`03_trabajo/formato_4x5.py`); logo Frenesí del primer cartel recoloreado al morado oscuro, abajo a la derecha. |
 | 2026-12-07 | versión | v11 → `cartel-bad-santa_v11_4x5.png`: logo Frenesí sustituido por el PNG amarillo del usuario (`02_assets/entrada/logo-frenesi_amarillo.png`) dentro de pastilla morada oscura. |
+| 2026-12-07 | versión | v12 → `cartel-bad-santa_v12_4x5.png`: logo Frenesí sin pastilla, solo letras amarillas con contorno/sombra morada sutil, más grande (50 px alto), centrado abajo; el cartel se escala a 1312 px de alto para dejarle sitio. |
 | 2026-12-07 | pendiente | Confirmar apellido: el cartel del oso decía "ALEX JIMÉNEZ" y el lila "ALEX GIMÉNEZ" (v01 usa GIMÉNEZ). |
