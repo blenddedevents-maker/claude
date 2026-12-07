@@ -1,6 +1,6 @@
 # BRIEF — BLENDDED · Traffic Light Party (cartel)
 
-Estado: **borrador** (2026-12-07). Pendiente de material y de 4 decisiones (ver §9).
+Estado: **en ejecución** (2026-12-07). Usuario: "haz lo que sea pero que quede bien y no se note que es IA".
 
 ## 1. Qué es
 Cartel de campaña 4:5 para la TRAFFIC LIGHT PARTY de BLENDDED: nightlife premium + underground editorial, con los tres colores del semáforo como protagonistas conceptuales, sin dibujar el típico semáforo con tres círculos.
@@ -15,12 +15,12 @@ Cartel de campaña 4:5 para la TRAFFIC LIGHT PARTY de BLENDDED: nightlife premiu
 |---|---|
 | Marca | Logotipo original BLENDDED (archivo del usuario, intacto) |
 | Título | TRAFFIC LIGHT PARTY |
-| Fecha | 23 DICIEMBRE (2026) |
+| Fecha | 23/12 (el usuario pide este formato) |
 | Día y hora | MIÉRCOLES · 00:00H |
 | Lugar | FRENESÍ · VINARÒS (local: FRENESÍ CLUB) |
 | Line up | MARC PADILLA · SERGI MORA · ALEX GIMÉNEZ |
 | CTA | ENTRADAS EN BLENDDED.ES |
-| Edad | +16 — solo si la organización lo confirma |
+| Edad | +16 (confirmado) |
 
 Comprobado: el 23/12/2026 es **miércoles**. Tildes obligatorias: FRENESÍ, VINARÒS (acento grave), GIMÉNEZ.
 
@@ -59,11 +59,14 @@ Comprobado: el 23/12/2026 es **miércoles**. Tildes obligatorias: FRENESÍ, VINA
 - Imagen: según §9.2 (foto del usuario, render fotorrealista en Blender Cycles, o foto de banco con licencia libre).
 - Retoque y grano fotográfico: ImageMagick / Python (Pillow, NumPy).
 
-## 9. Decisiones pendientes
-1. Dirección creativa: A, B o C.
-2. Origen de la fotografía: (a) foto real aportada por BLENDDED, (b) render fotorrealista propio en Blender, (c) foto de banco libre (Unsplash/Pexels).
-3. ¿+16 confirmado?
-4. "MIÉRCOLES · 00:00H" del 23/12 = la noche del martes 22 al miércoles 23. ¿Es correcto o la fiesta es la noche del miércoles 23 (00:00 del jueves 24)?
+## 9. Decisiones tomadas
+1. Dirección: variante de A/B → fotografía nocturna de un semáforo real bajo la lluvia, cámara baja, las tres luces encendidas; tipografía editorial en la columna izquierda.
+2. Fotografía: render fotorrealista propio en Blender Cycles (sin IA generativa, sin banco de imágenes).
+3. +16 confirmado.
+4. Fiesta: noche del 23 al 24. Se muestra "23/12 · MIÉRCOLES 00:00H".
+5. **Toque navideño** (petición posterior): alumbrado navideño real en la escena — guirnaldas de bombillas cálidas cruzando la calle (desenfocadas) y tira de microluces enrollada al poste. Sin nieve, gorros ni textos extra. El rojo/verde del semáforo refuerza la Navidad.
+6. Logo FRENESÍ (aportado por el usuario) junto a VINARÒS en la base.
+7. Tipografía: Archivo (variable, OFL) — título 900 / anchura 62; fecha 300; datos 600–800. Una sola familia + logotipos.
 
 ## 10. Criterio de éxito
 Checklist del encargo (§15): BLENDDED reconocible, Traffic Light Party legible en 2 s, tres colores equilibrados, textos y fecha sin errores, logotipo intacto, lectura perfecta en móvil, aspecto de campaña real y no de IA.
