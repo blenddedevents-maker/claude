@@ -40,3 +40,4 @@
 - Fondo: `fondo_v09.py` (lila + pieza central + gorro con sombra suave; sin nieve interna).
 - Copos: `nieve_v09.py` → `copos-nieve_v09.png`, capa por encima del texto (pequeños nítidos, medianos y unos pocos grandes desenfocados) con sombra muy leve para que se lean sobre el lila.
 - Salida: `04_salidas/borradores/cartel-bad-santa_v09.png` (+@2x).
+- Exportado también en WEBP 1080×1350 (mismo formato que el cartel del usuario): cartel-bad-santa_v09.webp
