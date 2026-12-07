@@ -19,3 +19,6 @@
 | 2026-12-07 | decisión | Navidad: se añade capa de copos (52, render aparte con misma cámara/luz). Rama de abeto en primer plano PROBADA Y DESCARTADA: a f/1.4 se lee como mancha gris, no como abeto |
 | 2026-12-07 | decisión | Revelado: rojo de la lente más intenso (solo tonos rojos) |
 | 2026-12-07 | versión | v03 exportada 1080×1350 y @2x. Pendiente de aprobación para pasar a final/ |
+| 2026-12-07 | decisión | Refinamiento navideño v04 (capa aparte, misma cámara; semáforo/fondo como holdout para oclusión real): microluces oro y plata a 5-7 m (bokeh pequeño) arriba dcha. y cortina en borde izq.; 150 copos pequeños (algunos teñidos por las lentes); rama de abeto en el plano de foco, esquina sup. dcha., con microluces |
+| 2026-12-07 | decisión | Revelado: bombillas cálidas viradas a oro (solo luces cálidas poco saturadas; lentes y luces frías intactas) |
+| 2026-12-07 | versión | v04 exportada 1080×1350 y @2x. Maqueta, textos y logo sin cambios respecto a v03. Pendiente de aprobación para final/ |

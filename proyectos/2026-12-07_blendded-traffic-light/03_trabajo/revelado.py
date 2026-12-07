@@ -50,6 +50,14 @@ for c, k in ((0, 1.0015), (1, 1.0), (2, 0.9985)):
     out[..., c] = map_coordinates(lin[..., c], [cy + (yy - cy) / k, cx + (xx - cx) / k], order=1, mode="nearest")
 lin = out
 
+# 3b. oro navideño: solo luces cálidas poco saturadas (bombillas); lentes y luces frías no se tocan
+L0 = lin @ np.array([0.2126, 0.7152, 0.0722])
+mx_, mn_ = lin.max(-1), lin.min(-1)
+sat = (mx_ - mn_) / (mx_ + 1e-5)
+warm = np.clip((lin[..., 0] - lin[..., 2]) / (lin[..., 0] + 1e-5) * 3, 0, 1)
+gold = np.clip((L0 - 0.02) * 12, 0, 1) * np.clip(1 - (sat - 0.62) * 4, 0, 1) * warm
+lin = lin * (1 + gold[..., None] * (np.array([1.16, 0.98, 0.58]) - 1))
+
 # 4. curva de película: negros levantados un pelo (no negro digital), blancos suaves
 img = np.clip(lin, 0, None) ** (1 / 2.2)
 img = 0.012 + (1 - 0.012) * img

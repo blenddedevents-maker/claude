@@ -12,7 +12,7 @@ SPP = int(sys.argv[4]) if len(sys.argv) > 4 else 64
 CAPA = len(sys.argv) > 5 and sys.argv[5] == "capa"   # solo primer plano navideño, fondo transparente
 random.seed(7)
 RAIN_N = 750
-SNOW_N = 52
+SNOW_N = 110
 
 addon_utils.enable("cycles", default_set=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -352,11 +352,11 @@ if CAPA:
             t = i / n
             c = p0 + axis * t
             ln = needle_len * (0.75 + 0.25 * min(1, (1 - t) * 4)) * r.uniform(0.85, 1.1)
-            for k in range(5):
-                a = r.uniform(0, 2 * math.pi)
-                # agujas en cepillo, más densas a los lados (abeto real), inclinadas hacia la punta
-                a = a if r.random() < 0.4 else (r.choice((0.0, math.pi)) + r.gauss(0, 0.45))
-                d = (side * math.cos(a) + up * math.sin(a) * 0.55) * math.sin(math.radians(58)) + ax * math.cos(math.radians(58))
+            for k in range(4):
+                # abeto: agujas planas en dos filas laterales, algo levantadas, inclinadas hacia la punta
+                a = r.choice((0.0, math.pi)) + r.gauss(0, 0.28) + (0.25 if k % 2 else -0.05)
+                ang = math.radians(r.uniform(62, 78))
+                d = (side * math.cos(a) + up * math.sin(a)) * math.sin(ang) + ax * math.cos(ang)
                 d.normalize()
                 ctr = c + d * ln / 2
                 m = Matrix.Translation(ctr) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
@@ -364,20 +364,56 @@ if CAPA:
         o = mesh_obj("abeto", bm); o.data.materials.append(M_FIR)
         return o
     # (rama de abeto en primer plano probada y descartada: a f/1.4 se lee como mancha, no como abeto)
+    # microluces navideñas a 4-7 m (bokeh pequeño): tira cálida arriba a la derecha y cortina en el borde izquierdo
+    def tira(p1, p2, sag, n, col, st, r, name):
+        for k in range(n):
+            t = k / (n - 1)
+            p = p1.lerp(p2, t) + Vector((0, 0, -sag * 4 * t * (1 - t)))
+            bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=5, radius=r)
+            o = mesh_obj(name, bm); o.location = p
+            o.data.materials.append(emit("mf", col, st * rng.uniform(0.6, 1.2))); o.visible_shadow = False
+    ORO, PLATA = (1.0, 0.66, 0.34), (0.82, 0.89, 1.0)
+    tira(cam_point(-0.06, 0.262, 5.5), cam_point(0.20, 0.222, 5.5), 0.22, 12, ORO, 95, 0.009, "tira_oro")
+    tira(cam_point(-0.02, 0.215, 6.8), cam_point(0.20, 0.178, 6.8), 0.18, 11, PLATA, 80, 0.009, "tira_plata")
+    for j, uu in enumerate((-0.300, -0.288, -0.276)):     # cortina vertical, tres hilos
+        tira(cam_point(uu, 0.27 - j*0.02, 6.0 + j*0.6), cam_point(uu + 0.002, -0.27, 6.0 + j*0.6), 0.0, 11, ORO if j != 1 else PLATA, 80, 0.009, "cortina")
+    d0 = 2.72
+    A = cam_point(0.128, 0.285, d0); B = cam_point(0.030, 0.222, d0 - 0.03)
+    fir_branch(A, B, 0.026, 1300, 11)
+    for (t, du, dv, ln, sd) in [(0.12, -0.02, -0.06, 0.13, 12), (0.24, 0.02, 0.07, 0.12, 13), (0.38, -0.025, -0.05, 0.11, 14), (0.5, 0.02, 0.06, 0.1, 15), (0.64, -0.02, -0.05, 0.08, 16), (0.78, 0.015, 0.05, 0.06, 17)]:
+        P = A.lerp(B, t); Q = P + (cam_point(0.10 + du, 0.27 + dv, d0) - cam_point(0.10, 0.27, d0)).normalized() * ln
+        fir_branch(P, Q, 0.022, 1300, sd)
+    lb = bpy.data.lights.new("contra_rama", "POINT"); lb.energy = 5.0; lb.shadow_soft_size = 0.08; lb.color = (1.0, 0.72, 0.42)
+    lob = link(bpy.data.objects.new("contra_rama", lb)); lob.location = cam_point(0.07, 0.27, d0 + 0.30)
+    for k in range(5):   # microluces sobre la rama (nítidas: destellos dorados)
+        P = A.lerp(B, 0.12 + k * 0.19) + Vector((rng.uniform(-0.012, 0.012), rng.uniform(-0.012, 0.012), rng.uniform(-0.01, 0.01)))
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=0.0026)
+        o = mesh_obj("microluz_rama", bm); o.location = P
+        o.data.materials.append(emit("mr", (1.0, 0.72, 0.42), 22)); o.visible_shadow = False
     # algunos copos (aguanieve de diciembre): pocos, la mayoría desenfocados
     m, nt, out = nodes_mat("nieve")
     b = nt.nodes.new("ShaderNodeBsdfPrincipled"); b.inputs["Base Color"].default_value = (0.92, 0.94, 0.97, 1)
-    b.inputs["Roughness"].default_value = 0.6; b.inputs["Subsurface Weight"].default_value = 0.4
-    nt.links.new(b.outputs[0], out.inputs[0])
-    for i in range(SNOW_N):
-        u = rng.uniform(-0.29, 0.115); v = rng.uniform(-0.25, 0.25)
-        d = rng.choice([rng.uniform(0.7, 1.5), rng.uniform(1.5, 3.2), rng.uniform(1.5, 3.2)])
-        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=rng.uniform(0.0028, 0.0055))
+    b.inputs["Roughness"].default_value = 0.6
+    tr = nt.nodes.new("ShaderNodeBsdfTranslucent"); tr.inputs["Color"].default_value = (0.95, 0.96, 1.0, 1)
+    mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.55
+    nt.links.new(b.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs[0])
+    for i in range(SNOW_N + 40):
+        if i < SNOW_N:
+            u = rng.uniform(-0.29, 0.115); v = rng.uniform(-0.25, 0.25)
+            d = rng.choice([rng.uniform(0.8, 1.6), rng.uniform(1.6, 3.4), rng.uniform(1.6, 3.4)])
+        else:   # delante de las lentes: se tiñen de rojo, ámbar y verde
+            u = rng.uniform(-0.06, 0.0); v = rng.uniform(-0.20, 0.17); d = rng.uniform(2.1, 2.5)
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=rng.uniform(0.0018, 0.0034))
         o = mesh_obj("copo", bm); o.location = cam_point(u, v, d)
         o.scale = (1, rng.uniform(0.5, 1), rng.uniform(0.6, 1)); o.rotation_euler = (rng.random()*3, rng.random()*3, 0)
         o.data.materials.append(m)
     for o in escena:
-        if o.type == "MESH": o.visible_camera = False
+        if o.type == "MESH":
+            if o.name.startswith(("bokeh", "bombilla", "lluvia", "fachada")) or o.data.materials and o.data.materials[0].name.startswith(("e", "b")) and o.name.startswith("bokeh"):
+                o.visible_camera = False          # luces de fondo ya presentes en la foto
+            else:
+                o.is_holdout = True               # semáforo, poste, viseras... tapan lo nuevo
     sc.render.film_transparent = True
     sc.render.image_settings.color_mode = "RGBA"
 
