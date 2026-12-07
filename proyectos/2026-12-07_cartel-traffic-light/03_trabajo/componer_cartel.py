@@ -74,8 +74,16 @@ logo = logo.crop(logo.getbbox())
 # sin fondo: solo letras + destellos, con halo lila suave para que lean sobre el crema
 lw = 430
 logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
-halo = Image.new('RGBA', logo.size, (110, 60, 190, 255))
-halo.putalpha(logo.split()[3].point(lambda v: int(v * 0.55)))
+# matizar: plateado con un toque lavanda, un pelín menos brillante y menos contraste
+la = logo.split()[3]
+rgb = np.asarray(logo.convert('RGB')).astype(float)
+lav = np.array([214, 200, 240.])
+rgb = rgb * 0.80 + lav * 0.20          # tinte lavanda
+rgb = (rgb - 128) * 0.92 + 128 - 6     # algo menos de contraste y brillo
+logo = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert('RGBA')
+logo.putalpha(la)
+halo = Image.new('RGBA', logo.size, (120, 80, 190, 255))
+halo.putalpha(logo.split()[3].point(lambda v: int(v * 0.40)))
 pad = 30
 capa_halo = Image.new('RGBA', (logo.width + pad * 2, logo.height + pad * 2), (0, 0, 0, 0))
 capa_halo.alpha_composite(halo, (pad, pad + 3))
@@ -133,13 +141,23 @@ def pegar_centro(img, capa, cx, y):
 
 # ---------- 3. título TRAFFIC LIGHT PARTY ----------
 f_tit = ImageFont.truetype(ANTON, 150)
-tit = texto_motas('TRAFFIC LIGHT PARTY', f_tit, VERDE, track=2, densidad=0.006, color_mota=(240, 236, 232))
+COLORES_TIT = [('TRAFFIC', (34, 168, 84)), ('LIGHT', (247, 150, 20)), ('PARTY', (228, 40, 58))]
+SOMBRA_TIT = (58, 30, 92)
+palabras = [texto_motas(w, f_tit, c, track=2, densidad=0.006, color_mota=(240, 236, 245)) for w, c in COLORES_TIT]
+esp = 34
+ancho = sum(p.width for p in palabras) + esp * (len(palabras) - 1)
+alto = max(p.height for p in palabras)
+tit = Image.new('RGBA', (ancho, alto), (0, 0, 0, 0))
+x = 0
+for p in palabras:
+    tit.alpha_composite(p, (x, alto - p.height))
+    x += p.width + esp
 tw = 940
 tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
-sh = Image.new('RGBA', tit.size, VERDE_SOMBRA + (255,))
+sh = Image.new('RGBA', tit.size, SOMBRA_TIT + (255,))
 sh.putalpha(tit.split()[3])
 ty = 150
-lienzo.alpha_composite(sh, ((W - tw) // 2 + 7, ty + 7))
+lienzo.alpha_composite(sh, ((W - tw) // 2 + 6, ty + 6))
 lienzo.alpha_composite(tit, ((W - tw) // 2, ty))
 tit_bottom = ty + tit.height
 
