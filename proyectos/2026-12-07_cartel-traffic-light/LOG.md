@@ -1,0 +1,8 @@
+# LOG del proyecto
+
+| Fecha | Tipo | Detalle |
+|---|---|---|
+| 2026-12-07 | decisión | Base: cartel del oso. Título SEMÁFORO → TRAFFIC LIGHT PARTY. Info (fecha, DJs, etiquetas, entradas, bolitas) con el estilo del cartel lila. Logo BLENDDED cromado recortado del cartel lila, en pequeño dentro de pastilla oscura. |
+| 2026-12-07 | instalación | Fuentes Anton y Bebas Neue 5.3.1 (npm @fontsource, convertidas a TTF con fonttools) → `03_trabajo/fuentes/`. Pillow 13 ya instalado. |
+| 2026-12-07 | versión | v01 → `04_salidas/borradores/cartel-oso-traffic-light_v01.png` (script `03_trabajo/componer_cartel.py`). |
+| 2026-12-07 | pendiente | Confirmar apellido: el cartel del oso decía "ALEX JIMÉNEZ" y el lila "ALEX GIMÉNEZ" (v01 usa GIMÉNEZ). |
