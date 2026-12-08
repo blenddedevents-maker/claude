@@ -19,14 +19,20 @@ Instagram / TikTok (reel / story) del artista. Público: seguidores de música u
 ## 4. Entregables (propuesta)
 | Archivo | Formato | Medidas / duración | Notas |
 |---|---|---|---|
-| visual-marc-padilla_vXX.mp4 | MP4 H.264 | 1080×1920, 30 fps, 10–15 s | con o sin audio según respuesta |
+| visual-marc-padilla_vXX.mp4 | MP4 H.264 | 1080×1920, 30 fps, 15 s | sin audio; cortes a tempo fijo 128 BPM |
 
 ## 5. Material disponible (`02_assets/entrada/`)
 - 8 fotos de estudio (fondo blanco/gris → fáciles de recortar) + 1 foto en estudio de música con capucha roja y gorra NY.
 - Logo `logo-marc-padilla-blanco.png` ("MARC PADILLA").
 
 ## 6. Herramientas previstas
-Por decidir (ver preguntas).
+- **Blender** (elegido): escenario, pantalla LED emisiva, logo 3D extruido, cámara animada, render.
+- **Python + rembg**: recorte del artista de las fotos.
+- **FFmpeg**: montaje, glitch/halftone del punch-in y exportación.
+
+## 6b. Decisiones cerradas
+- Fotos en pantalla: solo el **look rojo** (sudadera roja FG + foto de estudio capucha NY).
+- Sin audio, 15 s.
 
 ## 7. Restricciones
 - Las gorras/camisetas llevan marcas (Angels, LA, NY, Nude Project…): aparecerán tal cual en las fotos.
