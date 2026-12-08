@@ -1,6 +1,6 @@
 # BRIEF — Visual Marc Padilla
 
-Estado: **borrador** (2026-12-08) — pendiente de aprobación
+Estado: **aprobado** (2026-12-08) — modificado: sin escenario, solo la visual
 
 ## 1. Qué es
 Un visual vertical corto (estilo reel) en el que Marc Padilla aparece en una gran pantalla LED dentro de un escenario 3D oscuro, con su logo en 3D, al ritmo de la música, terminando en un primer plano con textura de pantalla.
@@ -19,7 +19,7 @@ Instagram / TikTok (reel / story) del artista. Público: seguidores de música u
 ## 4. Entregables (propuesta)
 | Archivo | Formato | Medidas / duración | Notas |
 |---|---|---|---|
-| visual-marc-padilla_vXX.mp4 | MP4 H.264 | 1080×1920, 30 fps, 15 s | sin audio; cortes a tempo fijo 128 BPM |
+| visual-marc-padilla_vXX.mp4 | MP4 H.264 | 1920×1080 (pantalla LED), 30 fps, 15 s | sin audio; cortes a tempo fijo 128 BPM; incluye @marcpadilladj |
 
 ## 5. Material disponible (`02_assets/entrada/`)
 - 8 fotos de estudio (fondo blanco/gris → fáciles de recortar) + 1 foto en estudio de música con capucha roja y gorra NY.
@@ -31,7 +31,9 @@ Instagram / TikTok (reel / story) del artista. Público: seguidores de música u
 - **FFmpeg**: montaje, glitch/halftone del punch-in y exportación.
 
 ## 6b. Decisiones cerradas
-- Fotos en pantalla: solo el **look rojo** (sudadera roja FG + foto de estudio capucha NY).
+- **Sin escenario 3D**: solo la visual (contenido de pantalla), 16:9.
+- Fotos: **solo la de la sudadera roja tirando del cordón** (descartada la de la gorra NY: no se ve la cara).
+- Instagram **@marcpadilladj** visible abajo a la derecha y en el cierre.
 - Sin audio, 15 s.
 
 ## 7. Restricciones
