@@ -13,3 +13,5 @@
 | 2026-12-09 | decisión | Feedback: "Traffic Light Party" con la tipografía de los DJs → spray rojo (#A8100E medido), goteos generados, halo de pulverizado |
 | 2026-12-09 | decisión | Movido a la pared de azulejos junto al semáforo, en 3 líneas: en rojo sobre el abrigo de Santa no se leía |
 | 2026-12-09 | versión | v03 → `04_salidas/borradores/cartel-bad-santa-traffic-light_v03.png` |
+| 2026-12-09 | decisión | Feedback: "incrustado en la pared como BAD SANTA" → la textura de azulejos/pliegues atraviesa la pintura, sombra de la pared tiñe el rojo, núcleo más oscuro, bordes blandos, grano de foto |
+| 2026-12-09 | versión | v04 → `04_salidas/borradores/cartel-bad-santa-traffic-light_v04.png` |

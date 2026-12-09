@@ -173,13 +173,27 @@ def graffiti_text(lines, size, center, line_h, fill=DJ_RED, seed=3, tracking=0.0
     haze = mask.filter(ImageFilter.GaussianBlur(6 * S)).point(lambda v: v * 0.6)
     hl = Image.new("RGBA", canvas.size, fill + (0,)); hl.putalpha(haze)
     canvas.alpha_composite(hl)
-    # tinta: color con ligera variación + textura del papel
-    bg = np.asarray(canvas.convert("RGB")).astype(np.float32)
-    lum = bg.mean(-1, keepdims=True) / 255.0
-    col = np.array(fill, np.float32) * (0.82 + 0.3 * lum) + rng.normal(0, 6, bg.shape[:2])[..., None]
-    ink = np.concatenate([np.clip(col, 0, 255), (np.asarray(core).astype(np.float32) * 0.95)[..., None]], -1)
-    canvas.alpha_composite(Image.fromarray(ink.astype(np.uint8), "RGBA"))
-
+    # tinta incrustada en la pared (como BAD SANTA):
+    bg0 = np.asarray(img.resize(canvas.size, Image.LANCZOS)).astype(np.float32)  # foto original sin añadidos
+    bgray = bg0.mean(-1)
+    bblur = np.asarray(Image.fromarray(bgray.astype(np.uint8)).filter(ImageFilter.GaussianBlur(5 * S))).astype(np.float32)
+    detail = bgray - bblur  # juntas de azulejo, grietas, pliegues del papel
+    tex = np.clip(detail, -6, 60)  # lo muy oscuro (otros grafitis) queda tapado por la pintura
+    wide = np.asarray(Image.fromarray(bgray.astype(np.uint8)).filter(ImageFilter.GaussianBlur(25 * S))).astype(np.float32)
+    shade = (wide / max(wide.max(), 1))[..., None]  # luz/sombra general de la pared (sin grafitis pequeños)
+    # núcleo más oscuro y bordes más claros, como el spray de BAD SANTA
+    dens = np.asarray(mask.filter(ImageFilter.GaussianBlur(2.5 * S))).astype(np.float32)[..., None] / 255
+    base = np.array(fill, np.float32)
+    col = base * (1.12 - 0.3 * dens)
+    col = col * (0.62 + 0.5 * shade)  # la sombra de la pared tiñe la pintura
+    col += tex[..., None] * np.array([1.0, 0.55, 0.45])  # la textura atraviesa la pintura
+    col += rng.normal(0, 7, bgray.shape)[..., None]  # grano de la foto
+    alpha = np.asarray(core.filter(ImageFilter.GaussianBlur(0.9 * S))).astype(np.float32) * 0.99
+    # pliegues blancos del papel pasan por encima de la pintura
+    alpha *= np.clip(1 - np.maximum(detail - 18, 0) / 40, 0.35, 1)
+    ink = np.concatenate([np.clip(col, 0, 255), alpha[..., None]], -1)
+    layer = Image.fromarray(ink.astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(0.4 * S))  # misma blandura que la foto
+    canvas.alpha_composite(layer)
 
 # --- composición ---
 traffic_light(cx=210, top=300, r=27, gap=12)
