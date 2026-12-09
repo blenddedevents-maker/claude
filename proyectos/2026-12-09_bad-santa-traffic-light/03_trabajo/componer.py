@@ -116,9 +116,74 @@ def traffic_light(cx, top, r, gap, aged=True, seed=7):
     canvas.alpha_composite(full)
 
 
+FONT_MARKER = BASE / "02_assets/generados/fuentes/permanent-marker.ttf"
+DJ_RED = (168, 16, 14)  # rojo medido en los nombres de los DJs
+
+
+def graffiti_text(lines, size, center, line_h, fill=DJ_RED, seed=3, tracking=0.04):
+    """Texto en spray rojo con goteos, imitando la rotulación de los nombres de los DJs."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    font = ImageFont.truetype(str(FONT_MARKER), size * S)
+    mask = Image.new("L", canvas.size, 0)
+    d = ImageDraw.Draw(mask)
+    total_h = line_h * (len(lines) - 1)
+    for li, text in enumerate(lines):
+        widths = [d.textlength(ch, font=font) for ch in text]
+        tw = sum(widths) + tracking * size * S * (len(text) - 1)
+        x = center[0] * S - tw / 2
+        cy = (center[1] - total_h / 2 + li * line_h) * S
+        for ch, cw in zip(text, widths):
+            ang = rng.uniform(-4, 4)  # cada letra algo torcida, a mano
+            g = Image.new("L", (int(cw + size * S), int(size * S * 2)), 0)
+            ImageDraw.Draw(g).text((size * S * 0.5, size * S * 0.5), ch, font=font, fill=255, anchor="lm")
+            g = g.rotate(ang, resample=Image.BICUBIC)
+            mask.paste(255, (int(x - size * S * 0.5), int(cy - size * S * 0.5 - size * S * 0.5 + rng.uniform(-2, 2) * S)), g)
+            x += cw + tracking * size * S
+    # engordar un poco el trazo (los nombres son más gruesos que el rotulador)
+    mask = mask.filter(ImageFilter.MaxFilter(5))  # trazo grueso como los nombres
+    # goteos: 1-2 por letra, desde la parte baja de cada trazo (como en los nombres)
+    m = np.asarray(mask) > 128
+    H_, W_ = m.shape
+    dd = ImageDraw.Draw(mask)
+    has = m.any(0)
+    xs_on = np.nonzero(has)[0]
+    # columnas candidatas: el punto más bajo de tinta de cada columna, por línea de texto
+    for li in range(len(lines)):
+        cy = int((center[1] - total_h / 2 + li * line_h) * S)
+        band = m[cy - int(size * S * 0.8): cy + int(size * S * 0.8)]
+        cols = np.nonzero(band.any(0))[0]
+        if not len(cols):
+            continue
+        k = int(len(lines[li]) * 1.4)
+        for x0 in rng.choice(cols, size=k, replace=False):
+            ys = np.nonzero(band[:, x0])[0]
+            y0 = ys.max() + cy - int(size * S * 0.8)
+            ln = rng.gamma(2.2, size * 0.11) * S
+            wd = rng.uniform(1.8, 3.0) * S
+            dd.rounded_rectangle([x0 - wd / 2, y0 - wd * 2, x0 + wd / 2, y0 + ln], radius=wd / 2, fill=255)
+            dd.ellipse([x0 - wd * 0.75, y0 + ln - wd * 0.75, x0 + wd * 0.75, y0 + ln + wd * 0.75], fill=255)
+    # bordes de spray: suavizar + ruido
+    soft = mask.filter(ImageFilter.GaussianBlur(1.2 * S))
+    arr = np.asarray(soft).astype(np.float32)
+    noise = rng.normal(0, 30, arr.shape)
+    edge = np.clip((arr + noise - 110) * 3, 0, 255)
+    core = Image.fromarray(edge.astype(np.uint8))
+    # halo de pulverizado alrededor
+    haze = mask.filter(ImageFilter.GaussianBlur(6 * S)).point(lambda v: v * 0.6)
+    hl = Image.new("RGBA", canvas.size, fill + (0,)); hl.putalpha(haze)
+    canvas.alpha_composite(hl)
+    # tinta: color con ligera variación + textura del papel
+    bg = np.asarray(canvas.convert("RGB")).astype(np.float32)
+    lum = bg.mean(-1, keepdims=True) / 255.0
+    col = np.array(fill, np.float32) * (0.82 + 0.3 * lum) + rng.normal(0, 6, bg.shape[:2])[..., None]
+    ink = np.concatenate([np.clip(col, 0, 255), (np.asarray(core).astype(np.float32) * 0.95)[..., None]], -1)
+    canvas.alpha_composite(Image.fromarray(ink.astype(np.uint8), "RGBA"))
+
+
 # --- composición ---
 traffic_light(cx=210, top=300, r=27, gap=12)
-spray_text("TRAFFIC LIGHT PARTY", 50, (598, 978), fill=(245, 238, 222), glow=False, shadow=True)
+graffiti_text(["TRAFFIC", "LIGHT", "PARTY"], 43, (352, 400), 62, tracking=0.03)
 
 out = canvas.resize((W, H), Image.LANCZOS).convert("RGB")
 OUT.parent.mkdir(parents=True, exist_ok=True)

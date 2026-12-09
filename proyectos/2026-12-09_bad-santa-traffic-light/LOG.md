@@ -9,3 +9,7 @@
 | 2026-12-09 | versión | v01 → `04_salidas/borradores/cartel-bad-santa-traffic-light_v01.png` (script: `03_trabajo/componer.py`) |
 | 2026-12-09 | decisión | Feedback: semáforo "anticuado como el cartel" → envejecido (sepia, contraste apagado, textura/pliegues del papel encima, grano, desconchones) |
 | 2026-12-09 | versión | v02 → `04_salidas/borradores/cartel-bad-santa-traffic-light_v02.png` |
+| 2026-12-09 | instalación | Fuente Permanent Marker (Apache 2.0, vía @fontsource/permanent-marker 5.3.1) → `02_assets/generados/fuentes/` |
+| 2026-12-09 | decisión | Feedback: "Traffic Light Party" con la tipografía de los DJs → spray rojo (#A8100E medido), goteos generados, halo de pulverizado |
+| 2026-12-09 | decisión | Movido a la pared de azulejos junto al semáforo, en 3 líneas: en rojo sobre el abrigo de Santa no se leía |
+| 2026-12-09 | versión | v03 → `04_salidas/borradores/cartel-bad-santa-traffic-light_v03.png` |
