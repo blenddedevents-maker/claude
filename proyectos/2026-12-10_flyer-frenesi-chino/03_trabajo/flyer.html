@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer Frenesi Club</title>
+<style>
+  @font-face { font-family: "MaShan"; src: url("fuentes/mashanzheng.ttf"); }
+  @font-face { font-family: "Bebas"; src: url("fuentes/bebasneue.ttf"); }
+  @font-face { font-family: "Oswald"; src: url("fuentes/oswald-600.ttf"); font-weight: 600; }
+  @font-face { font-family: "Cinzel"; src: url("fuentes/cinzel-700.ttf"); font-weight: 700; }
+
+  :root {
+    --red: #ff2438;
+    --red-deep: #c4001a;
+    --gold: #ffc94a;
+    --gold-light: #fff1c2;
+    --pink: #ff3fa4;
+    --cyan: #3ff2ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; }
+  #flyer {
+    position: relative; overflow: hidden;
+    width: 1080px; height: 1350px;
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 48%, rgba(190, 0, 25, .55), transparent 70%),
+      radial-gradient(ellipse 120% 60% at 50% 110%, rgba(120, 0, 20, .7), transparent 70%),
+      linear-gradient(#060104, #0d0206 50%, #050103);
+    color: #fff;
+  }
+  /* grano */
+  #flyer::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  /* humo */
+  .smoke { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; }
+  .s1 { width: 900px; height: 260px; left: -200px; bottom: 6%; background: #5a1020; }
+  .s2 { width: 800px; height: 240px; right: -260px; bottom: 16%; background: #3a0a2a; }
+  .s3 { width: 700px; height: 200px; left: 20%; top: 30%; background: #4a0012; opacity: .25; }
+
+  /* marca de agua 狂 */
+  .watermark {
+    position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%);
+    font-family: "MaShan"; font-size: 980px; line-height: 1;
+    color: rgba(255, 30, 50, .10);
+    text-shadow: 0 0 60px rgba(255, 0, 30, .25);
+  }
+
+  /* faroles */
+  .lanterns { position: absolute; top: 0; left: 0; right: 0; height: 420px; }
+  .lantern { position: absolute; top: 0; }
+  .lantern svg { filter: drop-shadow(0 0 24px rgba(255, 40, 40, .75)) drop-shadow(0 0 60px rgba(255, 60, 0, .35)); }
+
+  /* letreros verticales */
+  .vsign {
+    position: absolute; writing-mode: vertical-rl; font-family: "MaShan";
+    padding: 22px 10px; border-radius: 10px; line-height: 1.05;
+  }
+  .vsign.pink {
+    right: 40px; font-size: 96px; color: #ffe0f0;
+    border: 4px solid #ffd0ea;
+    box-shadow: 0 0 10px var(--pink), 0 0 30px var(--pink), inset 0 0 10px var(--pink), inset 0 0 30px rgba(255, 63, 164, .5);
+    text-shadow: 0 0 4px #fff, 0 0 12px var(--pink), 0 0 28px var(--pink), 0 0 60px var(--pink);
+  }
+  .vsign.cyan {
+    left: 40px; font-size: 54px; color: #e0fdff; letter-spacing: 4px;
+    border: 3px solid #c8fbff;
+    box-shadow: 0 0 10px var(--cyan), 0 0 26px var(--cyan), inset 0 0 10px var(--cyan);
+    text-shadow: 0 0 4px #fff, 0 0 12px var(--cyan), 0 0 28px var(--cyan);
+  }
+
+  /* bloque central */
+  .content {
+    position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .presenta {
+    font-family: "Cinzel"; font-size: 30px; letter-spacing: 14px; color: var(--gold-light);
+    text-shadow: 0 0 8px var(--gold), 0 0 22px rgba(255, 170, 0, .6);
+  }
+  .sign {
+    position: relative; margin-top: 26px; padding: 26px 70px 30px;
+    border: 5px solid #ffd6d9; border-radius: 22px;
+    box-shadow: 0 0 8px #fff, 0 0 20px var(--red), 0 0 50px var(--red), 0 0 110px rgba(255, 0, 30, .6),
+                inset 0 0 14px var(--red), inset 0 0 50px rgba(255, 0, 30, .35);
+  }
+  .sign .corner { position: absolute; width: 46px; height: 46px; border: 5px solid var(--gold-light);
+    box-shadow: 0 0 10px var(--gold), 0 0 22px var(--gold); filter: drop-shadow(0 0 6px var(--gold)); }
+  .corner.tl { top: -22px; left: -22px; border-right: none; border-bottom: none; }
+  .corner.tr { top: -22px; right: -22px; border-left: none; border-bottom: none; }
+  .corner.bl { bottom: -22px; left: -22px; border-right: none; border-top: none; }
+  .corner.br { bottom: -22px; right: -22px; border-left: none; border-top: none; }
+  .frenesi {
+    font-family: "Bebas"; font-size: 250px; line-height: .86; letter-spacing: 10px; color: #fff4f4;
+    text-shadow: 0 0 3px #fff, 0 0 10px #fff, 0 0 18px var(--red), 0 0 38px var(--red), 0 0 70px var(--red), 0 0 120px var(--red-deep);
+  }
+  .club {
+    font-family: "Bebas"; font-size: 104px; line-height: 1; letter-spacing: 58px; margin-right: -58px; color: var(--gold-light);
+    text-shadow: 0 0 3px #fff, 0 0 12px var(--gold), 0 0 28px var(--gold), 0 0 56px rgba(255, 150, 0, .8);
+  }
+  .kuangye {
+    margin-top: 22px; font-family: "MaShan"; font-size: 64px; letter-spacing: 30px; margin-right: -30px; color: var(--gold);
+    text-shadow: 0 0 10px rgba(255, 180, 0, .7);
+  }
+  .divider { display: flex; align-items: center; gap: 22px; margin: 28px 0 18px; }
+  .divider span { display: block; width: 220px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); box-shadow: 0 0 8px var(--gold); }
+  .divider span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+  .divider i { width: 16px; height: 16px; transform: rotate(45deg); background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+  .date {
+    font-family: "Cinzel"; font-size: 64px; letter-spacing: 6px; color: var(--gold-light);
+    text-shadow: 0 0 8px var(--gold), 0 0 26px rgba(255, 160, 0, .7);
+  }
+  .time {
+    margin-top: 10px; font-family: "Oswald"; font-weight: 600; font-size: 46px; letter-spacing: 12px; color: #fff;
+  }
+  .time b { color: var(--red); text-shadow: 0 0 10px var(--red), 0 0 30px var(--red); font-weight: 600; }
+  .lineup-label {
+    margin-top: 34px; font-family: "Cinzel"; font-size: 26px; letter-spacing: 16px; margin-right: -16px; color: var(--gold);
+  }
+  .djs {
+    margin-top: 14px; font-family: "Oswald"; font-weight: 600; font-size: 56px; letter-spacing: 3px; color: #fff;
+    display: flex; align-items: center; gap: 26px; text-shadow: 0 0 18px rgba(255, 40, 60, .6);
+  }
+  .post .djs { font-size: 46px; gap: 20px; }
+  .story .djs { flex-direction: column; gap: 6px; font-size: 70px; letter-spacing: 6px; }
+  .story .djs .dot { width: 10px; height: 10px; }
+  .post .sign { padding: 20px 64px 26px; }
+  .post .frenesi { font-size: 230px; }
+  .post .date { font-size: 58px; }
+  .djs .dot { width: 14px; height: 14px; transform: rotate(45deg); background: var(--red); box-shadow: 0 0 12px var(--red), 0 0 24px var(--red); }
+
+  /* nubes */
+  .cloud { position: absolute; opacity: .9; filter: drop-shadow(0 0 8px rgba(255, 190, 60, .7)); }
+
+  /* sello */
+  .seal {
+    position: absolute; width: 112px; height: 112px; background: #c8101f; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; transform: rotate(-6deg);
+    font-family: "MaShan"; font-size: 84px; color: #ffe8d0; line-height: 1;
+    box-shadow: 0 0 0 4px #c8101f, 0 0 0 7px #ffe8d0, 0 0 30px rgba(255, 0, 30, .6);
+  }
+</style>
+</head>
+<body>
+<div id="flyer">
+  <div class="smoke s1"></div><div class="smoke s2"></div><div class="smoke s3"></div>
+  <div class="watermark">狂</div>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <radialGradient id="lg" cx="45%" cy="45%" r="60%">
+        <stop offset="0" stop-color="#ffd27a"/>
+        <stop offset=".35" stop-color="#ff5a2a"/>
+        <stop offset=".8" stop-color="#c8001c"/>
+        <stop offset="1" stop-color="#6a000e"/>
+      </radialGradient>
+      <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#b8860b"/>
+      </linearGradient>
+      <symbol id="lantern" viewBox="0 0 120 230">
+        <line x1="60" y1="0" x2="60" y2="40" stroke="#b8860b" stroke-width="2"/>
+        <rect x="38" y="38" width="44" height="12" rx="3" fill="url(#gold)"/>
+        <ellipse cx="60" cy="105" rx="56" ry="58" fill="url(#lg)"/>
+        <path d="M60 47 Q22 105 60 163 M60 47 Q98 105 60 163 M60 47 Q-2 105 60 163 M60 47 Q122 105 60 163" fill="none" stroke="#7a0010" stroke-width="2" opacity=".55"/>
+        <rect x="38" y="158" width="44" height="12" rx="3" fill="url(#gold)"/>
+        <line x1="60" y1="170" x2="60" y2="186" stroke="#ffcc55" stroke-width="3"/>
+        <path d="M50 186 h20 l-3 40 h-14 z" fill="#e01020"/>
+        <path d="M53 186 v40 M57 186 v40 M63 186 v40 M67 186 v40" stroke="#8a0012" stroke-width="1"/>
+      </symbol>
+      <symbol id="cloud" viewBox="0 0 220 110">
+        <g fill="none" stroke="#ffcf5a" stroke-width="4" stroke-linecap="round">
+          <path d="M10 95 H200 a22 22 0 0 0 -8 -42 a30 30 0 0 0 -52 -14 a34 34 0 0 0 -62 4 a26 26 0 0 0 -44 24 a18 18 0 0 0 -24 28"/>
+          <path d="M104 60 a14 14 0 1 1 18 14 a7 7 0 1 1 -5 -10"/>
+          <path d="M56 74 a11 11 0 1 1 14 10 a5 5 0 1 1 -4 -7"/>
+          <path d="M160 70 a10 10 0 1 1 12 9 a5 5 0 1 1 -4 -6"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="lanterns" id="lanterns"></div>
+
+  <div class="vsign cyan" id="vcyan">十二月十九日</div>
+  <div class="vsign pink" id="vpink">狂夜</div>
+
+  <div class="content" id="content">
+    <div class="presenta">✦ NOCHE ORIENTAL ✦</div>
+    <div class="sign">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="frenesi">FRENESI</div>
+      <div class="club">CLUB</div>
+    </div>
+    <div class="kuangye">狂夜派对</div>
+    <div class="divider"><span></span><i></i><span></span></div>
+    <div class="date">SÁBADO 19 DICIEMBRE</div>
+    <div class="time">APERTURA <b>00:00</b></div>
+    <div class="lineup-label">LINE UP</div>
+    <div class="djs">MARC PADILLA<i class="dot"></i>ALEX GIMENEZ<i class="dot"></i>JHAY C</div>
+  </div>
+
+  <svg class="cloud" id="cloudL" width="260" height="130"><use href="#cloud"/></svg>
+  <svg class="cloud" id="cloudR" width="260" height="130" style="transform:scaleX(-1)"><use href="#cloud"/></svg>
+  <div class="seal" id="seal">狂</div>
+</div>
+
+<script>
+  const p = new URLSearchParams(location.search);
+  const W = 1080, H = +(p.get("h") || 1350);
+  const story = H > 1500;
+  const f = document.getElementById("flyer");
+  f.style.height = H + "px";
+
+  // faroles: [x, escala, largo del cordón]
+  const L = story
+    ? [[70, .85, 60], [250, 1.1, 150], [740, 1.1, 120], [920, .85, 40]]
+    : [[40, .7, 10], [190, .9, 60], [740, .8, 20]];
+  const box = document.getElementById("lanterns");
+  for (const [x, s, drop] of L) {
+    const d = document.createElement("div");
+    d.className = "lantern";
+    d.style.left = x + "px";
+    d.innerHTML = `<svg width="${120 * s}" height="${(230 + drop) * s}" viewBox="0 ${-drop} 120 ${230 + drop}">
+      <line x1="60" y1="${-drop}" x2="60" y2="0" stroke="#b8860b" stroke-width="2"/><use href="#lantern" width="120" height="230"/></svg>`;
+    box.appendChild(d);
+  }
+
+  f.classList.add(story ? "story" : "post");
+  const c = document.getElementById("content");
+  const $ = id => document.getElementById(id);
+  const set = (el, o) => Object.assign(el.style, o);
+  const seal = $("seal"), cl = $("cloudL"), cr = $("cloudR");
+  if (story) {
+    c.style.top = "540px";
+    set($("vpink"), { top: "330px", right: "40px" });
+    set($("vcyan"), { top: "1390px", left: "auto", right: "40px" });
+    set(cl, { left: "-30px", bottom: "250px" });
+    set(cr, { right: "-30px", bottom: "20px" });
+    set(seal, { left: "70px", bottom: "80px" });
+  } else {
+    c.style.top = "270px";
+    set($("vpink"), { top: "60px", right: "36px", fontSize: "70px" });
+    $("vcyan").style.display = "none";
+    set(cl, { left: "-40px", bottom: "-20px" });
+    set(cr, { right: "-40px", bottom: "-20px" });
+    set(seal, { left: "50%", bottom: "28px", width: "74px", height: "74px", fontSize: "54px", marginLeft: "-37px" });
+  }
+</script>
+</body>
+</html>
