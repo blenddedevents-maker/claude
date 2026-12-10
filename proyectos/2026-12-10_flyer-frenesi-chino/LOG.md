@@ -8,3 +8,4 @@
 | 2026-12-10 | instalación | Fuentes Google Fonts (OFL) en 03_trabajo/fuentes: Ma Shan Zheng (caligrafía china), Bebas Neue, Oswald 600, Cinzel 700. |
 | 2026-12-10 | instalación | Playwright + Chromium (preinstalados en el contenedor) para renderizar HTML → PNG (03_trabajo/render.js). |
 | 2026-12-10 | versión | v01: post 1080×1350 y story 1080×1920. Neón rojo/dorado, faroles, letreros 狂夜 (rosa) y 十二月十九日 (cian, solo story), sello 狂, nubes doradas, subtítulo 狂夜派对 ("fiesta noche de frenesí"). |
+| 2026-12-10 | decisión | Referencia recibida: cabecera de un flyer anterior (21 nov) con logo FRENESI y ubicación Vinaròs, Castellón → 01_referencias/visual/. |
