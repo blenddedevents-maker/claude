@@ -1,6 +1,6 @@
 # BRIEF — Flyer estilo chino · Frenesi Club
 
-Estado: **borrador** (pendiente de aprobación)
+Estado: **aprobado** (2026-12-10)
 
 ## 1. Qué es
 Cartel/flyer de estilo chino para anunciar la fiesta del **sábado 19 de diciembre de 2026** en **Frenesi Club**.
@@ -17,22 +17,20 @@ Cartel/flyer de estilo chino para anunciar la fiesta del **sábado 19 de diciemb
 
 ## 4. Contenido del flyer
 - **FRENESI CLUB** (marca principal)
-- Nombre de la fiesta: _pendiente_ (propuestas: "Dragon Night", "Neon Lantern", "Noche del Dragón")
+- Nombre de la fiesta: no lleva; la marca es FRENESI CLUB, con el subtítulo en chino 狂夜 ("noche de frenesí") como adorno
 - **SÁBADO 19 DICIEMBRE**
 - **DJs:** MARC PADILLA · ALEX GIMENEZ · JHAY C
 - **Apertura: 00:00**
-- Precio / entrada: _pendiente_ (opcional)
-- Dirección / redes: _pendiente_ (opcional)
+- Precio / dirección: no aparecen en v01 (se pueden añadir después)
 
 ## 5. Entregables
 | Archivo | Formato | Medidas | Notas |
 |---|---|---|---|
 | flyer-frenesi_post | PNG | 1080×1350 (4:5) | Instagram feed |
 | flyer-frenesi_story | PNG | 1080×1920 (9:16) | Stories / WhatsApp |
-| flyer-frenesi_a3 | PDF | A3 300 ppp | Solo si se va a imprimir |
 
 ## 6. Material disponible
-- Logo de Frenesi Club: _pendiente_ (si no hay, se compone el nombre tipográficamente).
+- No hay logo: el nombre se compone con tipografía.
 
 ## 7. Herramientas previstas
 HTML/CSS + Playwright para renderizar a PNG/PDF (tipografía y neón nítidos, fácil de iterar). Gráficos vectoriales propios (faroles, dragón, nubes).
