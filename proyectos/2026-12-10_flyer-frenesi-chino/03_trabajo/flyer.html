@@ -7,6 +7,7 @@
   @font-face { font-family: "MaShan"; src: url("fuentes/mashanzheng.ttf"); }
   @font-face { font-family: "Bebas"; src: url("fuentes/bebasneue.ttf"); }
   @font-face { font-family: "Oswald"; src: url("fuentes/oswald-600.ttf"); font-weight: 600; }
+  @font-face { font-family: "Lexend"; src: url("fuentes/lexend-700.ttf"); font-weight: 700; }
   @font-face { font-family: "Cinzel"; src: url("fuentes/cinzel-700.ttf"); font-weight: 700; }
 
   :root {
@@ -126,8 +127,29 @@
   .story .djs .dot { width: 10px; height: 10px; }
   .post .sign { padding: 20px 64px 26px; }
   .post .frenesi { font-size: 230px; }
-  .post .date { font-size: 58px; }
+  .club { font-size: 92px; letter-spacing: 30px; margin-right: -30px; }
+  .lanterns { top: 150px; }
   .djs .dot { width: 14px; height: 14px; transform: rotate(45deg); background: var(--red); box-shadow: 0 0 12px var(--red), 0 0 24px var(--red); }
+
+  /* cabecera (como el flyer anterior) */
+  .top {
+    position: absolute; left: 0; right: 0; top: 0; height: 190px; z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 34px;
+    background: linear-gradient(#000, #140006);
+    border-bottom: 3px solid var(--gold-light);
+    box-shadow: 0 0 10px var(--gold), 0 0 26px rgba(255,170,0,.5);
+  }
+  .top .info {
+    font-family: "Oswald"; font-weight: 600; font-size: 46px; line-height: 1.02; color: #fff; text-align: center;
+    text-shadow: 0 0 10px var(--red), 0 0 24px var(--red);
+  }
+  .logo {
+    display: flex; align-items: flex-end; font-family: "Lexend"; font-weight: 700; font-size: 112px; line-height: 1;
+    letter-spacing: -3px; color: #fff6f8; padding-bottom: 10px;
+    filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px var(--red)) drop-shadow(0 0 34px var(--red));
+  }
+  .logo .lo { letter-spacing: -2px; }
+  .logo svg { margin-left: 14px; margin-bottom: 4px; }
 
   /* nubes */
   .cloud { position: absolute; opacity: .9; filter: drop-shadow(0 0 8px rgba(255, 190, 60, .7)); }
@@ -180,19 +202,23 @@
 
   <div class="lanterns" id="lanterns"></div>
 
+  <header class="top">
+    <div class="info">VINARÒS<br>CASTELLÓN</div>
+    <div class="logo">FR<span class="lo">enes</span><svg width="26" height="86" viewBox="0 0 26 86"><path d="M13 4 C 2 14, 24 22, 13 32 S 2 50, 13 60 S 24 74, 13 82" fill="none" stroke="#fff6f8" stroke-width="15" stroke-linecap="round"/></svg></div>
+    <div class="info">SÁBADO 19<br>DE DICIEMBRE</div>
+  </header>
+
   <div class="vsign cyan" id="vcyan">十二月十九日</div>
   <div class="vsign pink" id="vpink">狂夜</div>
 
   <div class="content" id="content">
-    <div class="presenta">✦ NOCHE ORIENTAL ✦</div>
     <div class="sign">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <div class="frenesi">FRENESI</div>
-      <div class="club">CLUB</div>
+      <div class="frenesi">NOCHE</div>
+      <div class="club">ORIENTAL</div>
     </div>
     <div class="kuangye">狂夜派对</div>
     <div class="divider"><span></span><i></i><span></span></div>
-    <div class="date">SÁBADO 19 DICIEMBRE</div>
     <div class="time">APERTURA <b>00:00</b></div>
     <div class="lineup-label">LINE UP</div>
     <div class="djs">MARC PADILLA<i class="dot"></i>ALEX GIMENEZ<i class="dot"></i>JHAY C</div>
@@ -212,8 +238,8 @@
 
   // faroles: [x, escala, largo del cordón]
   const L = story
-    ? [[70, .85, 60], [250, 1.1, 150], [740, 1.1, 120], [920, .85, 40]]
-    : [[40, .7, 10], [190, .9, 60], [740, .8, 20]];
+    ? [[70, .85, 60], [250, 1.1, 150], [740, 1.1, 120]]
+    : [[40, .6, 0], [190, .75, 50], [740, .7, 10]];
   const box = document.getElementById("lanterns");
   for (const [x, s, drop] of L) {
     const d = document.createElement("div");
@@ -230,15 +256,15 @@
   const set = (el, o) => Object.assign(el.style, o);
   const seal = $("seal"), cl = $("cloudL"), cr = $("cloudR");
   if (story) {
-    c.style.top = "540px";
-    set($("vpink"), { top: "330px", right: "40px" });
+    c.style.top = "620px";
+    set($("vpink"), { top: "240px", right: "40px" });
     set($("vcyan"), { top: "1390px", left: "auto", right: "40px" });
     set(cl, { left: "-30px", bottom: "250px" });
     set(cr, { right: "-30px", bottom: "20px" });
     set(seal, { left: "70px", bottom: "80px" });
   } else {
-    c.style.top = "270px";
-    set($("vpink"), { top: "60px", right: "36px", fontSize: "70px" });
+    c.style.top = "420px";
+    set($("vpink"), { top: "215px", right: "36px", fontSize: "62px" });
     $("vcyan").style.display = "none";
     set(cl, { left: "-40px", bottom: "-20px" });
     set(cr, { right: "-40px", bottom: "-20px" });
