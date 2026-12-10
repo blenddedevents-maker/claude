@@ -19,7 +19,7 @@ Cartel/flyer de estilo chino para anunciar la fiesta del **sábado 19 de diciemb
 - **FRENESI CLUB** (marca principal)
 - Nombre de la fiesta: _pendiente_ (propuestas: "Dragon Night", "Neon Lantern", "Noche del Dragón")
 - **SÁBADO 19 DICIEMBRE**
-- **DJs:** MARC PADILLA · ALEX GIMENEZ · JHAY Z
+- **DJs:** MARC PADILLA · ALEX GIMENEZ · JHAY C
 - **Apertura: 00:00**
 - Precio / entrada: _pendiente_ (opcional)
 - Dirección / redes: _pendiente_ (opcional)
