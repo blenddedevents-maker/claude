@@ -12,3 +12,4 @@
 | 2026-12-13 | versión | v05 (descartada): textura de la T mapeada sobre tipografía Lobster; el trazo grueso/fino rompía las rayas. |
 | 2026-12-13 | versión | v06: "2.0" dibujado como tubo de grosor uniforme; color de raya roja/blanca, inclinación (k=-1.5) y periodo medidos del palo real de la T; volumen cilíndrico, brillo, extremos redondeados; la "p" por delante del 2. |
 | 2026-12-13 | versión | Nuevo flyer del usuario "Top Secret Vol. 2" (entrada/flyer-vol2-original.jpg): mismo oscurecido de fondo que v02 → borradores/flyer-top-secret-vol2_v01.jpg. |
+| 2026-12-13 | versión | flyer-top-secret-vol2_v02: fondo casi negro (curva más fuerte, viñeta y niebla reducidas), máscara del título por filas para apagar árboles y bastones. |
