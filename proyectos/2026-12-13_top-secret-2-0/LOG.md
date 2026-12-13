@@ -8,3 +8,6 @@
 | 2026-12-13 | versión | v02: máscara suave del título, fondo granate casi negro con viñeta y niebla roja, "2.0" en caramelo arriba a la derecha de "Top". |
 | 2026-12-13 | versión | v03: "2.0" rehecho como caramelo 3D (relieve, brillo, rayas finas como el título), pegado a la "p" de "Top" con sombra de contacto. |
 | 2026-12-13 | versión | v04: "2.0" como tubo de caramelo (sombreado cilíndrico con scipy, rayas que envuelven, borde oscuro, brillo húmedo), sale de detrás de la "p". Instalado scipy 1.18.1. |
+| 2026-12-13 | instalación | scikit-image 0.26.0 (esqueletos para v05). |
+| 2026-12-13 | versión | v05 (descartada): textura de la T mapeada sobre tipografía Lobster; el trazo grueso/fino rompía las rayas. |
+| 2026-12-13 | versión | v06: "2.0" dibujado como tubo de grosor uniforme; color de raya roja/blanca, inclinación (k=-1.5) y periodo medidos del palo real de la T; volumen cilíndrico, brillo, extremos redondeados; la "p" por delante del 2. |
