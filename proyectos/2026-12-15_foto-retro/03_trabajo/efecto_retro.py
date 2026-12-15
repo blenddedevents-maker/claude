@@ -36,8 +36,11 @@ def grain(h, w, amount, size=1.6):
     return n[..., None] * amount
 
 
-def pelicula_70s(img):
+def pelicula_70s(img, claridad=0.0, vig=0.5):
     h, w, _ = img.shape
+    # claridad > 0 levanta sombras y medios tonos (gamma) antes de las curvas
+    if claridad:
+        img = img ** (1 / (1 + claridad))
     r, g, b = img[..., 0], img[..., 1], img[..., 2]
     # Curvas: negros lavados, tonos calidos, sombras algo verdosas
     r = curve(r, [(0, 0.10), (0.5, 0.56), (1, 0.97)])
@@ -55,7 +58,7 @@ def pelicula_70s(img):
     y, x = np.ogrid[0:h, 0:w]
     leak = np.exp(-(((x - w * 1.05) / (w * 0.45)) ** 2 + ((y - h * 0.08) / (h * 0.3)) ** 2))
     out = 1 - (1 - out) * (1 - leak[..., None] * np.array([0.85, 0.35, 0.10]) * 0.55)
-    out *= vignette(h, w, 0.5)
+    out *= vignette(h, w, vig)
     out += grain(h, w, 0.045)
     return out
 
