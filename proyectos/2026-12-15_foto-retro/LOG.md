@@ -1,0 +1,7 @@
+# LOG del proyecto
+
+| Fecha | Tipo | Detalle |
+|---|---|---|
+| 2026-12-15 | decisión | Petición directa: "pon un efecto retro a esta foto". Se generan 3 estilos para elegir. |
+| 2026-12-15 | instalación | Nada nuevo: Python 3 + Pillow + NumPy ya disponibles. |
+| 2026-12-15 | versión | v01: pelicula-70s, vhs-90s, polaroid (script `03_trabajo/efecto_retro.py`). |
