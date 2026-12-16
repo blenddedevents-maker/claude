@@ -6,3 +6,4 @@
 | 2026-12-16 | decisión | Corregido el nombre del pueblo: **Vinaròs** (con s y acento abierto). Carpeta renombrada a `reel-nochevieja-vinaros`. |
 | 2026-12-16 | decisión | Brief aprobado por Marc ("adelante"). Sin material previo: se graba todo nuevo con el móvil. |
 | 2026-12-16 | versión | `guion-reel_v01.md` y `copy-post_v01.md` en `04_salidas/borradores/`. Sin herramientas instaladas (solo texto). |
+| 2026-12-16 | versión | `guion-reel_v02.md` y `copy-post_v02.md`: feedback de Marc, tono más directo, sin preguntas ni tono de charla. Frases cortas que afirman, 5 escenas (~27 s). |
