@@ -1,6 +1,6 @@
 # BRIEF — Reel Nochevieja Vinaròs (Marc Padilla DJ)
 
-Estado: **borrador** (2026-12-16)
+Estado: **aprobado** (2026-12-16)
 
 ## 1. Qué es
 Guion de un reel de ~30 s en el que Marc Padilla DJ anuncia que en la Nochevieja de Vinaròs hace su **primera sesión fuera del reggaetón**: campanadas en el Ayuntamiento y cierre en La Mera.
@@ -36,7 +36,7 @@ Guion de un reel de ~30 s en el que Marc Padilla DJ anuncia que en la Nochevieja
 | `copy-post_v01.md` | Texto | — | Texto del post, hashtags y etiquetas |
 
 ## 6. Material disponible
-- Pendiente: ¿hay vídeos o fotos de Marc pinchando? → `02_assets/entrada/`
+- No hay material previo: Marc lo graba todo nuevo con el móvil. El guion debe poder grabarse solo, en vertical y en pocos sitios.
 
 ## 7. Restricciones
 - Publicar con margen antes del 31/12 (idealmente entre el 20 y el 28/12).
