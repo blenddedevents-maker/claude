@@ -8,3 +8,6 @@
 | 2026-12-16 | feedback | Usuario: "la cara no se la pixeles" |
 | 2026-12-16 | decisión | El corte inferior pasa a ser exacto al píxel en el borde del gorro (+3 px), sin redondear a bloques; revisados los 445 frames: cara limpia y logo tapado en todos |
 | 2026-12-16 | versión | v02 → `04_salidas/borradores/gorro-pixelado_v02.mp4` |
+| 2026-12-16 | feedback | Usuario: "le has bajado la calidad al video" |
+| 2026-12-16 | decisión | Nuevo script `03_trabajo/pixelar_gorro_yuv.py`: se trabaja en YUV 4:2:0 (sin conversión a RGB, el resto del fotograma no se toca), etiquetas de color BT.709 como el original, x264 CRF 12 preset slower, audio copiado tal cual |
+| 2026-12-16 | versión | v03 → `04_salidas/borradores/gorro-pixelado_v03.mp4`. Fidelidad fuera del gorro (PSNR luma): v02 42,9 dB → v03 48,0 dB |
