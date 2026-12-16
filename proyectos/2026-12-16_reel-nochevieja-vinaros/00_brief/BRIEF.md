@@ -1,20 +1,20 @@
-# BRIEF — Reel Nochevieja Vinaroz (Marc Padilla DJ)
+# BRIEF — Reel Nochevieja Vinaròs (Marc Padilla DJ)
 
 Estado: **borrador** (2026-12-16)
 
 ## 1. Qué es
-Guion de un reel de ~30 s en el que Marc Padilla DJ anuncia que en la Nochevieja de Vinaroz hace su **primera sesión fuera del reggaetón**: campanadas en el Ayuntamiento y cierre en La Mera.
+Guion de un reel de ~30 s en el que Marc Padilla DJ anuncia que en la Nochevieja de Vinaròs hace su **primera sesión fuera del reggaetón**: campanadas en el Ayuntamiento y cierre en La Mera.
 
 ## 2. Para qué y para quién
 - **Objetivo:** dar a conocer el cambio de estilo y llevar gente a las dos actuaciones del 31 de diciembre.
-- **Público:** gente de Vinaroz y alrededores que sale en Nochevieja; seguidores actuales de Marc (vienen del reggaetón).
+- **Público:** gente de Vinaròs y alrededores que sale en Nochevieja; seguidores actuales de Marc (vienen del reggaetón).
 - **Dónde:** Instagram Reels, en la cuenta **@marcpadilladj** (autor), etiquetando a **@mardellums** (Instagram de la fiesta). Si se puede, como colaboración (collab) entre las dos cuentas.
 
 ## 3. Datos del evento (deben salir exactos)
 | Momento | Lugar | Hora aprox. | Antes |
 |---|---|---|---|
-| Campanadas | Ayuntamiento de Vinaroz | 23:30 – 00:30 | — |
-| Fiesta | La Mera (Vinaroz) | 04:00 – 05:00 | Orquesta Centauro |
+| Campanadas | Ayuntamiento de Vinaròs | 23:30 – 00:30 | — |
+| Fiesta | La Mera (Vinaròs) | 04:00 – 05:00 | Orquesta Centauro |
 
 - **Música nueva:** electrolatino, españoladas, algo de tech house.
 - Nombre: **Marc** con C.
