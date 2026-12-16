@@ -8,7 +8,7 @@ src, dst = sys.argv[1], sys.argv[2]
 debug = sys.argv[3] if len(sys.argv) > 3 else None
 BLOCK = 12          # tamaño del pixel
 DILATE = 14         # margen alrededor del gorro (px)
-BRIM = 6            # px que se permite bajar por debajo del borde del gorro
+BRIM = 3            # corte respecto al borde inferior del gorro (px); el logo esta en el puño, justo encima
 
 cap = cv2.VideoCapture(src)
 fps = cap.get(cv2.CAP_PROP_FPS)
@@ -20,6 +20,7 @@ ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fm
 
 gw, gh = (W + BLOCK - 1) // BLOCK, (H + BLOCK - 1) // BLOCK
 prev = None
+cut = None            # fila a partir de la cual nunca se pixela (la cara)
 hist = collections.deque(maxlen=3)   # union de las ultimas mascaras para que no parpadee
 i = 0
 while ok:
@@ -51,7 +52,8 @@ while ok:
             bot = [cc.max() for cc in cols if len(cc)]
             hat = cv2.dilate(hat, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*DILATE+1,)*2))
             if bot:
-                hat[int(np.median(bot)) + BRIM:] = 0   # nunca bajar a los ojos
+                c = int(np.median(bot)) + BRIM
+                cut = c
     hist.append(hat)
     mask = np.maximum.reduce(list(hist))
     # mascara en rejilla de bloques
@@ -62,6 +64,8 @@ while ok:
         small = fp.reshape(gh, BLOCK, gw, BLOCK, 3).mean(axis=(1, 3)).astype(np.uint8)
         big = np.repeat(np.repeat(small, BLOCK, 0), BLOCK, 1)[:H, :W]
         gm = np.repeat(np.repeat(g, BLOCK, 0), BLOCK, 1)[:H, :W]
+        if cut is not None:
+            gm[cut:] = False   # corte exacto por pixel: la cara nunca se pixela
         frame[gm] = big[gm]
     if debug and i % 30 == 0:
         cv2.imwrite(os.path.join(debug, f'd{i:04d}.jpg'), frame)
