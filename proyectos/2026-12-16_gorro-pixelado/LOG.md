@@ -11,3 +11,5 @@
 | 2026-12-16 | feedback | Usuario: "le has bajado la calidad al video" |
 | 2026-12-16 | decisión | Nuevo script `03_trabajo/pixelar_gorro_yuv.py`: se trabaja en YUV 4:2:0 (sin conversión a RGB, el resto del fotograma no se toca), etiquetas de color BT.709 como el original, x264 CRF 12 preset slower, audio copiado tal cual |
 | 2026-12-16 | versión | v03 → `04_salidas/borradores/gorro-pixelado_v03.mp4`. Fidelidad fuera del gorro (PSNR luma): v02 42,9 dB → v03 48,0 dB |
+| 2026-12-16 | feedback | Usuario: "¿con la misma calidad del mío lo podrías hacer?" |
+| 2026-12-16 | versión | v04 → `04_salidas/borradores/gorro-pixelado_v04.mp4`, mismo script con CRF 1 (H.264 High 4:2:0, reproducible en iPhone). Fuera del gorro: PSNR 55,3 dB y 99,5 % de píxeles idénticos (±1) al original. 21 MB |

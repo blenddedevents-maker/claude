@@ -1,7 +1,7 @@
 """Pixela el gorro rojo trabajando directamente en YUV 4:2:0 (sin pasar el vídeo a RGB),
 para que todo lo que no es el gorro quede con los mismos píxeles que el original.
 La deteccion (seguimiento por color) es la misma que en pixelar_gorro.py.
-Uso: python pixelar_gorro_yuv.py entrada.mp4 salida.mp4"""
+Uso: python pixelar_gorro_yuv.py entrada.mp4 salida.mp4 [crf]"""
 import sys, subprocess, collections, json
 import cv2, numpy as np
 
@@ -9,7 +9,7 @@ src, dst = sys.argv[1], sys.argv[2]
 BLOCK = 12          # tamaño del pixel (luma); en croma = 6
 DILATE = 14         # margen alrededor del gorro (px)
 BRIM = 3            # corte bajo el borde inferior del gorro: la cara nunca se pixela
-CRF = '12'          # casi sin perdida visible
+CRF = sys.argv[3] if len(sys.argv) > 3 else '12'   # 12 = casi sin perdida; 1-2 = practicamente identico (no usar 0: perfil 4:4:4 que el iPhone no reproduce)
 
 info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
     '-show_entries', 'stream=width,height,avg_frame_rate:stream_side_data=rotation', '-of', 'json', src]))['streams'][0]
