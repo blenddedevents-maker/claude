@@ -14,3 +14,4 @@
 | 2026-12-17 | decisión | Estilo: letra 42→48, rojo más fuerte #E6101A. Karaoke: blanco → rojo al decir cada palabra |
 | 2026-12-17 | decisión | Texto corregido por el usuario (frases 4, 6, 9-14, 16, 22, 23, 25, 27-29, 31). Añadido "Eh, com jo" (0:07, era habla, no canción). Frases largas partidas en dos para que no se salgan |
 | 2026-12-17 | versión | v03 → `04_salidas/borradores/video-subtitulado_v03.mp4` |
+| 2026-12-17 | versión | v03 aprobada por el usuario → `04_salidas/final/video-subtitulado_final.mp4` + guion |

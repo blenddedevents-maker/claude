@@ -1,6 +1,6 @@
 # BRIEF — Subtítulos karaoke vídeo Nadal L'Arjup
 
-Estado: encargo directo del usuario (2026-12-17)
+Estado: **aprobado** (2026-12-17, v03 final)
 
 ## 1. Qué es
 Subtitular en catalán el vídeo de Nadal de la penya L'Arjup (59 s, vertical 720x1280).
