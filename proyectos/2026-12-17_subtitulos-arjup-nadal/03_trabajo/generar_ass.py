@@ -8,9 +8,9 @@ import json, re, sys
 from pathlib import Path
 
 AQUI = Path(__file__).parent
-FONT_SIZE = 42          # calibrado contra el ejemplo (ancho de texto equivalente)
+FONT_SIZE = 48          # calibrado contra el ejemplo (ancho de texto equivalente)
 MARGIN_V = 392          # base del texto a ~y=888 de 1280, como el ejemplo
-ROJO = "&H00352AD4&"    # #D42A35 en BGR: rojo vivo, un punto apagado
+ROJO = "&H001A10E6&"    # #E6101A: rojo fuerte
 BLANCO = "&H00FFFFFF&"
 SOMBRA = "&H66000000&"  # negra, ~60 % opaca
 
