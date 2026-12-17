@@ -1,0 +1,37 @@
+# inicio  fin    texto   (una línea = un subtítulo en pantalla; tiempos en segundos)
+# Las palabras se tiñen de rojo según los tiempos de whisper (transcripcion-whisper.json).
+0.00   1.12   Aquestes vacances,
+1.12   2.20   ni colònies ni pijames.
+2.34   3.22   Aquest Nadal,
+3.22   4.30   regala L'Arjup.
+4.52   5.66   Nosaltres, per al sopar
+5.66   6.95   de Nadal, sempre de nous.
+7.82   8.60   Què, com jo?
+8.76   10.04  Per a la ruta de falles,
+10.04  10.95  ja tenim blusa.
+11.60  12.76  Però no la guardeu,
+12.76  13.56  perquè prompte
+13.56  14.85  la necessitarem una altra vegada.
+15.06  16.90  Que no t'arriba la de la falla?
+16.94  17.70  No passa res,
+17.76  19.10  la de la penya ja la tens així.
+19.42  20.46  I amb els xalecos
+20.46  22.40  podem fer tant d'ardeus com de joves.
+23.84  25.20  I per als més frescos,
+25.32  26.40  sense mànegues.
+26.90  27.88  Òbviament, havíem
+27.88  28.94  de tindre dessuadores.
+28.94  30.40  Opció A, roges.
+31.28  32.90  I opció B, negres.
+35.74  36.50  Oye, Presi,
+36.50  37.80  hi ha alguna novetat aquest any?
+38.18  39.20  Alguna novetat, ja.
+39.50  40.60  I al sopar de Nadal
+40.60  41.40  la veureu.
+41.46  42.30  Us espero.
+42.98  44.80  Ells ja tenen el seu merch.
+45.00  46.60  I tu, a què esperes?
+50.26  51.50  Dime, què vols donar-li
+51.50  52.30  aquest any al Pare Noel?
+52.40  52.90  Ho tinc clar,
+52.90  54.20  el pack de L'Arjup.
