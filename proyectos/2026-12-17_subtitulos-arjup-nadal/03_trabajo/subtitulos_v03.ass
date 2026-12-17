@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Montserrat ExtraBold,48,&H001A10E6&,&H00FFFFFF&,&H66000000&,&H66000000&,0,0,0,0,100,100,0,0,1,0.6,2.5,2,30,30,392,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.12,Karaoke,,0,0,0,,{\k0}AQUESTES {\k74}VACANCES,
+Dialogue: 0,0:00:01.12,0:00:02.20,Karaoke,,0,0,0,,{\k0}NI {\k20}COLÒNIES {\k36}NI {\k14}PIJAMES.
+Dialogue: 0,0:00:02.34,0:00:03.22,Karaoke,,0,0,0,,{\k0}AQUEST {\k42}NADAL,
+Dialogue: 0,0:00:03.22,0:00:04.30,Karaoke,,0,0,0,,{\k0}ES {\k9}REGALE {\k29}ARJUP.
+Dialogue: 0,0:00:04.52,0:00:05.66,Karaoke,,0,0,0,,{\k0}NOSALTRES, {\k57}PER {\k17}AL {\k12}SOPAR
+Dialogue: 0,0:00:05.66,0:00:06.95,Karaoke,,0,0,0,,{\k0}DE {\k42}NADAL, {\k28}SEMPRE {\k20}ELEGANTS.
+Dialogue: 0,0:00:07.82,0:00:08.60,Karaoke,,0,0,0,,{\k0}EH, {\k34}COM {\k18}JO
+Dialogue: 0,0:00:08.76,0:00:10.04,Karaoke,,0,0,0,,{\k0}PER {\k32}A {\k10}LA {\k12}RUTA {\k22}DE {\k10}FALLES,
+Dialogue: 0,0:00:10.04,0:00:10.95,Karaoke,,0,0,0,,{\k0}JA {\k24}TENIM {\k20}BLUSA.
+Dialogue: 0,0:00:11.60,0:00:12.76,Karaoke,,0,0,0,,{\k0}PERÒ {\k26}NO {\k13}LA {\k13}GUARDESEU,
+Dialogue: 0,0:00:12.76,0:00:13.56,Karaoke,,0,0,0,,{\k0}PERQUÈ {\k40}PRONTE
+Dialogue: 0,0:00:13.56,0:00:14.10,Karaoke,,0,0,0,,{\k0}LA {\k8}NECESSITAREM
+Dialogue: 0,0:00:14.10,0:00:14.85,Karaoke,,0,0,0,,{\k0}UN {\k14}ALTRA {\k16}VEGADA.
+Dialogue: 0,0:00:15.06,0:00:15.90,Karaoke,,0,0,0,,{\k0}QUE {\k15}NO {\k10}VOS {\k15}HA {\k9}ARRIBAT
+Dialogue: 0,0:00:15.90,0:00:16.90,Karaoke,,0,0,0,,{\k0}LA {\k22}JAQUETA {\k8}DE {\k18}LA {\k12}FALLA?
+Dialogue: 0,0:00:16.94,0:00:17.70,Karaoke,,0,0,0,,{\k0}NO {\k24}PASSE {\k18}RES,
+Dialogue: 0,0:00:17.76,0:00:19.10,Karaoke,,0,0,0,,{\k0}LA {\k10}DE {\k12}LA {\k10}PENYA {\k30}JA {\k20}LA {\k8}TENS {\k18}ACÍ.
+Dialogue: 0,0:00:19.42,0:00:20.46,Karaoke,,0,0,0,,{\k0}I {\k7}AMB {\k23}ELS {\k22}XALECOS
+Dialogue: 0,0:00:20.46,0:00:21.52,Karaoke,,0,0,0,,{\k0}PODEM {\k28}FER {\k17}TANT {\k22}TARDEOS
+Dialogue: 0,0:00:21.52,0:00:22.40,Karaoke,,0,0,0,,{\k0}COM {\k36}LLOES.
+Dialogue: 0,0:00:23.84,0:00:25.20,Karaoke,,0,0,0,,{\k0}I {\k44}PER {\k14}ALS {\k14}MÉS {\k14}FRESCOS,
+Dialogue: 0,0:00:25.32,0:00:26.40,Karaoke,,0,0,0,,{\k0}SENSE {\k34}MÀNEGUES.
+Dialogue: 0,0:00:26.90,0:00:27.88,Karaoke,,0,0,0,,{\k0}ÒBVIAMENT, {\k61}HAVÍEM
+Dialogue: 0,0:00:27.88,0:00:28.94,Karaoke,,0,0,0,,{\k0}DE {\k0}TINDRE {\k34}DESSUADORES.
+Dialogue: 0,0:00:28.94,0:00:30.40,Karaoke,,0,0,0,,{\k0}OPCIÓ {\k72}A, {\k22}ROGES.
+Dialogue: 0,0:00:31.28,0:00:32.90,Karaoke,,0,0,0,,{\k0}I {\k40}OPCIÓ {\k32}B, {\k30}BEIG.
+Dialogue: 0,0:00:35.74,0:00:36.50,Karaoke,,0,0,0,,{\k0}OYE, {\k30}PRESI!
+Dialogue: 0,0:00:36.50,0:00:37.80,Karaoke,,0,0,0,,{\k0}HI {\k10}HA {\k0}ALGUNA {\k14}NOVETAT {\k48}AQUEST {\k18}ANY?
+Dialogue: 0,0:00:38.18,0:00:39.20,Karaoke,,0,0,0,,{\k0}ALGUNA {\k30}NOVETAT {\k34}HI {\k10}HA
+Dialogue: 0,0:00:39.50,0:00:40.60,Karaoke,,0,0,0,,{\k0}I {\k40}AL {\k8}SOPAR {\k22}DE {\k4}NADAL
+Dialogue: 0,0:00:40.60,0:00:41.40,Karaoke,,0,0,0,,{\k2}LA {\k38}VOREU.
+Dialogue: 0,0:00:41.46,0:00:42.30,Karaoke,,0,0,0,,{\k0}US {\k40}ESPERO.
+Dialogue: 0,0:00:42.98,0:00:44.80,Karaoke,,0,0,0,,{\k0}ELLS {\k40}JA {\k28}TENEN {\k30}EL {\k16}SEU {\k12}MERCHAN.
+Dialogue: 0,0:00:45.00,0:00:46.60,Karaoke,,0,0,0,,{\k0}I {\k40}TU, {\k30}A {\k26}QUÈ {\k10}ESPERES?
+Dialogue: 0,0:00:50.26,0:00:51.50,Karaoke,,0,0,0,,{\k0}DISME, {\k52}QUÈ {\k22}VOLS {\k22}DEMANAR-LI
+Dialogue: 0,0:00:51.50,0:00:52.30,Karaoke,,0,0,0,,{\k0}AQUEST {\k14}ANY {\k20}AL {\k12}PARE {\k8}NOEL?
+Dialogue: 0,0:00:52.40,0:00:52.90,Karaoke,,0,0,0,,{\k0}HO {\k6}TINC {\k16}CLAR,
+Dialogue: 0,0:00:52.90,0:00:54.20,Karaoke,,0,0,0,,{\k6}EL {\k46}PACK {\k20}DE {\k14}L'ARJUP.

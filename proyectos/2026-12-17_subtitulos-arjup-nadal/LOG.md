@@ -11,3 +11,6 @@
 | 2026-12-17 | instalación | audio-separator (modelo UVR-MDX-NET-Voc_FT) + librosa: separar voz de la música y detectar partes cantadas |
 | 2026-12-17 | decisión | Usuario: NO subtitular canciones. Partes cantadas detectadas (0:06-0:09, 0:22-0:24, 0:33-0:36, 0:46-0:50, 0:54-fin) sin subtítulo. Quitado "Què, com jo?" (era letra de la canción) |
 | 2026-12-17 | versión | v02 → sin canción + correcciones tras transcribir la voz aislada (pront, ací, demanar-li, voreu, Os espero) |
+| 2026-12-17 | decisión | Estilo: letra 42→48, rojo más fuerte #E6101A. Karaoke: blanco → rojo al decir cada palabra |
+| 2026-12-17 | decisión | Texto corregido por el usuario (frases 4, 6, 9-14, 16, 22, 23, 25, 27-29, 31). Añadido "Eh, com jo" (0:07, era habla, no canción). Frases largas partidas en dos para que no se salgan |
+| 2026-12-17 | versión | v03 → `04_salidas/borradores/video-subtitulado_v03.mp4` |
