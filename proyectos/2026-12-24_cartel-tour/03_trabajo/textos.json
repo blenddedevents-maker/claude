@@ -1,0 +1,14 @@
+{
+ "titulo": "TOUR",
+ "etiqueta1": "NOMBRE ARTÍSTICO",
+ "etiqueta2": "PRÓXIMAS FECHAS",
+ "fechas": [
+  ["00.00", "SALA EJEMPLO", "CIUDAD"],
+  ["00.00", "NOMBRE DEL CLUB", "CIUDAD"],
+  ["00.00", "FIESTAS DE", "LOCALIDAD"],
+  ["00.00", "NOMBRE DE SALA", "CIUDAD"],
+  ["00.00", "EVENTO ESPECIAL", "CIUDAD"],
+  ["00.00", "SALA EJEMPLO", "CIUDAD"]
+ ],
+ "contacto": ["info y contrataciones:", "tucorreo@ejemplo.com"]
+}
